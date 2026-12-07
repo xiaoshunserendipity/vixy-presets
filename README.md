@@ -203,7 +203,21 @@ python scripts/client_integration.py --client-root "F:/栖狐 · Vixy" \
 覆盖：坏包、签名原始字节、密钥轮换、同版异摘要、摘要与上传字节一致、正文先于
 清单可取、发布中止、恢复、到期清理（虚拟时钟 5 场景）、重复执行、巡检分桶。
 
-## 12. 已知边界（待真实验证）
+## 12. 托管限制（重要）
+
+GitHub Pages 对**私有仓库**需要付费计划（Pro/Team/Enterprise）；当前账号的私有仓库
+无法启用 Pages（API 返回 422）。三条可选路径：
+
+| 方案 | 说明 |
+| --- | --- |
+| A. 仓库转 public | Pages 免费可用；数据本身随客户端分发、公钥公开，私钥不入库 |
+| B. 保持 private + 外部静态托管 | Cloudflare Pages / Netlify / 对象存储，产物就是 `dist/` |
+| C. 保持 private + 手动 rsync | 自建/已有静态站点，按 `dist/` 目录同步 |
+
+工作流本身不依赖具体托管：`publish.yml` 产出 `dist/` 并交给 Pages；换成 B/C 时
+只需替换最后两步（上传/部署），发布与清理逻辑不变。
+
+## 13. 已知边界（待真实验证）
 
 - GitHub Pages 的真实边缘缓存与镜像一致性（本仓库只保证产物与顺序）；
 - 正式 HTTPS 域名、证书与 CDN 配置；
