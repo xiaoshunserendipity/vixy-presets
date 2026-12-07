@@ -1,7 +1,10 @@
 name: publish
 
 # 合并到 main 后由独立发布任务用受控身份上传产物。
-# 清单只存在于 Pages 部署产物里，工作流**不向受保护 main 回写**任何东西。
+# 清单只存在于分发产物里，工作流**不向受保护 main 回写**任何东西。
+#
+# 未配置 VIXY_PRESET_SIGNING_KEY 时本工作流会**跳过发布**（不报红），
+# 此时走「本机手动发布 + scripts/deploy_pages.py」路径（README §5）。
 on:
   push:
     branches: [main]
@@ -38,10 +41,25 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+
+      - name: 检查签名密钥
+        id: keycheck
+        env:
+          SIGNING_KEY: ${{ secrets.VIXY_PRESET_SIGNING_KEY }}
+        run: |
+          if [ -n "$SIGNING_KEY" ]; then
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+            echo "::notice title=跳过自动发布::未配置 VIXY_PRESET_SIGNING_KEY，改走本机手动发布 + scripts/deploy_pages.py"
+          fi
+
       - name: 安装依赖
+        if: steps.keycheck.outputs.ready == 'true'
         run: python -m pip install --disable-pip-version-check "cryptography==51.0.1"
 
       - name: 解析发布参数
+        if: steps.keycheck.outputs.ready == 'true'
         id: params
         env:
           INPUT_VERSION: ${{ inputs.version }}
@@ -59,20 +77,19 @@ jobs:
           echo "changelog=$CHANGELOG" >> "$GITHUB_OUTPUT"
 
       - name: 写入签名私钥（仅本环境可见）
+        if: steps.keycheck.outputs.ready == 'true'
         env:
           SIGNING_KEY: ${{ secrets.VIXY_PRESET_SIGNING_KEY }}
         run: |
-          if [ -z "$SIGNING_KEY" ]; then
-            echo "缺少 VIXY_PRESET_SIGNING_KEY（production 环境 Secret）" >&2
-            exit 1
-          fi
           umask 077
           printf '%s\n' "$SIGNING_KEY" > "$RUNNER_TEMP/signing_key.txt"
 
       - name: 校验
+        if: steps.keycheck.outputs.ready == 'true'
         run: python scripts/validate_presets.py
 
       - name: 发布（先正文后清单）
+        if: steps.keycheck.outputs.ready == 'true'
         env:
           KEY_ID: ${{ vars.VIXY_PRESET_KEY_ID || 'vixy-presets-2026a' }}
           SITE_URL: ${{ vars.VIXY_PRESETS_URL }}
@@ -91,7 +108,10 @@ jobs:
         run: rm -f "$RUNNER_TEMP/signing_key.txt"
 
       - uses: actions/configure-pages@v5
+        if: steps.keycheck.outputs.ready == 'true'
       - uses: actions/upload-pages-artifact@v3
+        if: steps.keycheck.outputs.ready == 'true'
         with:
           path: dist
       - uses: actions/deploy-pages@v4
+        if: steps.keycheck.outputs.ready == 'true'
