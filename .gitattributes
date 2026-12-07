@@ -1,0 +1,15 @@
+# 统一行尾：源码与数据一律 LF（摘要按字节计算，禁止 CRLF 转换）
+* text=auto eol=lf
+*.py   text eol=lf
+*.md   text eol=lf
+*.yml  text eol=lf
+*.yaml text eol=lf
+*.json text eol=lf
+*.txt  text eol=lf
+
+# 共享样例必须逐字节稳定（签名/摘要依赖字节）
+contract/samples/** text eol=lf
+
+# 二进制/生成物
+*.png binary
+*.jpg binary

@@ -1,0 +1,36 @@
+name: validate
+
+# PR 只做只读校验：不接触任何密钥、不部署、不写仓库。
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: 安装依赖
+        run: python -m pip install --disable-pip-version-check "cryptography==51.0.1" "pytest==9.2.0"
+      - name: 校验基线
+        run: python scripts/validate_presets.py
+      - name: 校验共享样例可复现
+        run: |
+          python scripts/make_samples.py
+          git diff --exit-code contract/samples
+      - name: 流水线测试
+        run: python -m pytest -q tests/test_pipeline.py
+      - name: 巡检（离线，固定当日）
+        run: |
+          python scripts/patrol_check.py --offline --json reports/patrol.json || code=$?
+          # 0 = 无变化；3 = 有提醒/补丁建议（不阻断 PR，只做展示）
+          if [ "${code:-0}" -gt 3 ]; then exit "${code}"; fi
+      - name: 报告摘要
+        if: always()
+        run: cat reports/patrol.json || true

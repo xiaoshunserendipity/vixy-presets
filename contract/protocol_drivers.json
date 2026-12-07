@@ -1,0 +1,107 @@
+{
+ "anthropic_messages": [
+  "anthropic"
+ ],
+ "assemblyai": [
+  ""
+ ],
+ "aws_bedrock": [
+  ""
+ ],
+ "azure_ssml": [
+  "azure_tts"
+ ],
+ "azure_stt": [
+  ""
+ ],
+ "cartesia": [
+  ""
+ ],
+ "cosyvoice_local": [
+  ""
+ ],
+ "custom_rest": [
+  ""
+ ],
+ "dashscope_asr": [
+  ""
+ ],
+ "dashscope_cosyvoice": [
+  "dashscope_tts"
+ ],
+ "dashscope_qwen_tts": [
+  "dashscope_tts"
+ ],
+ "deepgram": [
+  ""
+ ],
+ "edge_tts": [
+  "edge_tts"
+ ],
+ "elevenlabs": [
+  "elevenlabs"
+ ],
+ "elevenlabs_stt": [
+  ""
+ ],
+ "fish_audio": [
+  "fish_audio"
+ ],
+ "google_genai": [
+  "gemini"
+ ],
+ "google_stt": [
+  ""
+ ],
+ "google_tts": [
+  ""
+ ],
+ "gptsovits_v1": [
+  "gptsovits_v1"
+ ],
+ "gptsovits_v2": [
+  "gptsovits_v2"
+ ],
+ "gsvi": [
+  "gsvi"
+ ],
+ "iflytek_ws_iat": [
+  ""
+ ],
+ "iflytek_ws_tts": [
+  ""
+ ],
+ "index_tts": [
+  ""
+ ],
+ "minimax_tts": [
+  "minimax_tts"
+ ],
+ "openai_compat": [
+  "openai_compat"
+ ],
+ "openai_speech": [
+  "openai_tts"
+ ],
+ "openai_stt": [
+  ""
+ ],
+ "playht": [
+  ""
+ ],
+ "sensevoice_funasr": [
+  ""
+ ],
+ "tencent_tc3_asr": [
+  ""
+ ],
+ "tencent_tc3_tts": [
+  ""
+ ],
+ "volc_asr": [
+  ""
+ ],
+ "volc_tts": [
+  "volcengine_tts"
+ ]
+}

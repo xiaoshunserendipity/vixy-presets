@@ -1,0 +1,61 @@
+{
+ "schema_version": "1.0",
+ "version": "2026.12.07.1",
+ "published_at": "2026-12-07T00:00:00Z",
+ "verified_at": "2026-12-07",
+ "deprecated_warnings": [
+  {
+   "provider_id": "acme",
+   "vendor_id": "acme",
+   "deprecated_items": [
+    "acme-0"
+   ],
+   "sunset_date": "2027-01-06",
+   "replacement": "acme-1",
+   "interface": "chat",
+   "region": "global",
+   "applicable_endpoints": [
+    "https://api.acme.example/v1"
+   ],
+   "source_url": "https://docs.acme.example/deprecations",
+   "verified_at": "2026-12-07"
+  }
+ ],
+ "providers": [
+  {
+   "id": "acme",
+   "name": "Acme",
+   "category": "llm",
+   "region": "global",
+   "protocol": "openai_compat",
+   "base_url": "https://api.acme.example/v1",
+   "endpoint_path": "/chat/completions",
+   "supports_streaming": true,
+   "supports_model_list": true,
+   "auth": {
+    "type": "bearer",
+    "required_fields": [
+     "api_key"
+    ],
+    "optional_fields": [],
+    "extra_headers": {}
+   },
+   "default_models": [
+    {
+     "id": "acme-0",
+     "label": "acme-0"
+    },
+    {
+     "id": "acme-1",
+     "label": "acme-1"
+    }
+   ],
+   "tts_options": null,
+   "stt_options": null,
+   "notes": "",
+   "doc_url": "https://docs.acme.example/deprecations",
+   "driver": "openai_compat",
+   "support_tier": "builtin"
+  }
+ ]
+}

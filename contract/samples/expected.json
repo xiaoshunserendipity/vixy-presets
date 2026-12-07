@@ -1,0 +1,22 @@
+{
+ "contract": "1",
+ "clock": "2026-12-07T12:00:00Z",
+ "version": "2026.12.07.1",
+ "sha256": "5ee12751a60cfb91cfe1544f317b43f1c7a6d8518b9adca18ef9fa7c8684da1a",
+ "published_at": "2026-12-07T00:00:00Z",
+ "key_id": "vixy-presets-test-a",
+ "signature_b64": "30KY96MYSBhFDdVgKUfBs5Lof2x0PqZvbNWvK7HMY6NobVtgAY3AlvFr+FOwunTT7jZ6EAuNAeKthsinp1agCQ==",
+ "cases": [
+  "valid_package",
+  "missing_key",
+  "bad_signature",
+  "same_version_different_digest",
+  "older_version",
+  "incompatible_schema",
+  "empty_list_withdrawal",
+  "voice_preset_alias",
+  "third_party_same_model",
+  "expiry_day_before_on_after",
+  "two_months_month_end"
+ ]
+}

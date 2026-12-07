@@ -1,0 +1,54 @@
+name: cleanup
+
+# 到期清理：即使长期没有新发布也执行（按日调度）。
+# 与发布共用并发组，保证互斥；不需要签名密钥。
+on:
+  schedule:
+    - cron: "30 3 * * *"
+  workflow_dispatch:
+    inputs:
+      now:
+        description: "注入当前时刻（ISO，UTC），留空取真实时间"
+        required: false
+        default: ""
+      dry_run:
+        description: "只报告不删除"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: preset-publish
+  cancel-in-progress: false
+
+jobs:
+  cleanup:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: 安装依赖
+        run: python -m pip install --disable-pip-version-check "cryptography==51.0.1"
+
+      - name: 清理
+        env:
+          SITE_URL: ${{ vars.VIXY_PRESETS_URL }}
+          INPUT_NOW: ${{ inputs.now }}
+          DRY_RUN: ${{ inputs.dry_run }}
+        run: |
+          ARGS="--pull $SITE_URL --site-out dist"
+          if [ -n "$INPUT_NOW" ]; then ARGS="$ARGS --now $INPUT_NOW"; fi
+          if [ "$DRY_RUN" = "true" ]; then ARGS="$ARGS --dry-run"; fi
+          python scripts/cleanup.py $ARGS
+
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+      - uses: actions/deploy-pages@v4

@@ -1,0 +1,4796 @@
+{
+ "schema_version": "1.0",
+ "version": "2026.12.07.2",
+ "published_at": "2026-12-07T12:00:00Z",
+ "verified_at": "2026-12-07",
+ "deprecated_warnings": [
+  {
+   "provider_id": "openai",
+   "deprecated_items": [
+    "gpt-5",
+    "gpt-5-2025-08-07",
+    "gpt-5-mini",
+    "gpt-5-mini-2025-08-07",
+    "gpt-5-nano",
+    "gpt-5-nano-2025-08-07",
+    "gpt-5-pro",
+    "gpt-5-pro-2025-10-06",
+    "o3",
+    "o3-2025-04-16",
+    "o3-pro",
+    "o3-pro-2025-06-10"
+   ],
+   "sunset_date": "2026-12-11",
+   "replacement": "gpt-6.2-sol / gpt-6.1-terra / gpt-6-luna",
+   "vendor_id": "openai",
+   "interface": "chat",
+   "region": "global",
+   "applicable_endpoints": [
+    "https://api.openai.com/v1"
+   ],
+   "source_url": "https://developers.openai.com/api/docs/deprecations",
+   "verified_at": "2026-12-07"
+  },
+  {
+   "provider_id": "openai",
+   "deprecated_items": [
+    "tts-1",
+    "tts-1-hd",
+    "gpt-4o-mini-tts",
+    "gpt-4o-mini-tts-2025-03-20",
+    "gpt-4o-mini-tts-2025-12-15"
+   ],
+   "sunset_date": "2027-01-06",
+   "replacement": "gpt-realtime-2.1-mini (Realtime API，不支持 /v1/audio/speech)",
+   "vendor_id": "openai",
+   "interface": "tts",
+   "region": "global",
+   "applicable_endpoints": [
+    "https://api.openai.com/v1"
+   ],
+   "source_url": "https://developers.openai.com/api/docs/deprecations",
+   "verified_at": "2026-12-07"
+  },
+  {
+   "provider_id": "openai",
+   "deprecated_items": [
+    "gpt-4o-2024-08-06",
+    "gpt-4o-2024-11-20",
+    "gpt-4o-mini-2024-07-18",
+    "gpt-4.1-2025-04-14",
+    "gpt-4.1-mini-2025-04-14"
+   ],
+   "sunset_date": "2027-01-14",
+   "replacement": "gpt-6-luna",
+   "vendor_id": "openai",
+   "interface": "chat",
+   "region": "global",
+   "applicable_endpoints": [
+    "https://api.openai.com/v1"
+   ],
+   "source_url": "https://developers.openai.com/api/docs/deprecations",
+   "verified_at": "2026-12-07"
+  },
+  {
+   "provider_id": "openai",
+   "deprecated_items": [
+    "gpt-realtime",
+    "gpt-audio",
+    "gpt-4o-audio",
+    "gpt-4o-realtime",
+    "gpt-realtime-mini",
+    "gpt-audio-mini",
+    "gpt-4o-mini-realtime",
+    "gpt-4o-mini-audio"
+   ],
+   "sunset_date": "2027-01-20",
+   "replacement": "gpt-realtime-2.1 / gpt-audio-1.5",
+   "vendor_id": "openai",
+   "interface": "tts",
+   "region": "global",
+   "applicable_endpoints": [
+    "https://api.openai.com/v1"
+   ],
+   "source_url": "https://developers.openai.com/api/docs/deprecations",
+   "verified_at": "2026-12-07"
+  },
+  {
+   "provider_id": "openai",
+   "deprecated_items": [
+    "whisper-1",
+    "gpt-4o-transcribe",
+    "gpt-4o-mini-transcribe",
+    "gpt-4o-transcribe-diarize",
+    "/v1/audio/translations"
+   ],
+   "sunset_date": "2027-02-26",
+   "replacement": "gpt-live-transcribe / gpt-transcribe / /v1/realtime/translations",
+   "vendor_id": "openai",
+   "interface": "tts",
+   "region": "global",
+   "applicable_endpoints": [
+    "https://api.openai.com/v1"
+   ],
+   "source_url": "https://developers.openai.com/api/docs/deprecations",
+   "verified_at": "2026-12-07"
+  },
+  {
+   "provider_id": "openai",
+   "deprecated_items": [
+    "Assistants API",
+    "/v1/assistants",
+    "gpt-3.5-turbo",
+    "gpt-4",
+    "gpt-4-turbo",
+    "o1",
+    "o1-pro",
+    "o3-mini",
+    "o4-mini"
+   ],
+   "sunset_date": "2026-10-23",
+   "replacement": "Responses API + Conversations API / gpt-6.2-sol",
+   "vendor_id": "openai",
+   "interface": "chat",
+   "region": "global",
+   "applicable_endpoints": [
+    "https://api.openai.com/v1"
+   ],
+   "source_url": "https://developers.openai.com/api/docs/deprecations",
+   "verified_at": "2026-12-07"
+  },
+  {
+   "provider_id": "openai",
+   "deprecated_items": [
+    "/v1/prompts",
+    "gpt-3.5-turbo-instruct",
+    "babbage-002",
+    "davinci-002",
+    "sora-2",
+    "sora-2-pro"
+   ],
+   "sunset_date": "2026-11-30",
+   "replacement": "代码内 prompt 管理 / gpt-6.1-terra / 无视频替代",
+   "vendor_id": "openai",
+   "interface": "chat",
+   "region": "global",
+   "applicable_endpoints": [
+    "https://api.openai.com/v1"
+   ],
+   "source_url": "https://developers.openai.com/api/docs/deprecations",
+   "verified_at": "2026-12-07"
+  },
+  {
+   "provider_id": "anthropic",
+   "deprecated_items": [
+    "claude-opus-4-5-20251101",
+    "claude-opus-4-5"
+   ],
+   "sunset_date": "2027-01-22",
+   "replacement": "claude-opus-5-5",
+   "vendor_id": "anthropic",
+   "interface": "chat",
+   "region": "global",
+   "applicable_endpoints": [
+    "https://api.anthropic.com"
+   ],
+   "source_url": "https://platform.claude.com/docs/en/about-claude/models/overview",
+   "verified_at": "2026-12-07"
+  },
+  {
+   "provider_id": "anthropic",
+   "deprecated_items": [
+    "claude-sonnet-4-5-20250929",
+    "claude-sonnet-4-5"
+   ],
+   "sunset_date": "2026-11-30",
+   "replacement": "claude-sonnet-5-5",
+   "vendor_id": "anthropic",
+   "interface": "chat",
+   "region": "global",
+   "applicable_endpoints": [
+    "https://api.anthropic.com"
+   ],
+   "source_url": "https://platform.claude.com/docs/en/about-claude/models/overview",
+   "verified_at": "2026-12-07"
+  },
+  {
+   "provider_id": "anthropic",
+   "deprecated_items": [
+    "claude-opus-4-1-20250805",
+    "claude-opus-4-20250514",
+    "claude-sonnet-4-20250514",
+    "claude-3-haiku-20240307",
+    "claude-3-5-haiku-20241022",
+    "claude-3-7-sonnet-20250219",
+    "claude-3-5-sonnet-20240620",
+    "claude-3-5-sonnet-20241022",
+    "claude-3-opus-20240229",
+    "claude-2.0",
+    "claude-2.1"
+   ],
+   "sunset_date": "2026-08-05",
+   "replacement": "claude-opus-5-5 / claude-sonnet-5-5 / claude-haiku-5-5",
+   "vendor_id": "anthropic",
+   "interface": "chat",
+   "region": "global",
+   "applicable_endpoints": [
+    "https://api.anthropic.com"
+   ],
+   "source_url": "https://platform.claude.com/docs/en/about-claude/models/overview",
+   "verified_at": "2026-12-07"
+  },
+  {
+   "provider_id": "anthropic",
+   "deprecated_items": [
+    "temperature",
+    "top_p",
+    "top_k"
+   ],
+   "sunset_date": "2026-10-21",
+   "replacement": "API 版本 2026-10-21 起移除，需改用 prompt 控制，否则 400",
+   "vendor_id": "anthropic",
+   "interface": "chat",
+   "region": "global",
+   "applicable_endpoints": [
+    "https://api.anthropic.com"
+   ],
+   "source_url": "https://platform.claude.com/docs/en/about-claude/models/overview",
+   "verified_at": "2026-12-07"
+  },
+  {
+   "provider_id": "google_gemini",
+   "deprecated_items": [
+    "gemini-4-argon"
+   ],
+   "sunset_date": "2026-12-15",
+   "replacement": "gemini-4-carbon",
+   "vendor_id": "google_gemini",
+   "interface": "chat",
+   "region": "global",
+   "applicable_endpoints": [
+    "https://generativelanguage.googleapis.com/v1beta"
+   ],
+   "source_url": "https://ai.google.dev/gemini-api/docs/models",
+   "verified_at": "2026-12-07"
+  },
+  {
+   "provider_id": "google_gemini",
+   "deprecated_items": [
+    "gemini-2.5-flash",
+    "gemini-2.5-pro",
+    "gemini-2.0-flash",
+    "gemini-2.0-flash-lite",
+    "gemini-3-pro-preview",
+    "imagen-4.0-generate"
+   ],
+   "sunset_date": "2026-12-07",
+   "replacement": "gemini-3.8-flash / gemini-4-carbon（已弃用或已关闭，请求被静默路由）",
+   "vendor_id": "google_gemini",
+   "interface": "chat",
+   "region": "global",
+   "applicable_endpoints": [
+    "https://generativelanguage.googleapis.com/v1beta"
+   ],
+   "source_url": "https://ai.google.dev/gemini-api/docs/models",
+   "verified_at": "2026-12-07"
+  },
+  {
+   "provider_id": "deepseek",
+   "deprecated_items": [
+    "deepseek-v4-flash",
+    "deepseek-v4-flash-vision-exp"
+   ],
+   "sunset_date": "2026-12-07",
+   "replacement": "deepseek-flash（旧名仍接受但已退役，静默路由至 DeepSeek-V4.1-Flash-1017）",
+   "vendor_id": "deepseek",
+   "interface": "chat",
+   "region": "cn",
+   "applicable_endpoints": [
+    "https://api.deepseek.com"
+   ],
+   "source_url": "https://api-docs.deepseek.com/quick_start/pricing",
+   "verified_at": "2026-12-07"
+  },
+  {
+   "provider_id": "mistral",
+   "deprecated_items": [
+    "codestral-2508",
+    "codestral-latest",
+    "mistral-large-2512",
+    "mistral-medium-3-5",
+    "voxtral-mini-2602",
+    "voxtral-mini-tts-2603",
+    "magistral-medium-2509",
+    "devstral-2512"
+   ],
+   "sunset_date": "2027-04-30",
+   "replacement": "Mistral Large 4 / Mistral Small 4 / Voxtral 3 系列",
+   "vendor_id": "mistral",
+   "interface": "tts",
+   "region": "global",
+   "applicable_endpoints": [
+    "https://api.mistral.ai/v1"
+   ],
+   "source_url": "https://docs.mistral.ai/getting-started/models/models_overview/",
+   "verified_at": "2026-12-07"
+  },
+  {
+   "provider_id": "mistral",
+   "deprecated_items": [
+    "mistral-large-2411",
+    "mistral-medium-2505",
+    "mistral-medium-2508",
+    "pixtral-large-2411",
+    "mistral-ocr-2505",
+    "devstral-small-2507",
+    "mistral-small-2506",
+    "magistral-small-2509"
+   ],
+   "sunset_date": "2026-08-31",
+   "replacement": "mistral-large-2512 / mistral-medium-3-5 / mistral-ocr-4-0",
+   "vendor_id": "mistral",
+   "interface": "chat",
+   "region": "global",
+   "applicable_endpoints": [
+    "https://api.mistral.ai/v1"
+   ],
+   "source_url": "https://docs.mistral.ai/getting-started/models/models_overview/",
+   "verified_at": "2026-12-07"
+  },
+  {
+   "provider_id": "cohere",
+   "deprecated_items": [
+    "command-r-03-2024",
+    "command-r-plus-04-2024",
+    "command-r-plus",
+    "command-r",
+    "command-light",
+    "command"
+   ],
+   "sunset_date": "2025-09-15",
+   "replacement": "command-a-plus-05-2026",
+   "vendor_id": "cohere",
+   "interface": "chat",
+   "region": "global",
+   "applicable_endpoints": [
+    "https://api.cohere.com"
+   ],
+   "source_url": "https://docs.cohere.com/docs/models",
+   "verified_at": "2026-12-07"
+  },
+  {
+   "provider_id": "tencent_tokenhub",
+   "deprecated_items": [
+    "hunyuan-t1-latest",
+    "hunyuan-a13b",
+    "hunyuan-turbos-latest",
+    "hunyuan-lite",
+    "hunyuan-translation",
+    "hunyuan-translation-lite",
+    "hunyuan-large-role-latest"
+   ],
+   "sunset_date": "2026-06-10",
+   "replacement": "hy3-preview（TokenHub 不再支持上述模型）",
+   "vendor_id": "tencent_tokenhub",
+   "interface": "chat",
+   "region": "cn",
+   "applicable_endpoints": [
+    "https://tokenhub.tencentmaas.com/v1"
+   ],
+   "source_url": "https://cloud.tencent.com/document/product/1823/131382",
+   "verified_at": "2026-12-07"
+  },
+  {
+   "provider_id": "lingyiwanwu",
+   "deprecated_items": [
+    "yi-lightning",
+    "yi-vision-v2",
+    "yi-large",
+    "yi-medium"
+   ],
+   "sunset_date": "2026-09-03",
+   "replacement": "平台整体停服，迁移至 TokenHub / 百炼 / 硅基流动"
+  },
+  {
+   "provider_id": "iflytek_spark",
+   "deprecated_items": [
+    "spark-max",
+    "generalv3.5-max 套餐"
+   ],
+   "sunset_date": "2026-03-10",
+   "replacement": "4.0Ultra",
+   "vendor_id": "iflytek_spark",
+   "interface": "chat",
+   "region": "cn",
+   "applicable_endpoints": [
+    "https://spark-api-open.xf-yun.com/v1"
+   ],
+   "source_url": "https://www.xfyun.cn/doc/spark/HTTP%E8%B0%83%E7%94%A8%E6%96%87%E6%A1%A3.html",
+   "verified_at": "2026-12-07"
+  },
+  {
+   "provider_id": "fish_audio",
+   "deprecated_items": [
+    "s1",
+    "transcribe-1"
+   ],
+   "sunset_date": "2026-12-31",
+   "replacement": "s3-pro / transcribe-2-pro",
+   "vendor_id": "fish_audio",
+   "interface": "tts",
+   "region": "global",
+   "applicable_endpoints": [
+    "https://api.fish.audio/v1"
+   ],
+   "source_url": "https://docs.fish.audio/docs/products/tts",
+   "verified_at": "2026-12-07"
+  },
+  {
+   "provider_id": "volcengine_ark",
+   "deprecated_items": [
+    "doubao-seed-2-0-pro-260215"
+   ],
+   "sunset_date": "2026-12-31",
+   "replacement": "doubao-seed-2-1-pro-260915（官方仅标注“即将下线”，未给确切日期）",
+   "vendor_id": "volcengine_ark",
+   "interface": "chat",
+   "region": "cn",
+   "applicable_endpoints": [
+    "https://ark.cn-beijing.volces.com/api/v3"
+   ],
+   "source_url": "https://www.volcengine.com/docs/82379/1330310",
+   "verified_at": "2026-12-07"
+  },
+  {
+   "provider_id": "assemblyai",
+   "deprecated_items": [
+    "universal-3-5-pro"
+   ],
+   "sunset_date": "2026-12-07",
+   "replacement": "assemblyai-stt-3-7",
+   "vendor_id": "assemblyai",
+   "interface": "stt",
+   "region": "global",
+   "applicable_endpoints": [
+    "https://api.assemblyai.com/v2"
+   ],
+   "source_url": "https://www.assemblyai.com/docs/models",
+   "verified_at": "2026-12-07"
+  },
+  {
+   "provider_id": "tencent_asr",
+   "deprecated_items": [
+    "一句话识别(旧) v1 接口"
+   ],
+   "sunset_date": "2026-09-24",
+   "replacement": "一句话识别(新) v3 接口",
+   "vendor_id": "tencent_asr",
+   "interface": "stt",
+   "region": "cn",
+   "applicable_endpoints": [
+    "https://asr.tencentcloudapi.com"
+   ],
+   "source_url": "https://cloud.tencent.com/document/api/1093/35646",
+   "verified_at": "2026-12-07"
+  },
+  {
+   "provider_id": "deepseek",
+   "deprecated_items": [
+    "deepseek-chat",
+    "deepseek-reasoner"
+   ],
+   "sunset_date": "2026-12-07",
+   "replacement": "deepseek-v4-pro / deepseek-flash",
+   "vendor_id": "deepseek",
+   "interface": "chat",
+   "region": "cn",
+   "applicable_endpoints": [
+    "https://api.deepseek.com"
+   ],
+   "source_url": "https://api-docs.deepseek.com/quick_start/pricing",
+   "verified_at": "2026-12-07"
+  }
+ ],
+ "providers": [
+  {
+   "id": "openai",
+   "name": "OpenAI",
+   "category": "llm",
+   "region": "global",
+   "protocol": "openai_compat",
+   "base_url": "https://api.openai.com/v1",
+   "endpoint_path": "/chat/completions",
+   "supports_streaming": true,
+   "supports_model_list": true,
+   "auth": {
+    "type": "bearer",
+    "header": "Authorization",
+    "required_fields": [
+     "api_key"
+    ],
+    "extra_headers": {},
+    "optional_fields": []
+   },
+   "default_models": [
+    {
+     "id": "gpt-6.2-astra",
+     "label": "旗舰主力",
+     "capabilities": [
+      "chat",
+      "vision",
+      "tools",
+      "reasoning"
+     ]
+    },
+    {
+     "id": "gpt-6.2-sol",
+     "label": "均衡/编程",
+     "capabilities": [
+      "chat",
+      "vision",
+      "tools",
+      "reasoning",
+      "coding"
+     ]
+    },
+    {
+     "id": "gpt-6.1-terra",
+     "label": "视觉推理/Computer Use",
+     "capabilities": [
+      "chat",
+      "vision",
+      "tools",
+      "reasoning",
+      "computer_use"
+     ]
+    },
+    {
+     "id": "gpt-6-luna",
+     "label": "极速低价",
+     "capabilities": [
+      "chat",
+      "tools"
+     ]
+    },
+    {
+     "id": "gpt-oss-120b",
+     "label": "开放权重",
+     "capabilities": [
+      "chat",
+      "reasoning"
+     ]
+    }
+   ],
+   "tts_options": null,
+   "stt_options": null,
+   "notes": "新项目建议走 /v1/responses；GET /v1/models 返回 shutdown_date 可用于程序化停服监控；gpt-5*/o3* 于 2026-12-11 关停，严禁作默认值；gpt-6-rosalind 仅限获批 Research 客户。",
+   "doc_url": "https://developers.openai.com/api/docs/deprecations",
+   "driver": "openai_compat",
+   "support_tier": "builtin"
+  },
+  {
+   "id": "anthropic",
+   "name": "Anthropic Claude",
+   "category": "llm",
+   "region": "global",
+   "protocol": "anthropic_messages",
+   "base_url": "https://api.anthropic.com",
+   "endpoint_path": "/v1/messages",
+   "supports_streaming": true,
+   "supports_model_list": true,
+   "auth": {
+    "type": "x-api-key",
+    "header": "x-api-key",
+    "required_fields": [
+     "api_key"
+    ],
+    "extra_headers": {
+     "anthropic-version": "2023-06-01"
+    },
+    "optional_fields": []
+   },
+   "default_models": [
+    {
+     "id": "claude-opus-5-5",
+     "label": "旗舰主力",
+     "capabilities": [
+      "chat",
+      "vision",
+      "tools",
+      "reasoning",
+      "agentic_coding"
+     ]
+    },
+    {
+     "id": "claude-sonnet-5-5",
+     "label": "均衡主力",
+     "capabilities": [
+      "chat",
+      "vision",
+      "tools",
+      "reasoning"
+     ]
+    },
+    {
+     "id": "claude-haiku-5-5",
+     "label": "极速低价",
+     "capabilities": [
+      "chat",
+      "vision",
+      "tools"
+     ]
+    },
+    {
+     "id": "claude-fable-5-2",
+     "label": "深度推理",
+     "capabilities": [
+      "chat",
+      "vision",
+      "tools",
+      "reasoning",
+      "long_horizon"
+     ]
+    },
+    {
+     "id": "claude-mythos-5-2",
+     "label": "高难推理",
+     "capabilities": [
+      "chat",
+      "vision",
+      "tools",
+      "reasoning"
+     ]
+    }
+   ],
+   "tts_options": null,
+   "stt_options": null,
+   "notes": "max_tokens 必填；system 为顶层字段；thinking 支持 adaptive/between_tools/disabled 三态，disabled 不被支持时会 400；anthropic-version 基线 2023-06-01 仍可用，最新版本 2026-10-21 已移除 temperature/top_p/top_k（确切版本号待人工复核）。",
+   "doc_url": "https://platform.claude.com/docs/en/about-claude/models/overview",
+   "driver": "anthropic",
+   "support_tier": "builtin"
+  },
+  {
+   "id": "google_gemini",
+   "name": "Google Gemini API (AI Studio)",
+   "category": "llm",
+   "region": "global",
+   "protocol": "google_genai",
+   "base_url": "https://generativelanguage.googleapis.com/v1beta",
+   "endpoint_path": "/models/{model}:generateContent",
+   "supports_streaming": true,
+   "supports_model_list": true,
+   "auth": {
+    "type": "api_key_header",
+    "header": "x-goog-api-key",
+    "required_fields": [
+     "api_key"
+    ],
+    "extra_headers": {},
+    "optional_fields": []
+   },
+   "default_models": [
+    {
+     "id": "gemini-4-carbon",
+     "label": "旗舰主力",
+     "capabilities": [
+      "chat",
+      "vision",
+      "tools",
+      "reasoning"
+     ]
+    },
+    {
+     "id": "gemini-4-neon",
+     "label": "均衡",
+     "capabilities": [
+      "chat",
+      "vision",
+      "tools"
+     ]
+    },
+    {
+     "id": "gemini-4-hydrogen",
+     "label": "极速低价",
+     "capabilities": [
+      "chat",
+      "vision"
+     ]
+    },
+    {
+     "id": "gemini-3.8-flash",
+     "label": "高性价比",
+     "capabilities": [
+      "chat",
+      "vision",
+      "tools"
+     ]
+    },
+    {
+     "id": "gemini-4-live",
+     "label": "实时语音",
+     "capabilities": [
+      "chat",
+      "audio_in",
+      "audio_out",
+      "realtime"
+     ]
+    }
+   ],
+   "tts_options": null,
+   "stt_options": null,
+   "notes": "流式须用 :streamGenerateContent?alt=sse；gemini-4-argon 于 2026-12-15 下架并路由至 carbon；gemini-2.5-flash/pro 已弃用且静默路由；模型 ID 分 stable/preview/latest/experimental 四类。",
+   "doc_url": "https://ai.google.dev/gemini-api/docs/models",
+   "driver": "gemini",
+   "support_tier": "builtin"
+  },
+  {
+   "id": "xai",
+   "name": "xAI Grok",
+   "category": "llm",
+   "region": "global",
+   "protocol": "openai_compat",
+   "base_url": "https://api.x.ai/v1",
+   "endpoint_path": "/chat/completions",
+   "supports_streaming": true,
+   "supports_model_list": true,
+   "auth": {
+    "type": "bearer",
+    "header": "Authorization",
+    "required_fields": [
+     "api_key"
+    ],
+    "extra_headers": {},
+    "optional_fields": []
+   },
+   "default_models": [
+    {
+     "id": "grok-4.7",
+     "label": "旗舰主力/编程",
+     "capabilities": [
+      "chat",
+      "vision",
+      "tools",
+      "reasoning",
+      "coding"
+     ]
+    },
+    {
+     "id": "grok-4.7-latest",
+     "label": "滚动最新",
+     "capabilities": [
+      "chat",
+      "vision",
+      "tools",
+      "reasoning"
+     ]
+    }
+   ],
+   "tts_options": null,
+   "stt_options": null,
+   "notes": "别名规则：无后缀=最新稳定、-latest=最新、-<date>=固定快照；grok-4.20 及更新模型不支持 logprobs/top_logprobs（静默忽略）；无内置实时数据，需启用 Web Search / X Search 服务端工具；Responses API 下 grok-4.7 恒返回 reasoning.encrypted_content。",
+   "doc_url": "https://docs.grok.com/developers/models",
+   "driver": "openai_compat",
+   "support_tier": "builtin"
+  },
+  {
+   "id": "mistral",
+   "name": "Mistral AI",
+   "category": "llm",
+   "region": "global",
+   "protocol": "openai_compat",
+   "base_url": "https://api.mistral.ai/v1",
+   "endpoint_path": "/chat/completions",
+   "supports_streaming": true,
+   "supports_model_list": true,
+   "auth": {
+    "type": "bearer",
+    "header": "Authorization",
+    "required_fields": [
+     "api_key"
+    ],
+    "extra_headers": {},
+    "optional_fields": []
+   },
+   "default_models": [
+    {
+     "id": "mistral-large-2512",
+     "label": "旗舰主力",
+     "capabilities": [
+      "chat",
+      "tools"
+     ]
+    },
+    {
+     "id": "mistral-medium-3-5",
+     "label": "均衡",
+     "capabilities": [
+      "chat",
+      "tools",
+      "vision"
+     ]
+    },
+    {
+     "id": "magistral-medium-2509",
+     "label": "深度推理",
+     "capabilities": [
+      "chat",
+      "reasoning"
+     ]
+    },
+    {
+     "id": "devstral-2512",
+     "label": "编程",
+     "capabilities": [
+      "chat",
+      "coding",
+      "tools"
+     ]
+    }
+   ],
+   "tts_options": null,
+   "stt_options": null,
+   "notes": "退役节奏极快（按季度批量下线），必须建立模型白名单；mistral-large-2512 与 mistral-medium-3-5 均于 2027-04-30 退役；codestral 系列 2026-12-31 退役且无官方一对一替代；Mistral Large 4 / Small 4 的精确 ID 待人工复核。",
+   "doc_url": "https://docs.mistral.ai/getting-started/models/models_overview/",
+   "driver": "openai_compat",
+   "support_tier": "builtin"
+  },
+  {
+   "id": "cohere",
+   "name": "Cohere",
+   "category": "llm",
+   "region": "global",
+   "protocol": "custom_rest",
+   "base_url": "https://api.cohere.com",
+   "endpoint_path": "/v2/chat",
+   "supports_streaming": true,
+   "supports_model_list": true,
+   "auth": {
+    "type": "bearer",
+    "header": "Authorization",
+    "required_fields": [
+     "api_key"
+    ],
+    "extra_headers": {},
+    "optional_fields": []
+   },
+   "default_models": [
+    {
+     "id": "command-a-plus-05-2026",
+     "label": "旗舰主力",
+     "capabilities": [
+      "chat",
+      "vision",
+      "tools"
+     ]
+    },
+    {
+     "id": "command-a-reasoning-08-2025",
+     "label": "深度推理",
+     "capabilities": [
+      "chat",
+      "reasoning"
+     ]
+    },
+    {
+     "id": "command-a-vision-07-2025",
+     "label": "视觉多模态",
+     "capabilities": [
+      "chat",
+      "vision"
+     ]
+    },
+    {
+     "id": "command-a-translate-08-2025",
+     "label": "翻译专用",
+     "capabilities": [
+      "chat",
+      "translate"
+     ]
+    }
+   ],
+   "tts_options": null,
+   "stt_options": null,
+   "notes": "v2 协议与 OpenAI 不兼容，不能直接套 OpenAI 客户端；RAG 场景需另配 embed-v5.0-pro / rerank-v5.0-pro；audio 转写模型为 cohere-transcribe-03-2026。",
+   "doc_url": "https://docs.cohere.com/docs/models",
+   "driver": "",
+   "support_tier": "catalog"
+  },
+  {
+   "id": "perplexity",
+   "name": "Perplexity",
+   "category": "llm",
+   "region": "global",
+   "protocol": "openai_compat",
+   "base_url": "https://api.perplexity.ai",
+   "endpoint_path": "/chat/completions",
+   "supports_streaming": true,
+   "supports_model_list": false,
+   "auth": {
+    "type": "bearer",
+    "header": "Authorization",
+    "required_fields": [
+     "api_key"
+    ],
+    "extra_headers": {},
+    "optional_fields": []
+   },
+   "default_models": [
+    {
+     "id": "sonar-pro",
+     "label": "联网检索问答",
+     "capabilities": [
+      "chat",
+      "web_search",
+      "citations"
+     ]
+    }
+   ],
+   "tts_options": null,
+   "stt_options": null,
+   "notes": "返回体含 citations 扩展字段；模型清单与精确 ID 待人工复核；不适合作为通用对话主模型，建议仅用于需要实时联网检索的场景。",
+   "doc_url": "https://docs.perplexity.ai",
+   "driver": "openai_compat",
+   "support_tier": "builtin"
+  },
+  {
+   "id": "deepseek",
+   "name": "DeepSeek",
+   "category": "llm",
+   "region": "cn",
+   "protocol": "openai_compat",
+   "base_url": "https://api.deepseek.com",
+   "endpoint_path": "/chat/completions",
+   "supports_streaming": true,
+   "supports_model_list": true,
+   "auth": {
+    "type": "bearer",
+    "header": "Authorization",
+    "required_fields": [
+     "api_key"
+    ],
+    "extra_headers": {},
+    "optional_fields": []
+   },
+   "default_models": [
+    {
+     "id": "deepseek-v4-pro",
+     "label": "旗舰/深度推理",
+     "capabilities": [
+      "chat",
+      "tools",
+      "reasoning",
+      "json"
+     ]
+    },
+    {
+     "id": "deepseek-flash",
+     "label": "极速低价/视觉",
+     "capabilities": [
+      "chat",
+      "vision",
+      "tools",
+      "reasoning",
+      "json"
+     ]
+    }
+   ],
+   "tts_options": null,
+   "stt_options": null,
+   "notes": "默认开启 thinking 模式，纯文本任务需显式关闭；另有 Anthropic 兼容端点 https://api.deepseek.com/anthropic 与 Responses API；deepseek-v4-flash 旧名仍接受但已退役并静默路由；计费分高峰/低谷（高峰为 UTC 01-04、06-10 工作日）。",
+   "doc_url": "https://api-docs.deepseek.com/quick_start/pricing",
+   "driver": "openai_compat",
+   "support_tier": "builtin"
+  },
+  {
+   "id": "dashscope",
+   "name": "阿里云百炼 (Qwen / DashScope)",
+   "category": "llm",
+   "region": "cn",
+   "protocol": "openai_compat",
+   "base_url": "https://dashscope.aliyuncs.com/compatible-mode/v1",
+   "endpoint_path": "/chat/completions",
+   "supports_streaming": true,
+   "supports_model_list": true,
+   "auth": {
+    "type": "bearer",
+    "header": "Authorization",
+    "required_fields": [
+     "api_key"
+    ],
+    "extra_headers": {},
+    "optional_fields": []
+   },
+   "default_models": [
+    {
+     "id": "qwen4-max",
+     "label": "旗舰主力/视觉",
+     "capabilities": [
+      "chat",
+      "vision",
+      "tools",
+      "reasoning"
+     ]
+    },
+    {
+     "id": "qwen3.7-plus",
+     "label": "均衡",
+     "capabilities": [
+      "chat",
+      "vision",
+      "tools"
+     ]
+    },
+    {
+     "id": "qwen3.8-flash",
+     "label": "极速低价",
+     "capabilities": [
+      "chat",
+      "tools"
+     ]
+    },
+    {
+     "id": "qwen3.8-omni-flash",
+     "label": "全模态",
+     "capabilities": [
+      "chat",
+      "vision",
+      "audio_in",
+      "audio_out"
+     ]
+    },
+    {
+     "id": "qwen3.8-omni-flash-realtime",
+     "label": "实时音视频",
+     "capabilities": [
+      "chat",
+      "audio_in",
+      "audio_out",
+      "realtime"
+     ]
+    }
+   ],
+   "tts_options": null,
+   "stt_options": null,
+   "notes": "兼容模式与原生模式（/api/v1）密钥相同但报文不同；三方模型走命名空间前缀，如 kimi/kimi-k3、ZHIPU/GLM-5.3；音频类（CosyVoice/Qwen-TTS/ASR）必须走原生 /api/v1，兼容模式不支持。",
+   "doc_url": "https://help.aliyun.com/zh/model-studio/models",
+   "driver": "openai_compat",
+   "support_tier": "builtin"
+  },
+  {
+   "id": "zhipu",
+   "name": "智谱 BigModel (GLM)",
+   "category": "llm",
+   "region": "cn",
+   "protocol": "openai_compat",
+   "base_url": "https://open.bigmodel.cn/api/paas/v4",
+   "endpoint_path": "/chat/completions",
+   "supports_streaming": true,
+   "supports_model_list": true,
+   "auth": {
+    "type": "bearer",
+    "header": "Authorization",
+    "required_fields": [
+     "api_key"
+    ],
+    "extra_headers": {},
+    "optional_fields": []
+   },
+   "default_models": [
+    {
+     "id": "glm-5.4",
+     "label": "旗舰主力",
+     "capabilities": [
+      "chat",
+      "vision",
+      "tools",
+      "reasoning",
+      "coding"
+     ]
+    },
+    {
+     "id": "glm-5.3",
+     "label": "编程/Agent",
+     "capabilities": [
+      "chat",
+      "tools",
+      "coding"
+     ]
+    },
+    {
+     "id": "glm-5.3-flash",
+     "label": "多模态均衡",
+     "capabilities": [
+      "chat",
+      "vision",
+      "tools"
+     ]
+    },
+    {
+     "id": "glm-5.3-flashx",
+     "label": "极速低价",
+     "capabilities": [
+      "chat",
+      "vision"
+     ]
+    },
+    {
+     "id": "glm-4.7-flash",
+     "label": "免费额度",
+     "capabilities": [
+      "chat"
+     ]
+    }
+   ],
+   "tts_options": null,
+   "stt_options": null,
+   "notes": "免费档（glm-4.7-flash / glm-4.6v-flash）有并发与速率限制；GLM-5.3-FlashX 为 200 tok/s 加速版；TTS/ASR 为同域独立路径（glm-tts / glm-asr-2512）。",
+   "doc_url": "https://docs.bigmodel.cn/cn/guide/start/model-overview",
+   "driver": "openai_compat",
+   "support_tier": "builtin"
+  },
+  {
+   "id": "moonshot",
+   "name": "月之暗面 Kimi (Moonshot)",
+   "category": "llm",
+   "region": "cn",
+   "protocol": "openai_compat",
+   "base_url": "https://api.moonshot.cn/v1",
+   "endpoint_path": "/chat/completions",
+   "supports_streaming": true,
+   "supports_model_list": true,
+   "auth": {
+    "type": "bearer",
+    "header": "Authorization",
+    "required_fields": [
+     "api_key"
+    ],
+    "extra_headers": {},
+    "optional_fields": []
+   },
+   "default_models": [
+    {
+     "id": "kimi-k3.1-pro",
+     "label": "旗舰主力/长上下文",
+     "capabilities": [
+      "chat",
+      "tools",
+      "reasoning"
+     ]
+    },
+    {
+     "id": "kimi-k3.1-pro-highspeed",
+     "label": "极速",
+     "capabilities": [
+      "chat",
+      "tools",
+      "reasoning"
+     ]
+    },
+    {
+     "id": "kimi-k3",
+     "label": "均衡",
+     "capabilities": [
+      "chat",
+      "tools",
+      "reasoning"
+     ]
+    },
+    {
+     "id": "kimi-k2.7-code",
+     "label": "编程",
+     "capabilities": [
+      "chat",
+      "coding",
+      "tools"
+     ]
+    }
+   ],
+   "tts_options": null,
+   "stt_options": null,
+   "notes": "max_tokens 已弃用，必须改用 max_completion_tokens（默认 131072，上限 1048576）；K3.1 系列始终开启思考，reasoning_effort 取 low/high/max，默认 max；K2.7-Code 传 thinking.type=disabled 会报错。",
+   "doc_url": "https://platform.moonshot.cn/docs/api/chat",
+   "driver": "openai_compat",
+   "support_tier": "builtin"
+  },
+  {
+   "id": "volcengine_ark",
+   "name": "字节火山方舟 (豆包 Doubao)",
+   "category": "llm",
+   "region": "cn",
+   "protocol": "openai_compat",
+   "base_url": "https://ark.cn-beijing.volces.com/api/v3",
+   "endpoint_path": "/chat/completions",
+   "supports_streaming": true,
+   "supports_model_list": true,
+   "auth": {
+    "type": "bearer",
+    "header": "Authorization",
+    "required_fields": [
+     "api_key"
+    ],
+    "extra_headers": {},
+    "optional_fields": []
+   },
+   "default_models": [
+    {
+     "id": "doubao-seed-2-1-pro-260915",
+     "label": "旗舰主力/深度思考",
+     "capabilities": [
+      "chat",
+      "vision",
+      "tools",
+      "reasoning",
+      "gui"
+     ]
+    },
+    {
+     "id": "doubao-seed-2-1-lite-260915",
+     "label": "均衡/高限流",
+     "capabilities": [
+      "chat",
+      "vision",
+      "tools",
+      "reasoning"
+     ]
+    },
+    {
+     "id": "doubao-seed-2-1-turbo-260628",
+     "label": "极速低价",
+     "capabilities": [
+      "chat",
+      "vision",
+      "tools"
+     ]
+    },
+    {
+     "id": "doubao-seed-evolving",
+     "label": "滚动最新",
+     "capabilities": [
+      "chat",
+      "vision",
+      "tools",
+      "reasoning"
+     ]
+    },
+    {
+     "id": "doubao-seed-2-0-lite-260428",
+     "label": "LTS 长期支持",
+     "capabilities": [
+      "chat",
+      "vision",
+      "tools"
+     ]
+    }
+   ],
+   "tts_options": null,
+   "stt_options": null,
+   "notes": "新版可直接填 Model ID，无需创建 ep- 推理接入点（旧 ep- 仍兼容）；深度思考默认开启，关闭用 thinking.type=disabled（Chat）或 reasoning.effort=minimal（Responses）；doubao-seed-2-0-pro-260215 即将下线；限流为非刚性保障。",
+   "doc_url": "https://www.volcengine.com/docs/82379/1330310",
+   "driver": "openai_compat",
+   "support_tier": "builtin"
+  },
+  {
+   "id": "minimax",
+   "name": "MiniMax (LLM)",
+   "category": "llm",
+   "region": "cn",
+   "protocol": "openai_compat",
+   "base_url": "https://api.minimaxi.com/v1",
+   "endpoint_path": "/chat/completions",
+   "supports_streaming": true,
+   "supports_model_list": false,
+   "auth": {
+    "type": "bearer",
+    "header": "Authorization",
+    "required_fields": [
+     "api_key"
+    ],
+    "extra_headers": {},
+    "optional_fields": []
+   },
+   "default_models": [
+    {
+     "id": "MiniMax-M4",
+     "label": "旗舰主力（开源）",
+     "capabilities": [
+      "chat",
+      "tools",
+      "reasoning"
+     ]
+    },
+    {
+     "id": "MiniMax-M3.1-Flash",
+     "label": "极速低价",
+     "capabilities": [
+      "chat",
+      "tools"
+     ]
+    }
+   ],
+   "tts_options": null,
+   "stt_options": null,
+   "notes": "模型 ID 大小写敏感，MiniMax-M4 的精确串待人工复核（发布说明仅给产品名）；TTS 走同域 /t2a_v2，不在 /chat/completions 下。",
+   "doc_url": "https://platform.minimaxi.com/docs/release-notes/models",
+   "driver": "openai_compat",
+   "support_tier": "builtin"
+  },
+  {
+   "id": "tencent_tokenhub",
+   "name": "腾讯云 TokenHub (混元 Hy / 多模型)",
+   "category": "llm",
+   "region": "cn",
+   "protocol": "openai_compat",
+   "base_url": "https://tokenhub.tencentmaas.com/v1",
+   "endpoint_path": "/chat/completions",
+   "supports_streaming": true,
+   "supports_model_list": true,
+   "auth": {
+    "type": "bearer",
+    "header": "Authorization",
+    "required_fields": [
+     "api_key"
+    ],
+    "extra_headers": {},
+    "optional_fields": []
+   },
+   "default_models": [
+    {
+     "id": "hy3-preview",
+     "label": "旗舰主力（混元自研）",
+     "capabilities": [
+      "chat",
+      "tools",
+      "reasoning"
+     ]
+    },
+    {
+     "id": "deepseek-v4-pro",
+     "label": "深度推理",
+     "capabilities": [
+      "chat",
+      "tools",
+      "reasoning"
+     ]
+    },
+    {
+     "id": "glm-5.1",
+     "label": "编程/Agent",
+     "capabilities": [
+      "chat",
+      "tools",
+      "coding"
+     ]
+    },
+    {
+     "id": "kimi-k2.6",
+     "label": "长上下文",
+     "capabilities": [
+      "chat",
+      "tools"
+     ]
+    },
+    {
+     "id": "minimax-m2.7",
+     "label": "均衡",
+     "capabilities": [
+      "chat",
+      "tools"
+     ]
+    }
+   ],
+   "tts_options": null,
+   "stt_options": null,
+   "notes": "三入口必须拆分：在线推理 /v1、Token Plan https://api.lkeap.cloud.tencent.com/plan/v3、Anthropic 协议 /plan/anthropic；Token Plan 禁止用于自动化脚本或批量调用；旧混元 api.hunyuan.cloud.tencent.com 已停止新购，HY2.0/T1/TurboS 于 2026-06-10 下线。",
+   "doc_url": "https://cloud.tencent.com/document/product/1823/131382",
+   "driver": "openai_compat",
+   "support_tier": "builtin"
+  },
+  {
+   "id": "baidu_qianfan",
+   "name": "百度千帆 (文心 ERNIE)",
+   "category": "llm",
+   "region": "cn",
+   "protocol": "openai_compat",
+   "base_url": "https://qianfan.baidubce.com/v2",
+   "endpoint_path": "/chat/completions",
+   "supports_streaming": true,
+   "supports_model_list": false,
+   "auth": {
+    "type": "bearer",
+    "header": "Authorization",
+    "required_fields": [
+     "api_key"
+    ],
+    "extra_headers": {},
+    "optional_fields": []
+   },
+   "default_models": [
+    {
+     "id": "ERNIE-5.5-Flash-Preview",
+     "label": "旗舰主力",
+     "capabilities": [
+      "chat",
+      "tools",
+      "reasoning"
+     ]
+    },
+    {
+     "id": "ERNIE-Light-DT-1.0",
+     "label": "长上下文",
+     "capabilities": [
+      "chat",
+      "long_context"
+     ]
+    }
+   ],
+   "tts_options": null,
+   "stt_options": null,
+   "notes": "API Key 永久有效；部分模型 model 字段需填控制台接入点 ID（am-xxxxxxxx）而非模型名；支持自定义 header 传 appid 做调用量与账单区分；无 IAM 鉴权。",
+   "doc_url": "https://cloud.baidu.com/doc/qianfan/s/Hmh4suq26",
+   "driver": "openai_compat",
+   "support_tier": "builtin"
+  },
+  {
+   "id": "iflytek_spark",
+   "name": "讯飞星火 (Spark)",
+   "category": "llm",
+   "region": "cn",
+   "protocol": "openai_compat",
+   "base_url": "https://spark-api-open.xf-yun.com/v1",
+   "endpoint_path": "/chat/completions",
+   "supports_streaming": true,
+   "supports_model_list": false,
+   "auth": {
+    "type": "bearer",
+    "header": "Authorization",
+    "required_fields": [
+     "api_password"
+    ],
+    "extra_headers": {},
+    "optional_fields": []
+   },
+   "default_models": [
+    {
+     "id": "4.0Ultra",
+     "label": "旗舰主力",
+     "capabilities": [
+      "chat",
+      "tools",
+      "web_search"
+     ]
+    },
+    {
+     "id": "generalv3.5",
+     "label": "均衡（Max 档）",
+     "capabilities": [
+      "chat",
+      "tools",
+      "web_search"
+     ]
+    },
+    {
+     "id": "pro-128k",
+     "label": "长上下文",
+     "capabilities": [
+      "chat",
+      "long_context"
+     ]
+    },
+    {
+     "id": "lite",
+     "label": "极速免费",
+     "capabilities": [
+      "chat"
+     ]
+    }
+   ],
+   "tts_options": null,
+   "stt_options": null,
+   "notes": "model 字段使用别名枚举而非标准 ID：4.0Ultra / generalv3.5 / max-32k / generalv3 / pro-128k / lite；鉴权值是控制台 APIPassword，不是 APIKey；Max 套餐已于 2026-03-10 下线并入 Ultra；X1.5 等新模型需查控制台。",
+   "doc_url": "https://www.xfyun.cn/doc/spark/HTTP%E8%B0%83%E7%94%A8%E6%96%87%E6%A1%A3.html",
+   "driver": "openai_compat",
+   "support_tier": "builtin"
+  },
+  {
+   "id": "stepfun",
+   "name": "阶跃星辰 StepFun",
+   "category": "llm",
+   "region": "cn",
+   "protocol": "openai_compat",
+   "base_url": "https://api.stepfun.com/v1",
+   "endpoint_path": "/chat/completions",
+   "supports_streaming": true,
+   "supports_model_list": true,
+   "auth": {
+    "type": "bearer",
+    "header": "Authorization",
+    "required_fields": [
+     "api_key"
+    ],
+    "extra_headers": {},
+    "optional_fields": []
+   },
+   "default_models": [
+    {
+     "id": "step-5",
+     "label": "旗舰主力/1M 上下文",
+     "capabilities": [
+      "chat",
+      "vision",
+      "tools",
+      "reasoning"
+     ]
+    }
+   ],
+   "tts_options": null,
+   "stt_options": null,
+   "notes": "标准 OpenAI 兼容，接入坑点最少；多模态与语音为独立 endpoint，不在 /chat/completions 下。",
+   "doc_url": "https://platform.stepfun.com",
+   "driver": "openai_compat",
+   "support_tier": "builtin"
+  },
+  {
+   "id": "elevenlabs",
+   "name": "ElevenLabs (TTS)",
+   "category": "tts",
+   "region": "global",
+   "protocol": "elevenlabs",
+   "base_url": "https://api.elevenlabs.io/v1",
+   "endpoint_path": "/text-to-speech/{voice_id}",
+   "supports_streaming": true,
+   "supports_model_list": true,
+   "auth": {
+    "type": "x-api-key",
+    "header": "xi-api-key",
+    "required_fields": [
+     "api_key",
+     "voice_id"
+    ],
+    "extra_headers": {},
+    "optional_fields": []
+   },
+   "default_models": [
+    {
+     "id": "eleven_v4",
+     "label": "旗舰音质",
+     "capabilities": [
+      "tts",
+      "multilingual",
+      "emotion"
+     ]
+    },
+    {
+     "id": "eleven_multilingual_v2",
+     "label": "稳定多语种",
+     "capabilities": [
+      "tts",
+      "multilingual"
+     ]
+    }
+   ],
+   "tts_options": {
+    "model_id": "eleven_v4",
+    "voice_field": "voice_id",
+    "voice_samples": [
+     "JBFqnCBsd6RMkjVDRZzb",
+     "21m00Tcm4TlvDv9rOQto"
+    ],
+    "output_formats": {
+     "wav": true,
+     "pcm": true,
+     "mp3": true,
+     "opus": true
+    },
+    "supports_emotion": true,
+    "supports_clone": true,
+    "language_param": "language_code",
+    "language_auto_allowed": true
+   },
+   "stt_options": null,
+   "notes": "output_format 是 query 参数不是 body；wav_44100/pcm_44100 需 Pro 档及以上；multilingual_v2 不支持 language_code；optimize_streaming_latency 已废弃；ulaw/alaw/pcm 与 reverb/pan 同时设置会 400；GET /v1/models 可查 can_do_text_to_speech。",
+   "doc_url": "https://elevenlabs.io/docs/api-reference/text-to-speech/convert",
+   "driver": "elevenlabs",
+   "support_tier": "builtin"
+  },
+  {
+   "id": "fish_audio",
+   "name": "Fish Audio (TTS)",
+   "category": "tts",
+   "region": "global",
+   "protocol": "fish_audio",
+   "base_url": "https://api.fish.audio/v1",
+   "endpoint_path": "/tts",
+   "supports_streaming": true,
+   "supports_model_list": true,
+   "auth": {
+    "type": "bearer",
+    "header": "Authorization",
+    "required_fields": [
+     "api_key"
+    ],
+    "extra_headers": {},
+    "optional_fields": []
+   },
+   "default_models": [
+    {
+     "id": "s3-pro",
+     "label": "旗舰主力",
+     "capabilities": [
+      "tts",
+      "multilingual",
+      "clone"
+     ]
+    },
+    {
+     "id": "s2.1-pro",
+     "label": "上一代稳定",
+     "capabilities": [
+      "tts",
+      "clone"
+     ]
+    },
+    {
+     "id": "drama-3",
+     "label": "表演/导演控制",
+     "capabilities": [
+      "tts",
+      "emotion",
+      "directed"
+     ]
+    }
+   ],
+   "tts_options": {
+    "model_id": "s3-pro",
+    "voice_field": "reference_id",
+    "voice_samples": [
+     "9a9cf47702da476aa4629e2506d4a857"
+    ],
+    "output_formats": {
+     "wav": true,
+     "pcm": true,
+     "mp3": true,
+     "opus": true
+    },
+    "supports_emotion": true,
+    "supports_clone": true,
+    "language_param": null,
+    "language_auto_allowed": true
+   },
+   "stt_options": null,
+   "notes": "模型必须放在请求头 model 而非 body，缺失会落到默认 s2.1-pro；s1 于 2026-12-31 退役，请求将被 s3-pro 承接；npm SDK 0.1.0 默认 s1，必须显式覆盖；官方称 s3-pro 覆盖 68 语种、s2.1-pro 83 语种。 模型必须放在请求头 model（如 s3-pro）而非 body，该头随所选模型变化，不属于静态头。",
+   "doc_url": "https://docs.fish.audio/docs/products/tts",
+   "driver": "fish_audio",
+   "support_tier": "builtin"
+  },
+  {
+   "id": "openai_tts",
+   "name": "OpenAI TTS (Speech API)",
+   "category": "tts",
+   "region": "global",
+   "protocol": "openai_speech",
+   "base_url": "https://api.openai.com/v1",
+   "endpoint_path": "/audio/speech",
+   "supports_streaming": true,
+   "supports_model_list": true,
+   "auth": {
+    "type": "bearer",
+    "header": "Authorization",
+    "required_fields": [
+     "api_key"
+    ],
+    "extra_headers": {},
+    "optional_fields": []
+   },
+   "default_models": [
+    {
+     "id": "gpt-4o-mini-tts",
+     "label": "当前唯一在役（2027-01-06 关停）",
+     "capabilities": [
+      "tts",
+      "instructions",
+      "multilingual"
+     ]
+    }
+   ],
+   "tts_options": {
+    "model_id": "gpt-4o-mini-tts",
+    "voice_field": "voice",
+    "voice_samples": [
+     "marin",
+     "cedar",
+     "coral",
+     "alloy",
+     "nova",
+     "onyx",
+     "shimmer"
+    ],
+    "output_formats": {
+     "wav": true,
+     "pcm": true,
+     "mp3": true,
+     "opus": true,
+     "aac": true,
+     "flac": true
+    },
+    "supports_emotion": true,
+    "supports_clone": true,
+    "language_param": null,
+    "language_auto_allowed": true
+   },
+   "stt_options": null,
+   "notes": "高危：tts-1/tts-1-hd/gpt-4o-mini-tts 全部于 2027-01-06 关停，替代方案 gpt-realtime-2.1-mini 走 Realtime API 且不支持 /v1/audio/speech，属于协议变更；pcm 为 24kHz 16-bit signed LE 裸流；情感控制用 instructions 自然语言；13 个内置音色，推荐 marin/cedar。",
+   "doc_url": "https://developers.openai.com/api/docs/guides/text-to-speech",
+   "driver": "openai_tts",
+   "support_tier": "builtin",
+   "sunset_date": "2027-01-06",
+   "sunset_replacement": "gpt-realtime-2.1-mini（Realtime API，不支持 /v1/audio/speech）"
+  },
+  {
+   "id": "azure_speech",
+   "name": "Azure AI Speech (TTS)",
+   "category": "tts",
+   "region": "global",
+   "protocol": "azure_ssml",
+   "base_url": "https://{region}.tts.speech.microsoft.com",
+   "endpoint_path": "/cognitiveservices/v1",
+   "supports_streaming": true,
+   "supports_model_list": true,
+   "auth": {
+    "type": "api_key_header",
+    "header": "Ocp-Apim-Subscription-Key",
+    "required_fields": [
+     "subscription_key",
+     "region"
+    ],
+    "extra_headers": {
+     "Content-Type": "application/ssml+xml",
+     "X-Microsoft-OutputFormat": "riff-24khz-16bit-mono-pcm",
+     "User-Agent": "desktop-companion"
+    },
+    "optional_fields": []
+   },
+   "default_models": [
+    {
+     "id": "zh-CN-XiaoxiaoNeural",
+     "label": "中文女声/叙事",
+     "capabilities": [
+      "tts",
+      "emotion",
+      "ssml"
+     ]
+    },
+    {
+     "id": "zh-CN-YunxiNeural",
+     "label": "中文男声/12 种风格",
+     "capabilities": [
+      "tts",
+      "emotion",
+      "ssml"
+     ]
+    },
+    {
+     "id": "zh-CN-YunjianNeural",
+     "label": "中文男声/解说",
+     "capabilities": [
+      "tts",
+      "emotion"
+     ]
+    }
+   ],
+   "tts_options": {
+    "model_id": "zh-CN-XiaoxiaoNeural",
+    "voice_field": "ssml_voice_name",
+    "voice_samples": [
+     "zh-CN-XiaoxiaoNeural",
+     "zh-CN-YunxiNeural",
+     "zh-CN-YunjianNeural"
+    ],
+    "output_formats": {
+     "wav": true,
+     "pcm": true,
+     "mp3": true,
+     "opus": true
+    },
+    "supports_emotion": true,
+    "supports_clone": true,
+    "language_param": "ssml_xml_lang",
+    "language_auto_allowed": false
+   },
+   "stt_options": null,
+   "notes": "Content-Type 必须 application/ssml+xml，否则 415；X-Microsoft-OutputFormat 与 User-Agent 必填；SSML xml:lang 必须与 voice 的 locale 一致；单次合成 ≤10 分钟；情感用 mstts:express-as style；返回二进制音频非 JSON。",
+   "doc_url": "https://learn.microsoft.com/en-us/azure/ai-services/speech-service/rest-text-to-speech",
+   "driver": "azure_tts",
+   "support_tier": "builtin"
+  },
+  {
+   "id": "google_tts",
+   "name": "Google Cloud TTS",
+   "category": "tts",
+   "region": "global",
+   "protocol": "google_tts",
+   "base_url": "https://texttospeech.googleapis.com",
+   "endpoint_path": "/v1/text:synthesize",
+   "supports_streaming": false,
+   "supports_model_list": true,
+   "auth": {
+    "type": "oauth2_bearer",
+    "header": "Authorization",
+    "required_fields": [
+     "access_token",
+     "project_id"
+    ],
+    "extra_headers": {},
+    "optional_fields": []
+   },
+   "default_models": [
+    {
+     "id": "zh-CN-Chirp3-HD-Achernar",
+     "label": "旗舰 HD 音色",
+     "capabilities": [
+      "tts",
+      "emotion"
+     ]
+    },
+    {
+     "id": "cmn-CN-Wavenet-A",
+     "label": "稳定 WaveNet",
+     "capabilities": [
+      "tts"
+     ]
+    },
+    {
+     "id": "zh-CN-Standard-A",
+     "label": "极速低价",
+     "capabilities": [
+      "tts"
+     ]
+    }
+   ],
+   "tts_options": {
+    "model_id": "zh-CN-Chirp3-HD-Achernar",
+    "voice_field": "voice.name",
+    "voice_samples": [
+     "zh-CN-Chirp3-HD-Achernar",
+     "cmn-CN-Wavenet-A",
+     "zh-CN-Standard-A"
+    ],
+    "output_formats": {
+     "wav": true,
+     "pcm": false,
+     "mp3": true,
+     "opus": true
+    },
+    "supports_emotion": true,
+    "supports_clone": true,
+    "language_param": "voice.languageCode",
+    "language_auto_allowed": false
+   },
+   "stt_options": null,
+   "notes": "返回为 base64 的 audioContent 需解码；无流式接口；LINEAR16 会带 WAV 头；voice.languageCode 必填（cmn-CN 或 zh-CN）；Journey 音色有 lowLatencyJourneySynthesis 开关，默认上下文感知高延迟；Chirp3-HD 音色名需与官方列表精确匹配。",
+   "doc_url": "https://cloud.google.com/text-to-speech/docs/reference/rest/v1/text/synthesize",
+   "driver": "",
+   "support_tier": "catalog"
+  },
+  {
+   "id": "cartesia",
+   "name": "Cartesia (Sonic TTS)",
+   "category": "tts",
+   "region": "global",
+   "protocol": "cartesia",
+   "base_url": "https://api.cartesia.ai",
+   "endpoint_path": "/tts/bytes",
+   "supports_streaming": true,
+   "supports_model_list": false,
+   "auth": {
+    "type": "bearer",
+    "header": "Authorization",
+    "required_fields": [
+     "api_key"
+    ],
+    "extra_headers": {
+     "Cartesia-Version": "2026-08-14"
+    },
+    "optional_fields": []
+   },
+   "default_models": [
+    {
+     "id": "sonic-3.6",
+     "label": "旗舰主力/超低延迟",
+     "capabilities": [
+      "tts",
+      "realtime",
+      "emotion"
+     ]
+    },
+    {
+     "id": "sonic-3.5",
+     "label": "均衡",
+     "capabilities": [
+      "tts",
+      "realtime"
+     ]
+    },
+    {
+     "id": "sonic-latest",
+     "label": "滚动最新",
+     "capabilities": [
+      "tts",
+      "realtime"
+     ]
+    }
+   ],
+   "tts_options": {
+    "model_id": "sonic-3.6",
+    "voice_field": "voice",
+    "voice_samples": [
+     "db6b0ed5-d5d3-463d-ae85-518a07d3c2b4",
+     "a0e99841-438c-4a64-b679-ae501e7d6091"
+    ],
+    "output_formats": {
+     "wav": true,
+     "pcm": true,
+     "mp3": true
+    },
+    "supports_emotion": true,
+    "supports_clone": true,
+    "language_param": "language",
+    "language_auto_allowed": true
+   },
+   "stt_options": null,
+   "notes": "Cartesia-Version 头必填且需与文档当前版本一致（2026-08-14），缺失或过期直接失败；文本字段名是 transcript 不是 text；language 与 locale 只能传一个，同传 400；情感/语速/音量在 generation_config 内，仅 sonic-3 及以上支持；另有 /tts/sse 与 wss://api.cartesia.ai。",
+   "doc_url": "https://docs.cartesia.ai/api-reference/tts/bytes",
+   "driver": "",
+   "support_tier": "catalog"
+  },
+  {
+   "id": "playht",
+   "name": "PlayHT",
+   "category": "tts",
+   "region": "global",
+   "protocol": "playht",
+   "base_url": "https://api.play.ht",
+   "endpoint_path": "/api/v2/tts/stream",
+   "supports_streaming": true,
+   "supports_model_list": false,
+   "auth": {
+    "type": "custom_headers",
+    "header": "X-USER-ID",
+    "required_fields": [
+     "user_id",
+     "api_key"
+    ],
+    "extra_headers": {},
+    "optional_fields": []
+   },
+   "default_models": [
+    {
+     "id": "Play3.0-mini",
+     "label": "低延迟主力",
+     "capabilities": [
+      "tts",
+      "streaming"
+     ]
+    },
+    {
+     "id": "PlayDialog",
+     "label": "对话式",
+     "capabilities": [
+      "tts",
+      "dialogue"
+     ]
+    },
+    {
+     "id": "PlayDialog-turbo",
+     "label": "极速（Groq 加速）",
+     "capabilities": [
+      "tts",
+      "streaming"
+     ]
+    }
+   ],
+   "tts_options": {
+    "model_id": "Play3.0-mini",
+    "voice_field": "voice",
+    "voice_samples": [
+     "s3://voice-cloning-zero-shot/...",
+     "manifest URL"
+    ],
+    "output_formats": {
+     "wav": true,
+     "pcm": true,
+     "mp3": true
+    },
+    "supports_emotion": true,
+    "supports_clone": true,
+    "language_param": null,
+    "language_auto_allowed": true
+   },
+   "stt_options": null,
+   "notes": "必须同时提供 X-USER-ID 与 Authorization，缺一 401；Authorization 值不带 Bearer 前缀；流式端点速率限制更严；turbo 引擎（PlayDialog-turbo）的 voice 输入格式与常规引擎不同。 鉴权需同时带 X-USER-ID（值为 user_id 字段）与 Authorization（API Key 原值，无 Bearer 前缀）。",
+   "doc_url": "https://docs.play.ht/reference/api-generate-tts-audio-stream",
+   "driver": "",
+   "support_tier": "catalog"
+  },
+  {
+   "id": "minimax_tts",
+   "name": "MiniMax Speech (T2A)",
+   "category": "tts",
+   "region": "cn",
+   "protocol": "minimax_tts",
+   "base_url": "https://api.minimaxi.com/v1",
+   "endpoint_path": "/t2a_v2",
+   "supports_streaming": true,
+   "supports_model_list": false,
+   "auth": {
+    "type": "bearer",
+    "header": "Authorization",
+    "required_fields": [
+     "api_key",
+     "voice_id"
+    ],
+    "extra_headers": {},
+    "optional_fields": []
+   },
+   "default_models": [
+    {
+     "id": "speech-2.8-hd",
+     "label": "高保真主力",
+     "capabilities": [
+      "tts",
+      "emotion",
+      "clone"
+     ]
+    },
+    {
+     "id": "speech-2.8-turbo",
+     "label": "极速低价",
+     "capabilities": [
+      "tts",
+      "emotion"
+     ]
+    }
+   ],
+   "tts_options": {
+    "model_id": "speech-2.8-hd",
+    "voice_field": "voice_id",
+    "voice_samples": [
+     "male-qn-qingse",
+     "female-shaonv",
+     "female-yujie"
+    ],
+    "output_formats": {
+     "wav": true,
+     "pcm": true,
+     "mp3": true,
+     "flac": true
+    },
+    "supports_emotion": true,
+    "supports_clone": true,
+    "language_param": "language_boost",
+    "language_auto_allowed": true
+   },
+   "stt_options": null,
+   "notes": "返回 data.audio 是 hex 编码不是 base64；长文本需 stream:true 走 SSE；异步版为 /t2a_async_v2；language_boost 建议显式指定（Chinese/auto 等），避免中英混读；voice_id 必填。",
+   "doc_url": "https://platform.minimaxi.com/document/T2A%20V2",
+   "driver": "minimax_tts",
+   "support_tier": "builtin"
+  },
+  {
+   "id": "dashscope_qwen_tts",
+   "name": "阿里云百炼 Qwen-TTS",
+   "category": "tts",
+   "region": "cn",
+   "protocol": "dashscope_qwen_tts",
+   "driver": "dashscope_tts",
+   "support_tier": "builtin",
+   "base_url": "https://dashscope.aliyuncs.com/api/v1",
+   "endpoint_path": "/services/aigc/multimodal-generation/generation",
+   "supports_streaming": true,
+   "supports_model_list": false,
+   "auth": {
+    "type": "bearer",
+    "header": "Authorization",
+    "required_fields": [
+     "api_key",
+     "voice"
+    ],
+    "optional_fields": [],
+    "extra_headers": {}
+   },
+   "default_models": [
+    {
+     "id": "qwen-audio-3.1-tts-plus",
+     "label": "高质量主力",
+     "capabilities": [
+      "tts",
+      "instruction",
+      "clone",
+      "voice_design"
+     ]
+    },
+    {
+     "id": "qwen-audio-3.1-tts-flash",
+     "label": "实时低延迟",
+     "capabilities": [
+      "tts",
+      "instruction"
+     ]
+    }
+   ],
+   "tts_options": {
+    "model_id": "qwen-audio-3.1-tts-plus",
+    "voice_field": "voice",
+    "voice_samples": [
+     "Cherry",
+     "Ethan",
+     "Nofish"
+    ],
+    "output_formats": {
+     "wav": true,
+     "pcm": true,
+     "mp3": true
+    },
+    "supports_emotion": true,
+    "supports_clone": true,
+    "language_param": "language_type",
+    "language_auto_allowed": false
+   },
+   "stt_options": null,
+   "notes": "Qwen-TTS 走 HTTP 多模态生成端点（/services/aigc/multimodal-generation/generation），与 CosyVoice 的 /services/aigc/text2speech/speech_synthesis 参数不通用；情感/风格用 instruction 自然语言，且指令语种必须与待合成文本语种一致；音色设计需先以 voice_prompt + preview_text + target_model 创建音色再合成。 Qwen-TTS 与 CosyVoice 是两条产品线、路径不同（CosyVoice 走 /services/aigc/text2speech/speech_synthesis），参数不通用；情感/风格用 instruction 自然语言，且指令语种必须与待合成文本语种一致；音色设计需先以 voice_prompt + preview_text + target_model 创建音色再合成；16 语种 + 20 方言；CosyVoice 具体版本号待人工复核。",
+   "doc_url": "https://help.aliyun.com/zh/model-studio/qwen-tts"
+  },
+  {
+   "id": "dashscope_cosyvoice",
+   "name": "阿里云百炼 CosyVoice",
+   "category": "tts",
+   "region": "cn",
+   "protocol": "dashscope_cosyvoice",
+   "driver": "dashscope_tts",
+   "support_tier": "builtin",
+   "base_url": "https://dashscope.aliyuncs.com/api/v1",
+   "endpoint_path": "/services/aigc/text2speech/speech_synthesis",
+   "supports_streaming": true,
+   "supports_model_list": false,
+   "auth": {
+    "type": "bearer",
+    "header": "Authorization",
+    "required_fields": [
+     "api_key",
+     "voice"
+    ],
+    "optional_fields": [],
+    "extra_headers": {}
+   },
+   "default_models": [
+    {
+     "id": "cosyvoice-v3",
+     "label": "CosyVoice 系列（版本号待复核）",
+     "capabilities": [
+      "tts",
+      "clone"
+     ]
+    }
+   ],
+   "tts_options": {
+    "model_id": "cosyvoice-v3",
+    "voice_field": "voice",
+    "voice_samples": [
+     "longxiaochun"
+    ],
+    "output_formats": {
+     "wav": true,
+     "pcm": true,
+     "mp3": true
+    },
+    "supports_emotion": false,
+    "supports_clone": true,
+    "language_param": "language_type",
+    "language_auto_allowed": false
+   },
+   "stt_options": null,
+   "notes": "CosyVoice 走 /services/aigc/text2speech/speech_synthesis（另有 WebSocket 流式），与 Qwen-TTS 的参数与音色体系不同；cosyvoice 具体版本号仍待人工复核，音色需以控制台实际开通列表为准。",
+   "doc_url": "https://help.aliyun.com/zh/model-studio/qwen-tts"
+  },
+  {
+   "id": "volc_tts",
+   "name": "字节豆包语音合成 (火山引擎)",
+   "category": "tts",
+   "region": "cn",
+   "protocol": "volc_tts",
+   "base_url": "https://openspeech.bytedance.com",
+   "endpoint_path": "/api/v1/tts",
+   "supports_streaming": true,
+   "supports_model_list": false,
+   "auth": {
+    "type": "bearer_semicolon",
+    "header": "Authorization",
+    "required_fields": [
+     "appid",
+     "access_token",
+     "resource_id",
+     "voice_type"
+    ],
+    "extra_headers": {},
+    "optional_fields": []
+   },
+   "default_models": [
+    {
+     "id": "volc.service_type.10029",
+     "label": "大模型语音合成（resource_id）",
+     "capabilities": [
+      "tts",
+      "emotion",
+      "clone"
+     ]
+    }
+   ],
+   "tts_options": {
+    "model_id": "volc.service_type.10029",
+    "voice_field": "voice_type",
+    "voice_samples": [
+     "zh_female_qingxin",
+     "zh_male_wennuanahu",
+     "zh_female_wanwanxiaohe"
+    ],
+    "output_formats": {
+     "wav": true,
+     "pcm": true,
+     "mp3": true,
+     "opus": true
+    },
+    "supports_emotion": true,
+    "supports_clone": true,
+    "language_param": "language",
+    "language_auto_allowed": false
+   },
+   "stt_options": null,
+   "notes": "v1 与 v3 鉴权头格式不同（v1 为 Bearer;token 带分号），resource_id 缺失会 403；新一代端点为 /api/v3/tts/unidirectional，流式走 ws_binary；声音复刻需 5-10 秒样本、每槽位最多 10 次训练；resource_id 具体值需登录控制台确认。 Authorization 为 `Bearer;<access_token>` 形态（分号紧跟 Bearer，非空格），token 由 appid 换取。",
+   "doc_url": "https://www.volcengine.com/product/tts",
+   "driver": "volcengine_tts",
+   "support_tier": "builtin"
+  },
+  {
+   "id": "tencent_tts",
+   "name": "腾讯云语音合成 (TTS)",
+   "category": "tts",
+   "region": "cn",
+   "protocol": "tencent_tc3_tts",
+   "base_url": "https://tts.tencentcloudapi.com",
+   "endpoint_path": "/",
+   "supports_streaming": false,
+   "supports_model_list": false,
+   "auth": {
+    "type": "tc3_hmac_sha256",
+    "header": "Authorization",
+    "required_fields": [
+     "secret_id",
+     "secret_key",
+     "region",
+     "voice_type"
+    ],
+    "extra_headers": {
+     "X-TC-Action": "TextToVoice",
+     "X-TC-Version": "2019-08-23"
+    },
+    "optional_fields": []
+   },
+   "default_models": [
+    {
+     "id": "1001",
+     "label": "精品音色（VoiceType）",
+     "capabilities": [
+      "tts"
+     ]
+    },
+    {
+     "id": "200000000",
+     "label": "一句话复刻 1.0 (WXZL)",
+     "capabilities": [
+      "tts",
+      "clone"
+     ]
+    },
+    {
+     "id": "200000400",
+     "label": "一句话复刻 2.0 (YTLX_V2)",
+     "capabilities": [
+      "tts",
+      "clone"
+     ]
+    }
+   ],
+   "tts_options": {
+    "model_id": "1001",
+    "voice_field": "VoiceType",
+    "voice_samples": [
+     "1001",
+     "101001",
+     "200000000"
+    ],
+    "output_formats": {
+     "wav": true,
+     "pcm": true,
+     "mp3": true
+    },
+    "supports_emotion": true,
+    "supports_clone": true,
+    "language_param": "PrimaryLanguage",
+    "language_auto_allowed": false
+   },
+   "stt_options": null,
+   "notes": "TC3-HMAC-SHA256 签名，Action/Version 走 Header；单次 ≤150 汉字或 500 字母；返回 Audio 为 base64；Codec 默认 wav，可选 mp3/pcm；EmotionCategory 17 种枚举 + EmotionIntensity 50-200；并发：超自然音色 10、精品/大模型 20；EnableSubtitle 部分超自然音色不支持。",
+   "doc_url": "https://cloud.tencent.com/document/api/441/18086",
+   "driver": "",
+   "support_tier": "catalog"
+  },
+  {
+   "id": "iflytek_tts",
+   "name": "讯飞在线语音合成",
+   "category": "tts",
+   "region": "cn",
+   "protocol": "iflytek_ws_tts",
+   "base_url": "wss://tts-api.xfyun.cn",
+   "endpoint_path": "/v2/tts",
+   "supports_streaming": true,
+   "supports_model_list": false,
+   "auth": {
+    "type": "hmac_sha256_signature",
+    "header": "authorization",
+    "required_fields": [
+     "app_id",
+     "api_key",
+     "api_secret",
+     "vcn"
+    ],
+    "extra_headers": {},
+    "optional_fields": []
+   },
+   "default_models": [
+    {
+     "id": "xiaoyan",
+     "label": "标准女声（vcn）",
+     "capabilities": [
+      "tts"
+     ]
+    },
+    {
+     "id": "aisjiuxu",
+     "label": "男声（vcn）",
+     "capabilities": [
+      "tts"
+     ]
+    }
+   ],
+   "tts_options": {
+    "model_id": "xiaoyan",
+    "voice_field": "business.vcn",
+    "voice_samples": [
+     "xiaoyan",
+     "aisjiuxu",
+     "x4_lingxiaoxuan_oral"
+    ],
+    "output_formats": {
+     "wav": true,
+     "pcm": true,
+     "mp3": true,
+     "opus": true
+    },
+    "supports_emotion": false,
+    "supports_clone": true,
+    "language_param": null,
+    "language_auto_allowed": false
+   },
+   "stt_options": null,
+   "notes": "WebSocket 握手签名：date 必须 RFC1123，时钟偏差 >300 秒返回 403；text 需 base64，单次 <8000 字节；aue=raw 为 PCM、aue=lame 必须同时传 sfl=1；vcn 未授权报 11200；原 http://api.xfyun.cn/v1/service/v1/tts 已关闭。 WebSocket 握手需签名头 host（tts-api.xfyun.cn）与 date（RFC1123 时间戳），由签名器实时生成，非静态头。",
+   "doc_url": "https://www.xfyun.cn/doc/tts/online_tts/API.html",
+   "driver": "",
+   "support_tier": "catalog"
+  },
+  {
+   "id": "siliconflow_audio",
+   "name": "硅基流动 Audio (TTS)",
+   "category": "tts",
+   "region": "cn",
+   "protocol": "openai_speech",
+   "base_url": "https://api.siliconflow.cn/v1",
+   "endpoint_path": "/audio/speech",
+   "supports_streaming": true,
+   "supports_model_list": true,
+   "auth": {
+    "type": "bearer",
+    "header": "Authorization",
+    "required_fields": [
+     "api_key"
+    ],
+    "extra_headers": {},
+    "optional_fields": []
+   },
+   "default_models": [
+    {
+     "id": "FunAudioLLM/CosyVoice2-0.5B",
+     "label": "中文主力",
+     "capabilities": [
+      "tts",
+      "clone"
+     ]
+    },
+    {
+     "id": "IndexTeam/Index-TTS",
+     "label": "情感表现",
+     "capabilities": [
+      "tts",
+      "emotion"
+     ]
+    }
+   ],
+   "tts_options": {
+    "model_id": "FunAudioLLM/CosyVoice2-0.5B",
+    "voice_field": "voice",
+    "voice_samples": [
+     "FunAudioLLM/CosyVoice2-0.5B:alex",
+     "FunAudioLLM/CosyVoice2-0.5B:anna"
+    ],
+    "output_formats": {
+     "wav": true,
+     "pcm": true,
+     "mp3": true,
+     "opus": true
+    },
+    "supports_emotion": false,
+    "supports_clone": true,
+    "language_param": null,
+    "language_auto_allowed": true
+   },
+   "stt_options": null,
+   "notes": "模型 ID 必须带命名空间前缀（FunAudioLLM/、IndexTeam/），漏前缀 404；voice 通常为 模型ID:音色名 形式；OpenAI 兼容，可直接复用 openai_speech 适配器。",
+   "doc_url": "https://docs.siliconflow.cn",
+   "driver": "openai_tts",
+   "support_tier": "builtin"
+  },
+  {
+   "id": "edge_tts",
+   "name": "Edge-TTS (免费)",
+   "category": "tts",
+   "region": "local",
+   "protocol": "edge_tts",
+   "base_url": "wss://speech.platform.bing.com/consumer/speech/synthesize/readaloud/edge/v1",
+   "endpoint_path": null,
+   "supports_streaming": true,
+   "supports_model_list": true,
+   "auth": {
+    "type": "none",
+    "header": null,
+    "required_fields": [],
+    "extra_headers": {},
+    "optional_fields": []
+   },
+   "default_models": [
+    {
+     "id": "zh-CN-XiaoxiaoNeural",
+     "label": "中文女声/播报",
+     "capabilities": [
+      "tts"
+     ]
+    },
+    {
+     "id": "zh-CN-YunxiNeural",
+     "label": "中文男声",
+     "capabilities": [
+      "tts"
+     ]
+    },
+    {
+     "id": "zh-CN-YunjianNeural",
+     "label": "中文男声/解说",
+     "capabilities": [
+      "tts"
+     ]
+    }
+   ],
+   "tts_options": {
+    "model_id": "zh-CN-XiaoxiaoNeural",
+    "voice_field": "voice",
+    "voice_samples": [
+     "zh-CN-XiaoxiaoNeural",
+     "zh-CN-YunxiNeural",
+     "zh-CN-YunjianNeural",
+     "zh-CN-liaoning-XiaobeiNeural"
+    ],
+    "output_formats": {
+     "wav": false,
+     "pcm": false,
+     "mp3": true,
+     "opus": true
+    },
+    "supports_emotion": false,
+    "supports_clone": false,
+    "language_param": "voice_locale",
+    "language_auto_allowed": false
+   },
+   "stt_options": null,
+   "notes": "非官方公开 API，无 SLA，微软可随时变更签名（Sec-MS-GEC 由 edge-tts 库自动生成）；仅输出 mp3 / webm-opus，无 wav/pcm；rate/volume/pitch 支持百分比微调；--list-voices 可枚举全部音色；适合零成本原型，不建议作为唯一 TTS 通道。 Sec-MS-GEC 由 edge-tts 客户端库按算法实时生成，非静态头。",
+   "doc_url": "https://github.com/rany2/edge-tts",
+   "driver": "edge_tts",
+   "support_tier": "builtin"
+  },
+  {
+   "id": "gsvi",
+   "name": "GSVI（GPT-SoVITS 角色网关）",
+   "category": "tts",
+   "region": "local",
+   "protocol": "gsvi",
+   "driver": "gsvi",
+   "support_tier": "builtin",
+   "base_url": "http://127.0.0.1:8000",
+   "endpoint_path": "/infer_single",
+   "supports_streaming": false,
+   "supports_model_list": true,
+   "auth": {
+    "type": "none",
+    "header": null,
+    "required_fields": [
+     "cha_name",
+     "text_lang"
+    ],
+    "optional_fields": [
+     "prompt_text_lang",
+     "emotion"
+    ],
+    "extra_headers": {}
+   },
+   "default_models": [
+    {
+     "id": "gsvi",
+     "label": "角色网关（按 cha_name 路由）",
+     "capabilities": [
+      "tts",
+      "clone",
+      "multi_role"
+     ]
+    }
+   ],
+   "tts_options": {
+    "model_id": "gsvi",
+    "voice_field": "cha_name",
+    "voice_samples": [],
+    "output_formats": {
+     "wav": true,
+     "pcm": false,
+     "mp3": false
+    },
+    "supports_emotion": true,
+    "supports_clone": true,
+    "language_param": "text_lang",
+    "language_auto_allowed": false,
+    "core_fields": [
+     "cha_name",
+     "text_lang",
+     "prompt_text_lang",
+     "emotion"
+    ],
+    "defaults": {
+     "emotion": "默认",
+     "prompt_text_lang": "中文"
+    }
+   },
+   "stt_options": null,
+   "notes": "GSVI 为角色绑定网关：POST /infer_single 返回 audio_url，再两段式下载音频；按 cha_name 路由到已注册角色，不做参考音频直传。text_lang / prompt_text_lang 为中文标签（中文/日文/英文/粤语/韩文），严禁透传 auto；emotion 默认「默认」。 必须区分三代接口：v1 为 GET /tts（query 传参）、v2 为 POST /tts（JSON）、GSVI 为角色绑定网关（按角色名路由、多角色管理）；混用会 405/422；text_lang 与 prompt_lang 需显式指定（zh/en/ja/ko/yue），不支持 auto；参考音频建议 3-10 秒干净人声；media_type 决定输出封装。",
+   "doc_url": "https://github.com/RVC-Boss/GPT-SoVITS"
+  },
+  {
+   "id": "gptsovits_v2",
+   "name": "GPT-SoVITS v2（POST /tts）",
+   "category": "tts",
+   "region": "local",
+   "protocol": "gptsovits_v2",
+   "driver": "gptsovits_v2",
+   "support_tier": "builtin",
+   "base_url": "http://127.0.0.1:9880",
+   "endpoint_path": "/tts",
+   "supports_streaming": true,
+   "supports_model_list": false,
+   "auth": {
+    "type": "none",
+    "header": null,
+    "required_fields": [
+     "ref_audio_path",
+     "prompt_text",
+     "prompt_lang",
+     "text_lang"
+    ],
+    "optional_fields": [
+     "text",
+     "media_type"
+    ],
+    "extra_headers": {}
+   },
+   "default_models": [
+    {
+     "id": "gpt_sovits_v2",
+     "label": "v2 / v2Pro 推理（POST JSON）",
+     "capabilities": [
+      "tts",
+      "clone",
+      "zero_shot"
+     ]
+    }
+   ],
+   "tts_options": {
+    "model_id": "gpt_sovits_v2",
+    "voice_field": "ref_audio_path",
+    "voice_samples": [],
+    "output_formats": {
+     "wav": true,
+     "pcm": false,
+     "mp3": false,
+     "ogg": true,
+     "aac": true
+    },
+    "supports_emotion": true,
+    "supports_clone": true,
+    "language_param": "text_lang",
+    "language_auto_allowed": false,
+    "core_fields": [
+     "ref_audio_path",
+     "prompt_text",
+     "prompt_lang",
+     "text_lang"
+    ],
+    "defaults": {
+     "media_type": "wav"
+    }
+   },
+   "stt_options": null,
+   "notes": "v2 走 POST /tts（JSON body）；必须显式给 text_lang 与 prompt_lang（zh/en/ja/ko/yue），不支持 auto；media_type 决定输出封装，离线口型建议 wav。与 v1/GSVI 混用会 405/422。 必须区分三代接口：v1 为 GET /tts（query 传参）、v2 为 POST /tts（JSON）、GSVI 为角色绑定网关（按角色名路由、多角色管理）；混用会 405/422；text_lang 与 prompt_lang 需显式指定（zh/en/ja/ko/yue），不支持 auto；参考音频建议 3-10 秒干净人声；media_type 决定输出封装。",
+   "doc_url": "https://github.com/RVC-Boss/GPT-SoVITS"
+  },
+  {
+   "id": "gptsovits_v1",
+   "name": "GPT-SoVITS v1（旧接口兼容）",
+   "category": "tts",
+   "region": "local",
+   "protocol": "gptsovits_v1",
+   "driver": "gptsovits_v1",
+   "support_tier": "builtin",
+   "base_url": "http://127.0.0.1:9880",
+   "endpoint_path": "/",
+   "supports_streaming": false,
+   "supports_model_list": false,
+   "auth": {
+    "type": "none",
+    "header": null,
+    "required_fields": [
+     "ref_audio_path",
+     "prompt_text",
+     "prompt_lang",
+     "text_lang"
+    ],
+    "optional_fields": [
+     "text"
+    ],
+    "extra_headers": {}
+   },
+   "default_models": [
+    {
+     "id": "gpt_sovits_v1",
+     "label": "v1 旧接口（GET 查询串）",
+     "capabilities": [
+      "tts",
+      "clone"
+     ]
+    }
+   ],
+   "tts_options": {
+    "model_id": "gpt_sovits_v1",
+    "voice_field": "ref_audio_path",
+    "voice_samples": [],
+    "output_formats": {
+     "wav": true,
+     "pcm": false,
+     "mp3": false
+    },
+    "supports_emotion": false,
+    "supports_clone": true,
+    "language_param": "text_lang",
+    "language_auto_allowed": false,
+    "core_fields": [
+     "ref_audio_path",
+     "prompt_text",
+     "prompt_lang",
+     "text_lang"
+    ],
+    "defaults": {}
+   },
+   "stt_options": null,
+   "notes": "v1 为老版 api.py 形态：参数走查询串（POST / → GET / → GET /tts 三段兜底），输出强制校验 WAV 以便离线口型。仅用于兼容未升级的旧服务端。 必须区分三代接口：v1 为 GET /tts（query 传参）、v2 为 POST /tts（JSON）、GSVI 为角色绑定网关（按角色名路由、多角色管理）；混用会 405/422；text_lang 与 prompt_lang 需显式指定（zh/en/ja/ko/yue），不支持 auto；参考音频建议 3-10 秒干净人声；media_type 决定输出封装。",
+   "doc_url": "https://github.com/RVC-Boss/GPT-SoVITS"
+  },
+  {
+   "id": "cosyvoice_local",
+   "name": "CosyVoice (本地部署)",
+   "category": "tts",
+   "region": "local",
+   "protocol": "cosyvoice_local",
+   "base_url": "http://127.0.0.1:50000",
+   "endpoint_path": "/inference_sft",
+   "supports_streaming": true,
+   "supports_model_list": false,
+   "auth": {
+    "type": "none",
+    "header": null,
+    "required_fields": [
+     "tts_text",
+     "spk_id"
+    ],
+    "extra_headers": {},
+    "optional_fields": []
+   },
+   "default_models": [
+    {
+     "id": "cosyvoice2",
+     "label": "CosyVoice2 推理",
+     "capabilities": [
+      "tts",
+      "clone",
+      "streaming"
+     ]
+    },
+    {
+     "id": "cosyvoice3",
+     "label": "CosyVoice3",
+     "capabilities": [
+      "tts",
+      "clone"
+     ]
+    }
+   ],
+   "tts_options": {
+    "model_id": "cosyvoice2",
+    "voice_field": "spk_id",
+    "voice_samples": [
+     "中文女",
+     "中文男",
+     "英文女"
+    ],
+    "output_formats": {
+     "wav": true,
+     "pcm": false,
+     "mp3": false
+    },
+    "supports_emotion": false,
+    "supports_clone": true,
+    "language_param": null,
+    "language_auto_allowed": true
+   },
+   "stt_options": null,
+   "notes": "双端口：50000 为运行时推理、50001 为模型加载；/inference_sft 仅支持已注册 spk_id，零样本用 /inference_zero_shot（需参考音频+参考文本）；首包延迟可低至 150ms，适合实时对话。",
+   "doc_url": "https://github.com/FunAudioLLM/CosyVoice",
+   "driver": "",
+   "support_tier": "catalog"
+  },
+  {
+   "id": "kokoro_fastapi",
+   "name": "Kokoro-FastAPI (本地)",
+   "category": "tts",
+   "region": "local",
+   "protocol": "openai_speech",
+   "base_url": "http://localhost:8880/v1",
+   "endpoint_path": "/audio/speech",
+   "supports_streaming": true,
+   "supports_model_list": true,
+   "auth": {
+    "type": "none",
+    "header": "Authorization",
+    "required_fields": [],
+    "extra_headers": {},
+    "optional_fields": [
+     "api_key"
+    ]
+   },
+   "default_models": [
+    {
+     "id": "kokoro",
+     "label": "Kokoro-82M",
+     "capabilities": [
+      "tts",
+      "multilingual",
+      "voice_mix"
+     ]
+    }
+   ],
+   "tts_options": {
+    "model_id": "kokoro",
+    "voice_field": "voice",
+    "voice_samples": [
+     "af_bella",
+     "af_sky",
+     "zf_xiaobei",
+     "af_bella+af_sky"
+    ],
+    "output_formats": {
+     "wav": true,
+     "pcm": true,
+     "mp3": true,
+     "opus": true
+    },
+    "supports_emotion": false,
+    "supports_clone": false,
+    "language_param": null,
+    "language_auto_allowed": true
+   },
+   "stt_options": null,
+   "notes": "完全 OpenAI 兼容，api_key 可填任意非空值；支持音色混音（af_bella+af_sky）；默认端口 8880；中英日韩支持，中文自然度弱于云端；CPU 可跑（ONNX），GPU 可加速 35-100 倍。",
+   "doc_url": "https://github.com/remsky/Kokoro-FastAPI",
+   "driver": "openai_tts",
+   "support_tier": "builtin"
+  },
+  {
+   "id": "index_tts",
+   "name": "IndexTTS (本地)",
+   "category": "tts",
+   "region": "local",
+   "protocol": "index_tts",
+   "base_url": "http://127.0.0.1:7860",
+   "endpoint_path": "/tts",
+   "supports_streaming": false,
+   "supports_model_list": false,
+   "auth": {
+    "type": "none",
+    "header": null,
+    "required_fields": [
+     "text",
+     "ref_audio"
+    ],
+    "extra_headers": {},
+    "optional_fields": []
+   },
+   "default_models": [
+    {
+     "id": "index-tts2",
+     "label": "中文情感合成",
+     "capabilities": [
+      "tts",
+      "clone",
+      "emotion"
+     ]
+    }
+   ],
+   "tts_options": {
+    "model_id": "index-tts2",
+    "voice_field": "ref_audio",
+    "voice_samples": [
+     "参考音频路径 + 可选情感参考音频"
+    ],
+    "output_formats": {
+     "wav": true,
+     "pcm": false,
+     "mp3": false
+    },
+    "supports_emotion": true,
+    "supports_clone": true,
+    "language_param": null,
+    "language_auto_allowed": false
+   },
+   "stt_options": null,
+   "notes": "官方以 Gradio 界面为主，HTTP 契约不稳定，参数名随版本变化，标记待人工复核；中文情感表现优于多数开源方案；若需稳定接入，建议自建 FastAPI 包装层并统一为 openai_speech 协议。",
+   "doc_url": "https://github.com/index-tts/index-tts",
+   "driver": "",
+   "support_tier": "catalog"
+  },
+  {
+   "id": "openai_stt",
+   "name": "OpenAI Audio Transcriptions",
+   "category": "stt",
+   "region": "global",
+   "protocol": "openai_stt",
+   "base_url": "https://api.openai.com/v1",
+   "endpoint_path": "/audio/transcriptions",
+   "supports_streaming": false,
+   "supports_model_list": true,
+   "auth": {
+    "type": "bearer",
+    "header": "Authorization",
+    "required_fields": [
+     "api_key"
+    ],
+    "extra_headers": {},
+    "optional_fields": []
+   },
+   "default_models": [
+    {
+     "id": "gpt-transcribe",
+     "label": "批量主力",
+     "capabilities": [
+      "stt",
+      "multilingual"
+     ]
+    },
+    {
+     "id": "gpt-live-transcribe",
+     "label": "实时流式",
+     "capabilities": [
+      "stt",
+      "realtime"
+     ]
+    }
+   ],
+   "tts_options": null,
+   "stt_options": {
+    "model_id": "gpt-transcribe",
+    "audio_formats": [
+     "mp3",
+     "mp4",
+     "mpeg",
+     "mpga",
+     "m4a",
+     "wav",
+     "webm"
+    ],
+    "supports_streaming": true,
+    "notes": "实时流式需走 Realtime API（WebSocket），REST 端点仅支持整段文件；whisper-1 / gpt-4o-transcribe / gpt-4o-mini-transcribe / gpt-4o-transcribe-diarize 于 2027-02-26 关停。"
+   },
+   "notes": "批量走 multipart/form-data，字段 file + model；实时走 /v1/realtime；中文可用但非最优，建议中文场景优先考虑国内厂商或本地 SenseVoice。",
+   "doc_url": "https://developers.openai.com/api/docs/guides/speech-to-text",
+   "driver": "",
+   "support_tier": "catalog"
+  },
+  {
+   "id": "deepgram",
+   "name": "Deepgram",
+   "category": "stt",
+   "region": "global",
+   "protocol": "deepgram",
+   "base_url": "https://api.deepgram.com/v1",
+   "endpoint_path": "/listen",
+   "supports_streaming": true,
+   "supports_model_list": false,
+   "auth": {
+    "type": "token",
+    "header": "Authorization",
+    "required_fields": [
+     "api_key"
+    ],
+    "extra_headers": {},
+    "optional_fields": []
+   },
+   "default_models": [
+    {
+     "id": "nova-3",
+     "label": "通用最强",
+     "capabilities": [
+      "stt",
+      "multilingual",
+      "diarization"
+     ]
+    },
+    {
+     "id": "flux-general-multi",
+     "label": "语音 Agent（自带轮次检测）",
+     "capabilities": [
+      "stt",
+      "realtime",
+      "turn_detection"
+     ]
+    },
+    {
+     "id": "nova-2",
+     "label": "小语种兜底",
+     "capabilities": [
+      "stt",
+      "multilingual"
+     ]
+    }
+   ],
+   "tts_options": null,
+   "stt_options": {
+    "model_id": "nova-3",
+    "audio_formats": [
+     "wav",
+     "mp3",
+     "flac",
+     "ogg",
+     "webm"
+    ],
+    "supports_streaming": true,
+    "notes": "流式 wss://api.deepgram.com/v1/listen；中文支持 zh / zh-CN / zh-Hans / zh-HK（粤语）/ zh-TW；Flux 自带 end-of-turn 检测，可直接替代 VAD；Whisper Cloud 并发受限（付费 15 并发）。"
+   },
+   "notes": "鉴权头是 Token 前缀不是 Bearer，极易配错；默认 language=en，必须显式传中文；query 参数控制 punctuate/diarize/smart_format。 Authorization 前缀是 `Token` 而不是 `Bearer`，写错直接 401。",
+   "doc_url": "https://developers.deepgram.com/docs/models-languages-overview",
+   "driver": "",
+   "support_tier": "catalog"
+  },
+  {
+   "id": "elevenlabs_stt",
+   "name": "ElevenLabs Scribe",
+   "category": "stt",
+   "region": "global",
+   "protocol": "elevenlabs_stt",
+   "base_url": "https://api.elevenlabs.io/v1",
+   "endpoint_path": "/speech-to-text",
+   "supports_streaming": true,
+   "supports_model_list": false,
+   "auth": {
+    "type": "x-api-key",
+    "header": "xi-api-key",
+    "required_fields": [
+     "api_key"
+    ],
+    "extra_headers": {},
+    "optional_fields": []
+   },
+   "default_models": [
+    {
+     "id": "scribe_v3",
+     "label": "批量主力（102 语种）",
+     "capabilities": [
+      "stt",
+      "diarization",
+      "timestamps"
+     ]
+    },
+    {
+     "id": "scribe_v3_live",
+     "label": "实时（支持实时说话人分离）",
+     "capabilities": [
+      "stt",
+      "realtime",
+      "diarization"
+     ]
+    }
+   ],
+   "tts_options": null,
+   "stt_options": {
+    "model_id": "scribe_v3",
+    "audio_formats": [
+     "mp3",
+     "wav",
+     "m4a",
+     "webm",
+     "flac"
+    ],
+    "supports_streaming": true,
+    "notes": "批量走 REST /v1/speech-to-text，实时走独立 WS 端点；支持词级时间戳与声音事件标记；精确 model_id 字符串（scribe_v3 / scribe_v3_live）待人工复核。"
+   },
+   "notes": "Scribe v3 于 2026-11 发布，较 v2 词错率再降约 25%；中文可用，AA-WER 2.3% 级别；与 TTS 共用同一 xi-api-key 与配额。",
+   "doc_url": "https://elevenlabs.io/docs/capabilities/speech-to-text",
+   "driver": "",
+   "support_tier": "catalog"
+  },
+  {
+   "id": "assemblyai",
+   "name": "AssemblyAI",
+   "category": "stt",
+   "region": "global",
+   "protocol": "assemblyai",
+   "base_url": "https://api.assemblyai.com/v2",
+   "endpoint_path": "/transcript",
+   "supports_streaming": true,
+   "supports_model_list": false,
+   "auth": {
+    "type": "raw_key",
+    "header": "Authorization",
+    "required_fields": [
+     "api_key"
+    ],
+    "extra_headers": {},
+    "optional_fields": []
+   },
+   "default_models": [
+    {
+     "id": "assemblyai-stt-3-7",
+     "label": "旗舰主力",
+     "capabilities": [
+      "stt",
+      "diarization",
+      "audio_tags"
+     ]
+    },
+    {
+     "id": "universal-2",
+     "label": "99 语种兜底",
+     "capabilities": [
+      "stt",
+      "multilingual"
+     ]
+    },
+    {
+     "id": "assemblyai-stt-3-7-realtime",
+     "label": "实时",
+     "capabilities": [
+      "stt",
+      "realtime"
+     ]
+    }
+   ],
+   "tts_options": null,
+   "stt_options": {
+    "model_id": "assemblyai-stt-3-7",
+    "audio_formats": [
+     "mp3",
+     "wav",
+     "m4a",
+     "flac",
+     "ogg",
+     "webm"
+    ],
+    "supports_streaming": true,
+    "notes": "流式 wss://streaming.assemblyai.com/v3/ws；universal-3-5-pro 已弃用；universal-3-6-pro 为旧版实时旗舰仍全支持；医疗/兽医模式通过 domain 参数开启。"
+   },
+   "notes": "Authorization 头直接放 API Key，不加 Bearer；异步任务模型（提交→轮询）需实现 polling；说话人分离与音频事件标记是其核心优势。 Authorization 直接放 API Key 原值，不加 Bearer 前缀。",
+   "doc_url": "https://www.assemblyai.com/docs/models",
+   "driver": "",
+   "support_tier": "catalog"
+  },
+  {
+   "id": "groq_stt",
+   "name": "Groq Whisper",
+   "category": "stt",
+   "region": "global",
+   "protocol": "openai_stt",
+   "base_url": "https://api.groq.com/openai/v1",
+   "endpoint_path": "/audio/transcriptions",
+   "supports_streaming": false,
+   "supports_model_list": true,
+   "auth": {
+    "type": "bearer",
+    "header": "Authorization",
+    "required_fields": [
+     "api_key"
+    ],
+    "extra_headers": {},
+    "optional_fields": []
+   },
+   "default_models": [
+    {
+     "id": "whisper-large-v3-turbo",
+     "label": "极速低价（$0.04/h）",
+     "capabilities": [
+      "stt",
+      "multilingual"
+     ]
+    },
+    {
+     "id": "whisper-large-v3",
+     "label": "高精度（$0.111/h）",
+     "capabilities": [
+      "stt",
+      "multilingual"
+     ]
+    }
+   ],
+   "tts_options": null,
+   "stt_options": {
+    "model_id": "whisper-large-v3-turbo",
+    "audio_formats": [
+     "mp3",
+     "mp4",
+     "mpeg",
+     "mpga",
+     "m4a",
+     "wav",
+     "webm"
+    ],
+    "supports_streaming": false,
+    "notes": "文件上限 100MB；不支持流式；速率限制 400K ASH / 400 RPM（turbo）；OpenAI 兼容，可直接复用 openai_stt 适配器。"
+   },
+   "notes": "性价比最高的批量转写通道之一；中文准确率略逊于国内厂商，适合离线批处理与低成本场景。",
+   "doc_url": "https://console.groq.com/docs/models",
+   "driver": "",
+   "support_tier": "catalog"
+  },
+  {
+   "id": "azure_stt",
+   "name": "Azure AI Speech (STT)",
+   "category": "stt",
+   "region": "global",
+   "protocol": "azure_stt",
+   "base_url": "https://{region}.stt.speech.microsoft.com",
+   "endpoint_path": "/speech/recognition/conversation/cognitiveservices/v1",
+   "supports_streaming": true,
+   "supports_model_list": false,
+   "auth": {
+    "type": "api_key_header",
+    "header": "Ocp-Apim-Subscription-Key",
+    "required_fields": [
+     "subscription_key",
+     "region"
+    ],
+    "extra_headers": {
+     "Content-Type": "audio/wav; codecs=audio/pcm; samplerate=16000"
+    },
+    "optional_fields": []
+   },
+   "default_models": [
+    {
+     "id": "zh-CN",
+     "label": "中文普通话（按语种选模型）",
+     "capabilities": [
+      "stt",
+      "diarization"
+     ]
+    }
+   ],
+   "tts_options": null,
+   "stt_options": {
+    "model_id": "zh-CN",
+    "audio_formats": [
+     "wav",
+     "pcm",
+     "ogg-opus"
+    ],
+    "supports_streaming": true,
+    "notes": "REST 仅适合短音频（≤60s），长音频须用 Batch Transcription；实时流式走 Speech SDK / WebSocket；16kHz 16bit mono PCM 效果最佳。"
+   },
+   "notes": "语种通过 URL 的 recognition 模式与 language 参数指定；中文准确率高、方言支持好；与 TTS 共用 Speech 资源与密钥。",
+   "doc_url": "https://learn.microsoft.com/en-us/azure/ai-services/speech-service/rest-speech-to-text",
+   "driver": "",
+   "support_tier": "catalog"
+  },
+  {
+   "id": "google_stt",
+   "name": "Google Cloud Speech-to-Text",
+   "category": "stt",
+   "region": "global",
+   "protocol": "google_stt",
+   "base_url": "https://speech.googleapis.com",
+   "endpoint_path": "/v1/speech:recognize",
+   "supports_streaming": true,
+   "supports_model_list": false,
+   "auth": {
+    "type": "oauth2_bearer",
+    "header": "Authorization",
+    "required_fields": [
+     "access_token",
+     "project_id"
+    ],
+    "extra_headers": {},
+    "optional_fields": []
+   },
+   "default_models": [
+    {
+     "id": "latest_long",
+     "label": "长音频主力",
+     "capabilities": [
+      "stt"
+     ]
+    },
+    {
+     "id": "latest_short",
+     "label": "短音频/命令词",
+     "capabilities": [
+      "stt"
+     ]
+    },
+    {
+     "id": "chirp_3",
+     "label": "新一代多语种",
+     "capabilities": [
+      "stt",
+      "multilingual"
+     ]
+    }
+   ],
+   "tts_options": null,
+   "stt_options": {
+    "model_id": "latest_long",
+    "audio_formats": [
+     "LINEAR16",
+     "FLAC",
+     "MP3",
+     "OGG_OPUS",
+     "WEBM_OPUS"
+    ],
+    "supports_streaming": true,
+    "notes": "同步 recognize ≤1 分钟；长音频用 longrunningrecognize（异步）；流式需 v2 StreamingRecognize（gRPC/WS）；返回 base64 结果需解码。"
+   },
+   "notes": "需 OAuth2 而非 API Key（与 Gemini API 体系不同）；中文支持好；建议显式指定 languageCode=zh-CN 与 sampleRateHertz。",
+   "doc_url": "https://cloud.google.com/speech-to-text/docs/reference/rest",
+   "driver": "",
+   "support_tier": "catalog"
+  },
+  {
+   "id": "dashscope_asr",
+   "name": "阿里云百炼 ASR (Fun-ASR / Paraformer / Qwen-ASR)",
+   "category": "stt",
+   "region": "cn",
+   "protocol": "dashscope_asr",
+   "base_url": "https://dashscope.aliyuncs.com/api/v1",
+   "endpoint_path": "/services/aigc/multimodal-generation/generation",
+   "supports_streaming": true,
+   "supports_model_list": false,
+   "auth": {
+    "type": "bearer",
+    "header": "Authorization",
+    "required_fields": [
+     "api_key"
+    ],
+    "extra_headers": {},
+    "optional_fields": []
+   },
+   "default_models": [
+    {
+     "id": "qwen3-asr-flash",
+     "label": "极速主力（支持 SSE 流式输出）",
+     "capabilities": [
+      "stt",
+      "streaming"
+     ]
+    },
+    {
+     "id": "fun-asr-realtime",
+     "label": "实时（16 方言 + 30 语种）",
+     "capabilities": [
+      "stt",
+      "realtime",
+      "dialect"
+     ]
+    },
+    {
+     "id": "paraformer-realtime-v2",
+     "label": "经典稳定实时",
+     "capabilities": [
+      "stt",
+      "realtime"
+     ]
+    },
+    {
+     "id": "sensevoice-realtime",
+     "label": "多语种轻量",
+     "capabilities": [
+      "stt",
+      "realtime"
+     ]
+    }
+   ],
+   "tts_options": null,
+   "stt_options": {
+    "model_id": "qwen3-asr-flash",
+    "audio_formats": [
+     "wav",
+     "mp3",
+     "pcm",
+     "opus"
+    ],
+    "supports_streaming": true,
+    "notes": "实时走 wss://dashscope.aliyuncs.com/api-ws/v1/inference；非实时走 HTTP，qwen-audio-3.1-asr-flash / Fun-ASR-Flash / Qwen3-ASR-Flash 支持 SSE 分次返回；异步转写用 Filetrans（任务式）。"
+   },
+   "notes": "实时与非实时是两套端点与报文，不能混用；方言与口音鲁棒性强，中文场景首选之一；需显式指定采样率与格式（pcm/16000）。",
+   "doc_url": "https://help.aliyun.com/zh/model-studio/non-realtime-speech-recognition-user-guide",
+   "driver": "",
+   "support_tier": "catalog"
+  },
+  {
+   "id": "volc_asr",
+   "name": "字节豆包语音识别 (火山引擎)",
+   "category": "stt",
+   "region": "cn",
+   "protocol": "volc_asr",
+   "base_url": "https://openspeech.bytedance.com",
+   "endpoint_path": "/api/v3/auc/bigmodel/recognize/flash",
+   "supports_streaming": true,
+   "supports_model_list": false,
+   "auth": {
+    "type": "bearer_semicolon",
+    "header": "Authorization",
+    "required_fields": [
+     "appid",
+     "access_token",
+     "resource_id"
+    ],
+    "extra_headers": {},
+    "optional_fields": []
+   },
+   "default_models": [
+    {
+     "id": "bigmodel-flash",
+     "label": "录音文件极速版（≤2h）",
+     "capabilities": [
+      "stt",
+      "punctuation"
+     ]
+    },
+    {
+     "id": "bigmodel-streaming",
+     "label": "流式大模型 ASR",
+     "capabilities": [
+      "stt",
+      "realtime"
+     ]
+    }
+   ],
+   "tts_options": null,
+   "stt_options": {
+    "model_id": "bigmodel-flash",
+    "audio_formats": [
+     "wav",
+     "mp3",
+     "pcm",
+     "ogg"
+    ],
+    "supports_streaming": true,
+    "notes": "录音文件极速版走 /api/v3/auc/bigmodel/recognize/flash；流式走 /api/v3/sauc/bigmodel；自带语义顺滑与智能分句；resource_id 必填否则 403。"
+   },
+   "notes": "中文识别第一梯队，专有名词强；与 TTS 共用 appid/token 但 resource_id 不同；单文件 ≤2 小时。 Authorization 为 `Bearer;<access_token>` 形态（分号紧跟 Bearer，非空格），resource_id 与 TTS 不同。",
+   "doc_url": "https://www.volcengine.com/docs/6561/1631584",
+   "driver": "",
+   "support_tier": "catalog"
+  },
+  {
+   "id": "tencent_asr",
+   "name": "腾讯云语音识别 (ASR)",
+   "category": "stt",
+   "region": "cn",
+   "protocol": "tencent_tc3_asr",
+   "base_url": "https://asr.tencentcloudapi.com",
+   "endpoint_path": "/",
+   "supports_streaming": true,
+   "supports_model_list": false,
+   "auth": {
+    "type": "tc3_hmac_sha256",
+    "header": "Authorization",
+    "required_fields": [
+     "secret_id",
+     "secret_key",
+     "region"
+    ],
+    "extra_headers": {
+     "X-TC-Action": "SentenceRecognition",
+     "X-TC-Version": "2017-06-14"
+    },
+    "optional_fields": []
+   },
+   "default_models": [
+    {
+     "id": "SentenceRecognition",
+     "label": "一句话识别（≤60s）",
+     "capabilities": [
+      "stt"
+     ]
+    },
+    {
+     "id": "CreateRecTask",
+     "label": "录音文件识别（异步）",
+     "capabilities": [
+      "stt",
+      "async"
+     ]
+    }
+   ],
+   "tts_options": null,
+   "stt_options": {
+    "model_id": "SentenceRecognition",
+    "audio_formats": [
+     "wav",
+     "pcm",
+     "ogg-opus",
+     "mp3",
+     "m4a"
+    ],
+    "supports_streaming": true,
+    "notes": "短音频走 SentenceRecognition，长音频走 CreateRecTask（提交后轮询 QueryRecTask）；实时语音识别为独立 WebSocket 接口；2026-09-24 起新用户须用 v3 新版接口。"
+   },
+   "notes": "TC3 签名与 TTS 一致可复用签名器；微信同源引擎，中文短语音强；EngSerViceType 决定引擎（16k_zh / 8k_zh 等）。",
+   "doc_url": "https://cloud.tencent.com/document/api/1093/35646",
+   "driver": "",
+   "support_tier": "catalog"
+  },
+  {
+   "id": "iflytek_iat",
+   "name": "讯飞语音听写 (流式版)",
+   "category": "stt",
+   "region": "cn",
+   "protocol": "iflytek_ws_iat",
+   "base_url": "wss://iat-api.xfyun.cn",
+   "endpoint_path": "/v2/iat",
+   "supports_streaming": true,
+   "supports_model_list": false,
+   "auth": {
+    "type": "hmac_sha256_signature",
+    "header": "authorization",
+    "required_fields": [
+     "app_id",
+     "api_key",
+     "api_secret"
+    ],
+    "extra_headers": {},
+    "optional_fields": []
+   },
+   "default_models": [
+    {
+     "id": "iat-mandarin",
+     "label": "中文普通话听写",
+     "capabilities": [
+      "stt",
+      "realtime"
+     ]
+    },
+    {
+     "id": "iat-en",
+     "label": "英文听写",
+     "capabilities": [
+      "stt",
+      "realtime"
+     ]
+    }
+   ],
+   "tts_options": null,
+   "stt_options": {
+    "model_id": "iat-mandarin",
+    "audio_formats": [
+     "pcm",
+     "wav",
+     "speex",
+     "mp3"
+    ],
+    "supports_streaming": true,
+    "notes": "中英文推荐 wss://iat-api.xfyun.cn/v2/iat，备用 wss://ws-api.xfyun.cn/v2/iat；音频按 512 字节分帧；需 30 秒心跳保活；签名算法与 TTS 相同。"
+   },
+   "notes": "中文听写老牌方案，稳定性高；另有「录音文件转写大模型」与「极速版」独立产品，适合长音频；单连接建议 ≤60 秒音频。 WebSocket 握手需签名头 host（iat-api.xfyun.cn）与 date（RFC1123 时间戳），由签名器实时生成，非静态头。",
+   "doc_url": "https://www.xfyun.cn/doc/asr/voicedictation/API.html",
+   "driver": "",
+   "support_tier": "catalog"
+  },
+  {
+   "id": "siliconflow_stt",
+   "name": "硅基流动 Audio (STT)",
+   "category": "stt",
+   "region": "cn",
+   "protocol": "openai_stt",
+   "base_url": "https://api.siliconflow.cn/v1",
+   "endpoint_path": "/audio/transcriptions",
+   "supports_streaming": false,
+   "supports_model_list": true,
+   "auth": {
+    "type": "bearer",
+    "header": "Authorization",
+    "required_fields": [
+     "api_key"
+    ],
+    "extra_headers": {},
+    "optional_fields": []
+   },
+   "default_models": [
+    {
+     "id": "FunAudioLLM/SenseVoiceSmall",
+     "label": "极低成本批量",
+     "capabilities": [
+      "stt",
+      "multilingual"
+     ]
+    }
+   ],
+   "tts_options": null,
+   "stt_options": {
+    "model_id": "FunAudioLLM/SenseVoiceSmall",
+    "audio_formats": [
+     "wav",
+     "mp3",
+     "m4a"
+    ],
+    "supports_streaming": false,
+    "notes": "模型 ID 必须带 FunAudioLLM/ 前缀；OpenAI 兼容 multipart；不支持流式。"
+   },
+   "notes": "成本极低的批量转写通道，中文可用但精度低于百炼/火山大模型；适合日志转写、非实时场景。",
+   "doc_url": "https://docs.siliconflow.cn",
+   "driver": "",
+   "support_tier": "catalog"
+  },
+  {
+   "id": "speaches",
+   "name": "Speaches / Faster-Whisper (本地)",
+   "category": "stt",
+   "region": "local",
+   "protocol": "openai_stt",
+   "base_url": "http://localhost:8000/v1",
+   "endpoint_path": "/audio/transcriptions",
+   "supports_streaming": true,
+   "supports_model_list": true,
+   "auth": {
+    "type": "none",
+    "header": "Authorization",
+    "required_fields": [],
+    "extra_headers": {},
+    "optional_fields": [
+     "api_key"
+    ]
+   },
+   "default_models": [
+    {
+     "id": "Systran/faster-whisper-large-v3",
+     "label": "高精度本地",
+     "capabilities": [
+      "stt",
+      "multilingual"
+     ]
+    },
+    {
+     "id": "Systran/faster-whisper-small",
+     "label": "低配设备",
+     "capabilities": [
+      "stt"
+     ]
+    },
+    {
+     "id": "deepdml/faster-whisper-large-v3-turbo-ct2",
+     "label": "速度优先",
+     "capabilities": [
+      "stt"
+     ]
+    }
+   ],
+   "tts_options": null,
+   "stt_options": {
+    "model_id": "Systran/faster-whisper-large-v3",
+    "audio_formats": [
+     "wav",
+     "mp3",
+     "flac",
+     "m4a",
+     "ogg"
+    ],
+    "supports_streaming": true,
+    "notes": "完全 OpenAI 兼容，支持运行时动态下载/加载模型；内置 TTS 端点；默认端口 8000；实时可用 /v1/realtime（WebSocket）。"
+   },
+   "notes": "桌面伴侣本地 STT 的首选：零成本、隐私可控、OpenAI 兼容无需额外适配器；显存不足时用 small/turbo 变体。",
+   "doc_url": "https://speaches.ai/",
+   "driver": "",
+   "support_tier": "catalog"
+  },
+  {
+   "id": "whisper_cpp",
+   "name": "whisper.cpp Server (本地)",
+   "category": "stt",
+   "region": "local",
+   "protocol": "openai_stt",
+   "base_url": "http://127.0.0.1:8080/v1",
+   "endpoint_path": "/audio/transcriptions",
+   "supports_streaming": false,
+   "supports_model_list": false,
+   "auth": {
+    "type": "none",
+    "header": null,
+    "required_fields": [],
+    "extra_headers": {},
+    "optional_fields": [
+     "api_key"
+    ]
+   },
+   "default_models": [
+    {
+     "id": "ggml-large-v3-turbo.bin",
+     "label": "高精度",
+     "capabilities": [
+      "stt",
+      "multilingual"
+     ]
+    },
+    {
+     "id": "ggml-base.en.bin",
+     "label": "极低配/英文",
+     "capabilities": [
+      "stt"
+     ]
+    }
+   ],
+   "tts_options": null,
+   "stt_options": {
+    "model_id": "ggml-large-v3-turbo.bin",
+    "audio_formats": [
+     "wav"
+    ],
+    "supports_streaming": false,
+    "notes": "原生 /inference 用 multipart（file / temperature / response_format）；另有 OpenAI 兼容 /v1/audio/transcriptions；--convert 需服务器装 ffmpeg；默认端口 8080；VAD 需显式 --vad 并指定 --vad-model。"
+   },
+   "notes": "已按 OpenAI 兼容入口登记（base_url 带 /v1，路径 /audio/transcriptions）；whisper.cpp 原生端点为 /inference（multipart：file / temperature / response_format），与本条目的 OpenAI 兼容入口并存。纯 CPU 可跑的兜底方案；默认只吃 WAV，非 WAV 需开 --convert；与 LocalAI 默认端口冲突（同为 8080），同机部署需改端口。",
+   "doc_url": "https://github.com/ggml-org/whisper.cpp/blob/master/examples/server/README.md",
+   "driver": "",
+   "support_tier": "catalog"
+  },
+  {
+   "id": "sensevoice_funasr",
+   "name": "SenseVoice / FunASR 本地服务",
+   "category": "stt",
+   "region": "local",
+   "protocol": "sensevoice_funasr",
+   "base_url": "http://localhost:10095",
+   "endpoint_path": "/",
+   "supports_streaming": true,
+   "supports_model_list": false,
+   "auth": {
+    "type": "none",
+    "header": null,
+    "required_fields": [],
+    "extra_headers": {},
+    "optional_fields": []
+   },
+   "default_models": [
+    {
+     "id": "SenseVoiceSmall",
+     "label": "多语种/情感事件",
+     "capabilities": [
+      "stt",
+      "multilingual",
+      "emotion_tag"
+     ]
+    },
+    {
+     "id": "paraformer-zh",
+     "label": "中文高精度",
+     "capabilities": [
+      "stt"
+     ]
+    }
+   ],
+   "tts_options": null,
+   "stt_options": {
+    "model_id": "SenseVoiceSmall",
+    "audio_formats": [
+     "wav",
+     "pcm",
+     "mp3"
+    ],
+    "supports_streaming": true,
+    "notes": "FunASR runtime 默认端口 10095，使用 WebSocket 协议而非 HTTP REST，需独立适配器（不能复用 openai_stt）；支持 2pass（流式+离线纠错）模式；SenseVoice 额外输出情感与音频事件标签。"
+   },
+   "notes": "中文最强开源路线之一，识别质量接近云端；但协议是私有 WS 帧格式，接入成本高于 Speaches；若只需批量转写，建议改用 SenseVoiceSmall + Speaches 的 OpenAI 兼容封装。",
+   "doc_url": "https://github.com/modelscope/FunASR",
+   "driver": "",
+   "support_tier": "catalog"
+  },
+  {
+   "id": "openrouter",
+   "name": "OpenRouter",
+   "category": "gateway_cloud",
+   "region": "global",
+   "protocol": "openai_compat",
+   "base_url": "https://openrouter.ai/api/v1",
+   "endpoint_path": "/chat/completions",
+   "supports_streaming": true,
+   "supports_model_list": true,
+   "auth": {
+    "type": "bearer",
+    "header": "Authorization",
+    "required_fields": [
+     "api_key"
+    ],
+    "extra_headers": {},
+    "optional_fields": []
+   },
+   "default_models": [
+    {
+     "id": "openai/gpt-6.2-sol",
+     "label": "旗舰（带命名空间）",
+     "capabilities": [
+      "chat",
+      "vision",
+      "tools",
+      "reasoning"
+     ]
+    },
+    {
+     "id": "anthropic/claude-sonnet-5-5",
+     "label": "均衡",
+     "capabilities": [
+      "chat",
+      "vision",
+      "tools"
+     ]
+    },
+    {
+     "id": "~openai/gpt-sol-latest",
+     "label": "滚动别名",
+     "capabilities": [
+      "chat",
+      "vision",
+      "tools"
+     ]
+    }
+   ],
+   "tts_options": null,
+   "stt_options": null,
+   "notes": "模型 ID 必须带厂商命名空间（vendor/model），漏了会 404；~vendor/model-latest 为滚动别名；Anthropic SDK / Claude Code 接入时 base_url 要去掉 /v1（客户端自动拼 /v1/messages）；另有 /responses、/audio/speech、/audio/transcriptions、/images/generations、/videos、/embeddings；EU 驻留用 eu.openrouter.ai。 自定义请求头 HTTP-Referer / X-OpenRouter-Title 均为可选归因字段，非必需静态头，由调用方按需附加。",
+   "doc_url": "https://openrouter.ai/docs/quickstart",
+   "driver": "openai_compat",
+   "support_tier": "builtin"
+  },
+  {
+   "id": "siliconflow",
+   "name": "硅基流动 SiliconFlow",
+   "category": "gateway_cloud",
+   "region": "cn",
+   "protocol": "openai_compat",
+   "base_url": "https://api.siliconflow.cn/v1",
+   "endpoint_path": "/chat/completions",
+   "supports_streaming": true,
+   "supports_model_list": true,
+   "auth": {
+    "type": "bearer",
+    "header": "Authorization",
+    "required_fields": [
+     "api_key"
+    ],
+    "extra_headers": {},
+    "optional_fields": []
+   },
+   "default_models": [
+    {
+     "id": "deepseek-ai/DeepSeek-V4-Flash",
+     "label": "极速低价",
+     "capabilities": [
+      "chat",
+      "reasoning"
+     ]
+    },
+    {
+     "id": "moonshotai/Kimi-K2.7-Code",
+     "label": "编程/视觉",
+     "capabilities": [
+      "chat",
+      "vision",
+      "coding"
+     ]
+    },
+    {
+     "id": "zai-org/GLM-5.2",
+     "label": "均衡",
+     "capabilities": [
+      "chat",
+      "tools"
+     ]
+    },
+    {
+     "id": "Qwen/Qwen3.7-Max",
+     "label": "旗舰",
+     "capabilities": [
+      "chat",
+      "vision",
+      "tools"
+     ]
+    }
+   ],
+   "tts_options": null,
+   "stt_options": null,
+   "notes": "模型 ID 一律带命名空间前缀；思考模式开关为 enable_thinking + thinking_budget（128-32768），reasoning_effort 仅部分模型支持；限流按 TPM 计，超限返回 20012 / 50505。",
+   "doc_url": "https://docs.siliconflow.cn/cn/api-reference/chat-completions/chat-completions",
+   "driver": "openai_compat",
+   "support_tier": "builtin"
+  },
+  {
+   "id": "together",
+   "name": "Together AI",
+   "category": "gateway_cloud",
+   "region": "global",
+   "protocol": "openai_compat",
+   "base_url": "https://api.together.xyz/v1",
+   "endpoint_path": "/chat/completions",
+   "supports_streaming": true,
+   "supports_model_list": true,
+   "auth": {
+    "type": "bearer",
+    "header": "Authorization",
+    "required_fields": [
+     "api_key"
+    ],
+    "extra_headers": {},
+    "optional_fields": []
+   },
+   "default_models": [
+    {
+     "id": "deepseek-ai/DeepSeek-V4.1-Flash",
+     "label": "极速低价",
+     "capabilities": [
+      "chat",
+      "reasoning"
+     ]
+    },
+    {
+     "id": "moonshotai/Kimi-K3.1-Pro",
+     "label": "长上下文",
+     "capabilities": [
+      "chat",
+      "tools"
+     ]
+    },
+    {
+     "id": "Qwen/Qwen3.7-Max",
+     "label": "旗舰（passthrough）",
+     "capabilities": [
+      "chat",
+      "vision"
+     ]
+    },
+    {
+     "id": "zai-org/GLM-5.3",
+     "label": "编程/Agent",
+     "capabilities": [
+      "chat",
+      "coding"
+     ]
+    }
+   ],
+   "tts_options": null,
+   "stt_options": null,
+   "notes": "passthrough 模型有新组织陷阱：默认 ZDR 会返回 403 third_party_data_sharing_blocked，需管理员开启 Prompt storage → Passthrough models；passthrough 聊天模型必须 stream:true，否则 400 streaming_required；us-api.together.ai 为美国境内推理，价格高 25%。",
+   "doc_url": "https://docs.together.ai/docs/serverless-models",
+   "driver": "openai_compat",
+   "support_tier": "builtin"
+  },
+  {
+   "id": "fireworks",
+   "name": "Fireworks AI",
+   "category": "gateway_cloud",
+   "region": "global",
+   "protocol": "openai_compat",
+   "base_url": "https://api.fireworks.ai/inference/v1",
+   "endpoint_path": "/chat/completions",
+   "supports_streaming": true,
+   "supports_model_list": true,
+   "auth": {
+    "type": "bearer",
+    "header": "Authorization",
+    "required_fields": [
+     "api_key"
+    ],
+    "extra_headers": {},
+    "optional_fields": []
+   },
+   "default_models": [
+    {
+     "id": "accounts/fireworks/models/deepseek-v4-flash",
+     "label": "极速低价",
+     "capabilities": [
+      "chat"
+     ]
+    },
+    {
+     "id": "accounts/fireworks/models/llama-v3p3-70b-instruct",
+     "label": "开源通用",
+     "capabilities": [
+      "chat",
+      "tools"
+     ]
+    }
+   ],
+   "tts_options": null,
+   "stt_options": null,
+   "notes": "模型路径为三段式 accounts/{account}/models/{name}，与 OpenAI 习惯差异大；专用部署模型走 deployments/ 前缀；具体在役模型清单需查账号内 /v1/models。",
+   "doc_url": "https://docs.fireworks.ai/api-reference/introduction",
+   "driver": "openai_compat",
+   "support_tier": "builtin"
+  },
+  {
+   "id": "groq",
+   "name": "Groq",
+   "category": "gateway_cloud",
+   "region": "global",
+   "protocol": "openai_compat",
+   "base_url": "https://api.groq.com/openai/v1",
+   "endpoint_path": "/chat/completions",
+   "supports_streaming": true,
+   "supports_model_list": true,
+   "auth": {
+    "type": "bearer",
+    "header": "Authorization",
+    "required_fields": [
+     "api_key"
+    ],
+    "extra_headers": {},
+    "optional_fields": []
+   },
+   "default_models": [
+    {
+     "id": "openai/gpt-oss-120b",
+     "label": "旗舰开源（~500 tps）",
+     "capabilities": [
+      "chat",
+      "reasoning",
+      "tools"
+     ]
+    },
+    {
+     "id": "openai/gpt-oss-20b",
+     "label": "极速低价（~1000 tps）",
+     "capabilities": [
+      "chat",
+      "reasoning"
+     ]
+    },
+    {
+     "id": "qwen/qwen3.8-27b",
+     "label": "多语种",
+     "capabilities": [
+      "chat"
+     ]
+    },
+    {
+     "id": "whisper-large-v3-turbo",
+     "label": "STT",
+     "capabilities": [
+      "stt"
+     ]
+    }
+   ],
+   "tts_options": null,
+   "stt_options": null,
+   "notes": "速度是核心优势，但模型池小且预览模型随时下线；llama-3.1-8b / llama-3.3-70b 标记 Enterprise 需商务洽谈；同一 base_url 同时承载 LLM 与 Whisper。",
+   "doc_url": "https://console.groq.com/docs/models",
+   "driver": "openai_compat",
+   "support_tier": "builtin"
+  },
+  {
+   "id": "cerebras",
+   "name": "Cerebras Inference",
+   "category": "gateway_cloud",
+   "region": "global",
+   "protocol": "openai_compat",
+   "base_url": "https://api.cerebras.ai/v1",
+   "endpoint_path": "/chat/completions",
+   "supports_streaming": true,
+   "supports_model_list": true,
+   "auth": {
+    "type": "bearer",
+    "header": "Authorization",
+    "required_fields": [
+     "api_key"
+    ],
+    "extra_headers": {},
+    "optional_fields": []
+   },
+   "default_models": [
+    {
+     "id": "gpt-oss-120b",
+     "label": "旗舰（~3000 tps）",
+     "capabilities": [
+      "chat",
+      "reasoning"
+     ]
+    },
+    {
+     "id": "qwen-3.8-27b",
+     "label": "多语种",
+     "capabilities": [
+      "chat"
+     ]
+    }
+   ],
+   "tts_options": null,
+   "stt_options": null,
+   "notes": "共享推理仅 2 个模型，其余需 Dedicated Inference（预留容量）；免费档与付费档上下文不同（65k vs 131k）；不做剪枝，仅存储期量化。",
+   "doc_url": "https://inference-docs.cerebras.ai/models/overview",
+   "driver": "openai_compat",
+   "support_tier": "builtin"
+  },
+  {
+   "id": "deepinfra",
+   "name": "DeepInfra",
+   "category": "gateway_cloud",
+   "region": "global",
+   "protocol": "openai_compat",
+   "base_url": "https://api.deepinfra.com/v1/openai",
+   "endpoint_path": "/chat/completions",
+   "supports_streaming": true,
+   "supports_model_list": true,
+   "auth": {
+    "type": "bearer",
+    "header": "Authorization",
+    "required_fields": [
+     "api_key"
+    ],
+    "extra_headers": {},
+    "optional_fields": []
+   },
+   "default_models": [
+    {
+     "id": "deepseek-ai/DeepSeek-V4-Flash-0731",
+     "label": "极速低价",
+     "capabilities": [
+      "chat",
+      "reasoning"
+     ]
+    },
+    {
+     "id": "meta-llama/Llama-3.3-70B-Instruct",
+     "label": "开源通用",
+     "capabilities": [
+      "chat"
+     ]
+    }
+   ],
+   "tts_options": null,
+   "stt_options": null,
+   "notes": "base_url 是 /v1/openai（顺序易写错成 /v1）；model 支持 MODEL_NAME:VERSION 与 deploy_id:xxx 两种寻址；多数模型 max_tokens 硬顶 16384；支持 service_tier=priority(+50%)/flex(-20%) 与 fail_fast。",
+   "doc_url": "https://docs.deepinfra.com/chat/overview",
+   "driver": "openai_compat",
+   "support_tier": "builtin"
+  },
+  {
+   "id": "aihubmix",
+   "name": "AIHubMix",
+   "category": "gateway_cloud",
+   "region": "global",
+   "protocol": "openai_compat",
+   "base_url": "https://aihubmix.com/v1",
+   "endpoint_path": "/chat/completions",
+   "supports_streaming": true,
+   "supports_model_list": true,
+   "auth": {
+    "type": "bearer",
+    "header": "Authorization",
+    "required_fields": [
+     "api_key"
+    ],
+    "extra_headers": {},
+    "optional_fields": []
+   },
+   "default_models": [
+    {
+     "id": "gpt-6.2-sol",
+     "label": "旗舰（直填原厂模型名）",
+     "capabilities": [
+      "chat",
+      "vision",
+      "tools"
+     ]
+    },
+    {
+     "id": "claude-sonnet-5-5",
+     "label": "均衡",
+     "capabilities": [
+      "chat",
+      "vision",
+      "tools"
+     ]
+    }
+   ],
+   "tts_options": null,
+   "stt_options": null,
+   "notes": "聚合转发，无官方 SLA，适合作为备用通道而非唯一通道；同时提供 Gemini / Anthropic 原生格式入口；模型名沿用原厂命名，不需要命名空间。",
+   "doc_url": "https://aihubmix.com",
+   "driver": "openai_compat",
+   "support_tier": "builtin"
+  },
+  {
+   "id": "newapi_selfhost",
+   "name": "New API / One API（自建中转）",
+   "category": "gateway_cloud",
+   "region": "local",
+   "protocol": "openai_compat",
+   "base_url": "http://127.0.0.1:3000/v1",
+   "endpoint_path": "/chat/completions",
+   "supports_streaming": true,
+   "supports_model_list": true,
+   "auth": {
+    "type": "bearer",
+    "header": "Authorization",
+    "required_fields": [
+     "api_key"
+    ],
+    "extra_headers": {},
+    "optional_fields": []
+   },
+   "default_models": [
+    {
+     "id": "gpt-6.2-sol",
+     "label": "渠道映射（示例）",
+     "capabilities": [
+      "chat",
+      "vision",
+      "tools"
+     ]
+    }
+   ],
+   "tts_options": null,
+   "stt_options": null,
+   "notes": "通用自建中转范式；/v1/models 返回的是渠道映射结果，可能与上游不一致，UI 需允许手填模型 ID；流式需确认渠道透传 SSE（部分渠道会缓冲导致首字延迟异常）；模型 ID 由渠道配置决定，无固定清单。",
+   "doc_url": "https://docs.newapi.pro/",
+   "driver": "openai_compat",
+   "support_tier": "builtin"
+  },
+  {
+   "id": "azure_openai",
+   "name": "Azure OpenAI (Azure AI Foundry)",
+   "category": "gateway_cloud",
+   "region": "global",
+   "protocol": "openai_compat",
+   "base_url": "https://{resource}.openai.azure.com",
+   "endpoint_path": "/openai/deployments/{deployment}/chat/completions",
+   "supports_streaming": true,
+   "supports_model_list": false,
+   "auth": {
+    "type": "api_key_header",
+    "header": "api-key",
+    "required_fields": [
+     "api_key",
+     "resource_name",
+     "deployment",
+     "api_version"
+    ],
+    "extra_headers": {},
+    "optional_fields": []
+   },
+   "default_models": [
+    {
+     "id": "{deployment-name}",
+     "label": "按部署名寻址（非模型名）",
+     "capabilities": [
+      "chat",
+      "vision",
+      "tools"
+     ]
+    }
+   ],
+   "tts_options": null,
+   "stt_options": null,
+   "notes": "按部署名寻址，换模型要改 deployment 而不是 model 字段；api-version 为必填 query（GA 稳定版 2024-10-21）；新版 v1 数据平面为 /openai/v1/...，与 legacy 路径并存但报文略有差异；鉴权可用 api-key 或 Authorization: Bearer <Entra token>。",
+   "doc_url": "https://learn.microsoft.com/en-us/azure/ai-foundry/openai/reference",
+   "driver": "openai_compat",
+   "support_tier": "builtin"
+  },
+  {
+   "id": "aws_bedrock",
+   "name": "Amazon Bedrock",
+   "category": "gateway_cloud",
+   "region": "global",
+   "protocol": "aws_bedrock",
+   "base_url": "https://bedrock-runtime.{region}.amazonaws.com",
+   "endpoint_path": "/model/{modelId}/converse",
+   "supports_streaming": true,
+   "supports_model_list": false,
+   "auth": {
+    "type": "aws_sigv4",
+    "header": "Authorization",
+    "required_fields": [
+     "access_key_id",
+     "secret_access_key",
+     "region"
+    ],
+    "extra_headers": {},
+    "optional_fields": []
+   },
+   "default_models": [
+    {
+     "id": "anthropic.claude-sonnet-5-5",
+     "label": "Claude（Bedrock 命名）",
+     "capabilities": [
+      "chat",
+      "vision",
+      "tools"
+     ]
+    },
+    {
+     "id": "us.anthropic.claude-opus-5-5",
+     "label": "跨区域推理",
+     "capabilities": [
+      "chat",
+      "vision",
+      "tools"
+     ]
+    }
+   ],
+   "tts_options": null,
+   "stt_options": null,
+   "notes": "必须 SigV4 签名（service=bedrock），不能用 Bearer；需 bedrock:InvokeModel 权限；Bedrock 上 Claude 的模型 ID 与 Anthropic 官方不同，且退役时间由 AWS 独立决定；新版 bedrock-mantle 平面提供 OpenAI 兼容入口与 Projects/Workspaces，配额与监控与 bedrock-runtime 分离。 X-Amz-Date（SigV4 时间戳）与 X-Amz-Security-Token（临时凭证）由签名器实时生成，非静态头。",
+   "doc_url": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-ids.html",
+   "driver": "",
+   "support_tier": "catalog"
+  },
+  {
+   "id": "vertex_ai",
+   "name": "Google Cloud Vertex AI",
+   "category": "gateway_cloud",
+   "region": "global",
+   "protocol": "google_genai",
+   "base_url": "https://{region}-aiplatform.googleapis.com",
+   "endpoint_path": "/v1/projects/{project}/locations/{region}/publishers/google/models/{model}:generateContent",
+   "supports_streaming": true,
+   "supports_model_list": false,
+   "auth": {
+    "type": "oauth2_bearer",
+    "header": "Authorization",
+    "required_fields": [
+     "access_token",
+     "project_id",
+     "region"
+    ],
+    "extra_headers": {},
+    "optional_fields": []
+   },
+   "default_models": [
+    {
+     "id": "gemini-4-carbon",
+     "label": "旗舰（publishers/google/models 下）",
+     "capabilities": [
+      "chat",
+      "vision",
+      "tools"
+     ]
+    },
+    {
+     "id": "gemini-3.8-flash",
+     "label": "高性价比",
+     "capabilities": [
+      "chat",
+      "vision"
+     ]
+    }
+   ],
+   "tts_options": null,
+   "stt_options": null,
+   "notes": "项目号与区域必须写进 URL；与 AI Studio 的 API Key 体系完全不通用（需 ADC / Service Account）；OpenAI 兼容入口为 .../endpoints/openapi 且模型名需带 google/ 前缀；流式用 :streamGenerateContent?alt=sse。",
+   "doc_url": "https://cloud.google.com/vertex-ai/generative-ai/docs/model-reference/inference",
+   "driver": "gemini",
+   "support_tier": "builtin"
+  },
+  {
+   "id": "ollama",
+   "name": "Ollama",
+   "category": "local",
+   "region": "local",
+   "protocol": "openai_compat",
+   "base_url": "http://localhost:11434/v1",
+   "endpoint_path": "/chat/completions",
+   "supports_streaming": true,
+   "supports_model_list": true,
+   "auth": {
+    "type": "none",
+    "header": "Authorization",
+    "required_fields": [],
+    "extra_headers": {},
+    "optional_fields": [
+     "api_key"
+    ]
+   },
+   "default_models": [
+    {
+     "id": "qwen3.5:8b",
+     "label": "中文均衡（示例 tag）",
+     "capabilities": [
+      "chat",
+      "tools"
+     ]
+    },
+    {
+     "id": "llama3.3:70b",
+     "label": "开源旗舰（示例 tag）",
+     "capabilities": [
+      "chat"
+     ]
+    },
+    {
+     "id": "llava:latest",
+     "label": "视觉（示例 tag）",
+     "capabilities": [
+      "chat",
+      "vision"
+     ]
+    }
+   ],
+   "tts_options": null,
+   "stt_options": null,
+   "notes": "原生 /api/chat 与 OpenAI 兼容 /v1/chat/completions 并存但报文不同，base_url 必须带 /v1 否则 404；模型名是 name:tag 形式，需与 ollama list 一致；不校验 api_key，可填任意值。",
+   "doc_url": "https://github.com/ollama/ollama/blob/main/docs/openai.md",
+   "driver": "openai_compat",
+   "support_tier": "builtin"
+  },
+  {
+   "id": "lmstudio",
+   "name": "LM Studio",
+   "category": "local",
+   "region": "local",
+   "protocol": "openai_compat",
+   "base_url": "http://localhost:1234/v1",
+   "endpoint_path": "/chat/completions",
+   "supports_streaming": true,
+   "supports_model_list": true,
+   "auth": {
+    "type": "none",
+    "header": "Authorization",
+    "required_fields": [],
+    "extra_headers": {},
+    "optional_fields": [
+     "api_key"
+    ]
+   },
+   "default_models": [
+    {
+     "id": "local-model",
+     "label": "当前已加载模型",
+     "capabilities": [
+      "chat"
+     ]
+    }
+   ],
+   "tts_options": null,
+   "stt_options": null,
+   "notes": "默认即带 /v1，桌面端开箱可用；模型 ID 由已加载模型决定，GET /v1/models 返回实际加载项；支持 GGUF / MLX，可开 JIT 自动加载。",
+   "doc_url": "https://lmstudio.ai/docs/app/api/endpoints/openai",
+   "driver": "openai_compat",
+   "support_tier": "builtin"
+  },
+  {
+   "id": "llamacpp",
+   "name": "llama.cpp Server",
+   "category": "local",
+   "region": "local",
+   "protocol": "openai_compat",
+   "base_url": "http://localhost:8080/v1",
+   "endpoint_path": "/chat/completions",
+   "supports_streaming": true,
+   "supports_model_list": true,
+   "auth": {
+    "type": "none",
+    "header": "Authorization",
+    "required_fields": [],
+    "extra_headers": {},
+    "optional_fields": [
+     "api_key"
+    ]
+   },
+   "default_models": [
+    {
+     "id": "local-gguf",
+     "label": "加载的 GGUF 模型",
+     "capabilities": [
+      "chat"
+     ]
+    }
+   ],
+   "tts_options": null,
+   "stt_options": null,
+   "notes": "llama-server 原生端点 /completion，OpenAI 兼容为 /v1/chat/completions；--jinja 才启用完整 chat template，否则工具调用与系统提示可能异常；与 whisper.cpp / LocalAI 默认端口冲突（均 8080）。",
+   "doc_url": "https://github.com/ggml-org/llama.cpp/blob/master/tools/server/README.md",
+   "driver": "openai_compat",
+   "support_tier": "builtin"
+  },
+  {
+   "id": "vllm",
+   "name": "vLLM",
+   "category": "local",
+   "region": "local",
+   "protocol": "openai_compat",
+   "base_url": "http://localhost:8000/v1",
+   "endpoint_path": "/chat/completions",
+   "supports_streaming": true,
+   "supports_model_list": true,
+   "auth": {
+    "type": "bearer",
+    "header": "Authorization",
+    "required_fields": [],
+    "extra_headers": {},
+    "optional_fields": [
+     "api_key"
+    ]
+   },
+   "default_models": [
+    {
+     "id": "local-hf-model",
+     "label": "加载的 HF 权重",
+     "capabilities": [
+      "chat",
+      "tools"
+     ]
+    }
+   ],
+   "tts_options": null,
+   "stt_options": null,
+   "notes": "生产级吞吐；--api-key 可选启用鉴权；工具调用需 --enable-auto-tool-choice 并配 --tool-call-parser；推理模型需 --reasoning-parser 才能正确分离 reasoning_content；默认端口 8000，与 Speaches 冲突。",
+   "doc_url": "https://docs.vllm.ai/en/latest/serving/openai_compatible_server.html",
+   "driver": "openai_compat",
+   "support_tier": "builtin"
+  },
+  {
+   "id": "sglang",
+   "name": "SGLang",
+   "category": "local",
+   "region": "local",
+   "protocol": "openai_compat",
+   "base_url": "http://localhost:30000/v1",
+   "endpoint_path": "/chat/completions",
+   "supports_streaming": true,
+   "supports_model_list": true,
+   "auth": {
+    "type": "bearer",
+    "header": "Authorization",
+    "required_fields": [],
+    "extra_headers": {},
+    "optional_fields": [
+     "api_key"
+    ]
+   },
+   "default_models": [
+    {
+     "id": "local-hf-model",
+     "label": "加载的 HF 权重",
+     "capabilities": [
+      "chat",
+      "tools"
+     ]
+    }
+   ],
+   "tts_options": null,
+   "stt_options": null,
+   "notes": "默认端口 30000（最易与 vLLM 8000 混淆）；RadixAttention 对多轮/共享前缀对话缓存友好，适合桌面伴侣的长会话；--api-key 可选启用鉴权。",
+   "doc_url": "https://docs.sglang.ai/backend/openai_api_completions.html",
+   "driver": "openai_compat",
+   "support_tier": "builtin"
+  },
+  {
+   "id": "localai",
+   "name": "LocalAI",
+   "category": "local",
+   "region": "local",
+   "protocol": "openai_compat",
+   "base_url": "http://localhost:8080/v1",
+   "endpoint_path": "/chat/completions",
+   "supports_streaming": true,
+   "supports_model_list": true,
+   "auth": {
+    "type": "bearer",
+    "header": "Authorization",
+    "required_fields": [],
+    "extra_headers": {},
+    "optional_fields": [
+     "api_key"
+    ]
+   },
+   "default_models": [
+    {
+     "id": "local-model",
+     "label": "已配置模型",
+     "capabilities": [
+      "chat",
+      "vision",
+      "tts",
+      "stt"
+     ]
+    }
+   ],
+   "tts_options": null,
+   "stt_options": null,
+   "notes": "同时兼容 OpenAI / Anthropic / Gemini 多协议，CPU 友好，适合低配桌面机；模型通过 YAML 配置而非自动下载；默认端口 8080，与 llama.cpp / whisper.cpp 冲突。",
+   "doc_url": "https://localai.io/basics/getting_started/",
+   "driver": "openai_compat",
+   "support_tier": "builtin"
+  },
+  {
+   "id": "google_gemini_openai",
+   "name": "Google Gemini（OpenAI 兼容入口）",
+   "category": "llm",
+   "region": "global",
+   "protocol": "openai_compat",
+   "driver": "openai_compat",
+   "support_tier": "builtin",
+   "base_url": "https://generativelanguage.googleapis.com/v1beta/openai/",
+   "endpoint_path": "/chat/completions",
+   "supports_streaming": true,
+   "supports_model_list": true,
+   "auth": {
+    "type": "bearer",
+    "header": "Authorization",
+    "required_fields": [
+     "api_key"
+    ],
+    "optional_fields": [],
+    "extra_headers": {}
+   },
+   "default_models": [
+    {
+     "id": "gemini-4-carbon",
+     "label": "旗舰主力",
+     "capabilities": [
+      "chat",
+      "vision",
+      "tools",
+      "reasoning"
+     ]
+    },
+    {
+     "id": "gemini-4-neon",
+     "label": "均衡",
+     "capabilities": [
+      "chat",
+      "vision",
+      "tools"
+     ]
+    },
+    {
+     "id": "gemini-3.8-flash",
+     "label": "高性价比",
+     "capabilities": [
+      "chat",
+      "vision",
+      "tools"
+     ]
+    }
+   ],
+   "tts_options": null,
+   "stt_options": null,
+   "notes": "OpenAI 兼容入口，鉴权改用 Authorization: Bearer <API_KEY>（与原生 x-goog-api-key 不同）；模型名直接写 gemini-* 不带 models/ 前缀；原生入口见 google_gemini 条目。",
+   "doc_url": "https://ai.google.dev/gemini-api/docs/openai"
+  },
+  {
+   "id": "dashscope_intl",
+   "name": "阿里云百炼（国际站）",
+   "category": "llm",
+   "region": "global",
+   "protocol": "openai_compat",
+   "base_url": "https://dashscope-intl.aliyuncs.com/compatible-mode/v1",
+   "endpoint_path": "/chat/completions",
+   "supports_streaming": true,
+   "supports_model_list": true,
+   "auth": {
+    "type": "bearer",
+    "header": "Authorization",
+    "required_fields": [
+     "api_key"
+    ],
+    "extra_headers": {},
+    "optional_fields": []
+   },
+   "default_models": [
+    {
+     "id": "qwen4-max",
+     "label": "旗舰主力/视觉",
+     "capabilities": [
+      "chat",
+      "vision",
+      "tools",
+      "reasoning"
+     ]
+    },
+    {
+     "id": "qwen3.7-plus",
+     "label": "均衡",
+     "capabilities": [
+      "chat",
+      "vision",
+      "tools"
+     ]
+    },
+    {
+     "id": "qwen3.8-flash",
+     "label": "极速低价",
+     "capabilities": [
+      "chat",
+      "tools"
+     ]
+    },
+    {
+     "id": "qwen3.8-omni-flash",
+     "label": "全模态",
+     "capabilities": [
+      "chat",
+      "vision",
+      "audio_in",
+      "audio_out"
+     ]
+    },
+    {
+     "id": "qwen3.8-omni-flash-realtime",
+     "label": "实时音视频",
+     "capabilities": [
+      "chat",
+      "audio_in",
+      "audio_out",
+      "realtime"
+     ]
+    }
+   ],
+   "tts_options": null,
+   "stt_options": null,
+   "notes": "国际站端点，与国内站账号/计费体系独立；模型清单沿用国内站条目，实际可用的模型以国际站控制台为准。",
+   "doc_url": "https://help.aliyun.com/zh/model-studio/models",
+   "driver": "openai_compat",
+   "support_tier": "builtin"
+  },
+  {
+   "id": "moonshot_intl",
+   "name": "月之暗面 Kimi（国际站）",
+   "category": "llm",
+   "region": "global",
+   "protocol": "openai_compat",
+   "base_url": "https://api.moonshot.ai/v1",
+   "endpoint_path": "/chat/completions",
+   "supports_streaming": true,
+   "supports_model_list": true,
+   "auth": {
+    "type": "bearer",
+    "header": "Authorization",
+    "required_fields": [
+     "api_key"
+    ],
+    "extra_headers": {},
+    "optional_fields": []
+   },
+   "default_models": [
+    {
+     "id": "kimi-k3.1-pro",
+     "label": "旗舰主力/长上下文",
+     "capabilities": [
+      "chat",
+      "tools",
+      "reasoning"
+     ]
+    },
+    {
+     "id": "kimi-k3.1-pro-highspeed",
+     "label": "极速",
+     "capabilities": [
+      "chat",
+      "tools",
+      "reasoning"
+     ]
+    },
+    {
+     "id": "kimi-k3",
+     "label": "均衡",
+     "capabilities": [
+      "chat",
+      "tools",
+      "reasoning"
+     ]
+    },
+    {
+     "id": "kimi-k2.7-code",
+     "label": "编程",
+     "capabilities": [
+      "chat",
+      "coding",
+      "tools"
+     ]
+    }
+   ],
+   "tts_options": null,
+   "stt_options": null,
+   "notes": "国际站端点（api.moonshot.ai），与国内站 api.moonshot.cn 的账号与配额独立；模型 ID 沿用国内站条目。",
+   "doc_url": "https://platform.moonshot.cn/docs/api/chat",
+   "driver": "openai_compat",
+   "support_tier": "builtin"
+  },
+  {
+   "id": "minimax_intl",
+   "name": "MiniMax（国际站）",
+   "category": "llm",
+   "region": "global",
+   "protocol": "openai_compat",
+   "base_url": "https://api.minimax.io/v1",
+   "endpoint_path": "/chat/completions",
+   "supports_streaming": true,
+   "supports_model_list": false,
+   "auth": {
+    "type": "bearer",
+    "header": "Authorization",
+    "required_fields": [
+     "api_key"
+    ],
+    "extra_headers": {},
+    "optional_fields": []
+   },
+   "default_models": [
+    {
+     "id": "MiniMax-M4",
+     "label": "旗舰主力（开源）",
+     "capabilities": [
+      "chat",
+      "tools",
+      "reasoning"
+     ]
+    },
+    {
+     "id": "MiniMax-M3.1-Flash",
+     "label": "极速低价",
+     "capabilities": [
+      "chat",
+      "tools"
+     ]
+    }
+   ],
+   "tts_options": null,
+   "stt_options": null,
+   "notes": "国际站端点（api.minimax.io），与国内站 api.minimaxi.com 的账号体系独立；模型 ID 沿用国内站条目。",
+   "doc_url": "https://platform.minimaxi.com/docs/release-notes/models",
+   "driver": "openai_compat",
+   "support_tier": "builtin"
+  }
+ ]
+}

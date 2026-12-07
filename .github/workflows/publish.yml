@@ -1,0 +1,97 @@
+name: publish
+
+# 合并到 main 后由独立发布任务用受控身份上传产物。
+# 清单只存在于 Pages 部署产物里，工作流**不向受保护 main 回写**任何东西。
+on:
+  push:
+    branches: [main]
+    paths:
+      - "presets/**"
+      - "contract/**"
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "发布版本（YYYY.MM.DD.N）；留空取基线 version"
+        required: false
+        default: ""
+      changelog:
+        description: "变更摘要"
+        required: false
+        default: ""
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# 与清理任务共用同一并发组：发布与清理互斥
+concurrency:
+  group: preset-publish
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment: production
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: 安装依赖
+        run: python -m pip install --disable-pip-version-check "cryptography==51.0.1"
+
+      - name: 解析发布参数
+        id: params
+        env:
+          INPUT_VERSION: ${{ inputs.version }}
+          INPUT_CHANGELOG: ${{ inputs.changelog }}
+        run: |
+          VERSION="${INPUT_VERSION}"
+          if [ -z "$VERSION" ]; then
+            VERSION=$(python -c "import json;print(json.load(open('presets/providers_presets.json'))['version'])")
+          fi
+          CHANGELOG="${INPUT_CHANGELOG}"
+          if [ -z "$CHANGELOG" ]; then
+            CHANGELOG="同步基线（${GITHUB_SHA::8}）"
+          fi
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+          echo "changelog=$CHANGELOG" >> "$GITHUB_OUTPUT"
+
+      - name: 写入签名私钥（仅本环境可见）
+        env:
+          SIGNING_KEY: ${{ secrets.VIXY_PRESET_SIGNING_KEY }}
+        run: |
+          if [ -z "$SIGNING_KEY" ]; then
+            echo "缺少 VIXY_PRESET_SIGNING_KEY（production 环境 Secret）" >&2
+            exit 1
+          fi
+          umask 077
+          printf '%s\n' "$SIGNING_KEY" > "$RUNNER_TEMP/signing_key.txt"
+
+      - name: 校验
+        run: python scripts/validate_presets.py
+
+      - name: 发布（先正文后清单）
+        env:
+          KEY_ID: ${{ vars.VIXY_PRESET_KEY_ID || 'vixy-presets-2026a' }}
+          SITE_URL: ${{ vars.VIXY_PRESETS_URL }}
+        run: |
+          python scripts/publish.py \
+            --version "${{ steps.params.outputs.version }}" \
+            --changelog "${{ steps.params.outputs.changelog }}" \
+            --key-id "$KEY_ID" \
+            --key-file "$RUNNER_TEMP/signing_key.txt" \
+            --pull "$SITE_URL" \
+            --site-out dist \
+            --min-app-version "${{ vars.VIXY_MIN_APP_VERSION || '0.1.0' }}"
+
+      - name: 清理私钥
+        if: always()
+        run: rm -f "$RUNNER_TEMP/signing_key.txt"
+
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+      - uses: actions/deploy-pages@v4

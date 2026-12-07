@@ -1,0 +1,24 @@
+# 分发存储与工作区：绝不入库（Git 历史与正式分发分开核算）
+storage/
+dist/
+reports/
+keys/
+*.tmp
+*.json.tmp
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+
+# 编辑器/系统
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# 私钥（双保险：keygen 也会拒绝写入仓库）
+*_signing_key*.txt
+preset_signing_key*

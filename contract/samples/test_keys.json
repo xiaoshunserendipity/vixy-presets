@@ -1,0 +1,12 @@
+{
+ "a": {
+  "key_id": "vixy-presets-test-a",
+  "public_key_b64": "ObTKX1/E3E4Kc2KEYvOOC+EPQEi0Gsdr+v6XK542FOU=",
+  "seed_b64": "YSGZRvWtJdIt66IyI1hW51nW0ddzwnrb85YEwa7FjB4="
+ },
+ "b": {
+  "key_id": "vixy-presets-test-b",
+  "public_key_b64": "pmhb3381CTDo/t7NuuolomAbLWp8o1gQYYi4UWS2p4g=",
+  "seed_b64": "klVoA8LmYsHMIvumEoUIXxDGxWST7Gi14SC58hcOhsM="
+ }
+}

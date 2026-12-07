@@ -1,0 +1,101 @@
+name: patrol
+
+# 每周一 UTC 02:00 + 手动。巡检不需要任何签名密钥。
+on:
+  schedule:
+    - cron: "0 2 * * 1"
+  workflow_dispatch:
+    inputs:
+      date:
+        description: "判定日期（YYYY-MM-DD），留空取今天 UTC"
+        required: false
+        default: ""
+
+permissions:
+  contents: write       # 只为推送 patrol/pending 分支
+  issues: write
+  pull-requests: write
+
+jobs:
+  patrol:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: 安装依赖
+        run: python -m pip install --disable-pip-version-check "cryptography==51.0.1"
+
+      - name: 巡检（离线，可注入日期）
+        id: scan
+        env:
+          INPUT_DATE: ${{ inputs.date }}
+        run: |
+          ARGS="--offline --json reports/patrol.json"
+          if [ -n "$INPUT_DATE" ]; then ARGS="$ARGS --date $INPUT_DATE"; fi
+          set +e
+          python scripts/patrol_check.py $ARGS
+          CODE=$?
+          set -e
+          echo "code=$CODE" >> "$GITHUB_OUTPUT"
+          python - <<'PY'
+          import json, os
+          report = json.load(open("reports/patrol.json", encoding="utf-8"))
+          out = os.environ["GITHUB_OUTPUT"]
+          with open(out, "a", encoding="utf-8") as handle:
+              handle.write(f"patch={str(report['patch_required']).lower()}\n")
+              handle.write(f"expired={len(report['expired_in_recommendations'])}\n")
+              handle.write(f"soon14={len(report['expiring_1_14'])}\n")
+              handle.write(f"soon30={len(report['expiring_15_30'])}\n")
+          PY
+
+      - name: 生成补丁（仅移除已到期模型）
+        if: steps.scan.outputs.patch == 'true'
+        run: |
+          python scripts/patrol_check.py --offline --apply --json reports/patrol_applied.json
+
+      - name: 提交补丁 PR（复用同一分支）
+        if: steps.scan.outputs.patch == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          git config user.name "vixy-patrol"
+          git config user.email "patrol@users.noreply.github.com"
+          git checkout -B patrol/pending
+          git add presets/providers_presets.json
+          if git diff --cached --quiet; then
+            echo "补丁为空，跳过 PR"
+            exit 0
+          fi
+          git commit -m "patrol: 移除已到期推荐模型（$(date -u +%F)）"
+          git push -f origin patrol/pending
+          if gh pr list --head patrol/pending --state open --json number --jq '.[].number' | grep -q .; then
+            echo "已有巡检 PR，已更新"
+          else
+            gh pr create --head patrol/pending --base main \
+              --title "巡检补丁：$(date -u +%F) 到期模型清理" \
+              --body-file reports/patrol_applied.json
+          fi
+
+      - name: 提醒 issue（无补丁但有临期/到期）
+        if: steps.scan.outputs.patch == 'false'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          SOON14: ${{ steps.scan.outputs.soon14 }}
+          SOON30: ${{ steps.scan.outputs.soon30 }}
+          EXPIRED: ${{ steps.scan.outputs.expired }}
+        run: |
+          if [ "$SOON14" = "0" ] && [ "$SOON30" = "0" ] && [ "$EXPIRED" = "0" ]; then
+            echo "无变化，结束"
+            exit 0
+          fi
+          TITLE="预设巡检提醒（固定条目）"
+          NUMBER=$(gh issue list --state open --search "$TITLE in:title" --json number --jq '.[0].number // empty')
+          if [ -n "$NUMBER" ]; then
+            gh issue comment "$NUMBER" --body-file reports/patrol.json
+          else
+            gh issue create --title "$TITLE" --body-file reports/patrol.json
+          fi
