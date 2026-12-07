@@ -341,6 +341,32 @@ def validate(
         elif any(not str(item or "").strip() for item in items):
             report.error("announcement", "deprecated_items 含空模型 ID", where)
 
+        status = str(warning.get("evidence_status") or "").strip()
+        if status not in ("", "unverified"):
+            report.error(
+                "announcement", f"evidence_status 只能是 unverified 或省略：{status!r}", where
+            )
+        if status == "unverified":
+            # 资料备注：不得声明停服日；必须写 note。不计入到期/临期分桶，
+            # 因此不会生成确定性公告、不会触发推荐撤下或巡检补丁。
+            if str(warning.get("sunset_date") or "").strip():
+                report.error(
+                    "announcement",
+                    "evidence_status=unverified 时不得声明 sunset_date"
+                    "（未核实信息不能作为确定性停服事实）",
+                    where,
+                )
+            if not str(warning.get("note") or "").strip():
+                report.error(
+                    "announcement", "evidence_status=unverified 时必须写 note 说明资料性质", where
+                )
+            report.warn(
+                "announcement",
+                "该条为未核实资料备注，不作为确定性公告、不参与推荐过滤与巡检补丁",
+                where,
+            )
+            continue
+
         sunset_day, sunset_at = _sunset(warning.get("sunset_date"))
         if sunset_at is None:
             report.error("announcement", f"sunset_date 非法：{warning.get('sunset_date')!r}", where)

@@ -616,3 +616,311 @@ def test_deploy_requires_manifest(tmp_path: Path) -> None:
     with pytest.raises(SystemExit):
         deploy(tmp_path, branch="gh-pages", remote="https://example.invalid/r.git",
                message="test", dry_run=True)
+
+
+# ====================================================================
+# 11. 清理在全新运行器上的状态还原（hydrate → publish_state.json）
+# ====================================================================
+import contextlib  # noqa: E402
+import functools  # noqa: E402
+import http.server  # noqa: E402
+import threading  # noqa: E402
+
+
+class _QuietHandler(http.server.SimpleHTTPRequestHandler):
+    def log_message(self, fmt, *args):  # noqa: D401 - 静默
+        pass
+
+
+@contextlib.contextmanager
+def _serve(directory: Path):
+    handler = functools.partial(_QuietHandler, directory=str(directory))
+    httpd = http.server.ThreadingHTTPServer(("127.0.0.1", 0), handler)
+    thread = threading.Thread(target=httpd.serve_forever, daemon=True)
+    thread.start()
+    try:
+        yield f"http://127.0.0.1:{httpd.server_address[1]}"
+    finally:
+        httpd.shutdown()
+        httpd.server_close()
+        thread.join(timeout=5)
+
+
+def _two_releases(tmp_path: Path) -> tuple[Path, Path]:
+    key, _ = _key(tmp_path)
+    _publish(tmp_path, version="2026.12.07.1", key=key, site=True)
+    _publish(tmp_path, version="2026.12.08.1", key=key, site=True)
+    return key, tmp_path / "site"
+
+
+def test_cleanup_hydrates_slots_on_fresh_runner(tmp_path: Path) -> None:
+    """全新运行器：从站点还原正式/备用槽位与有效期，而不是空状态。"""
+
+    _, site = _two_releases(tmp_path)
+    fresh = tmp_path / "fresh"
+    with _serve(site) as url:
+        report = cleanup(
+            storage_root=fresh,
+            now=datetime(2026, 12, 20, tzinfo=UTC),
+            pull_url=url,
+            dry_run=True,
+        )
+    assert report["pulled"]["manifest"] is True
+    assert report["pulled"]["state"] is True
+    assert report["active"]["version"] == "2026.12.08.1"
+    assert report["previous_slot"]["version"] == "2026.12.07.1"
+    assert report["previous_slot"]["expires_at"]
+    # 内部状态文件已按 PublishState 的格式落盘
+    loaded = PublishState.load(fresh / "state" / "publish_state.json")
+    assert loaded.active is not None and loaded.previous is not None
+
+
+def test_cleanup_aborts_without_any_state(tmp_path: Path) -> None:
+    with pytest.raises(ContractError) as exc:
+        cleanup(storage_root=tmp_path / "empty")
+    assert exc.value.kind == "state"
+
+
+def test_cleanup_aborts_when_site_state_missing(tmp_path: Path) -> None:
+    _, site = _two_releases(tmp_path)
+    (site / "state.json").unlink()
+    with _serve(site) as url:
+        with pytest.raises(ContractError) as exc:
+            cleanup(storage_root=tmp_path / "fresh", pull_url=url, dry_run=True)
+    assert exc.value.kind == "missing"
+
+
+def test_cleanup_aborts_when_manifest_disagrees_with_state(tmp_path: Path) -> None:
+    _, site = _two_releases(tmp_path)
+    state = json.loads((site / "state.json").read_text(encoding="utf-8"))
+    state["active"]["sha256"] = "b" * 64
+    (site / "state.json").write_text(json.dumps(state), encoding="utf-8")
+    with _serve(site) as url:
+        with pytest.raises(ContractError) as exc:
+            cleanup(storage_root=tmp_path / "fresh", pull_url=url, dry_run=True)
+    assert exc.value.kind == "state"
+
+
+def test_cleanup_no_change_does_not_emit_site(tmp_path: Path) -> None:
+    key, _ = _key(tmp_path)
+    _publish(tmp_path, version="2026.12.07.1", key=key)
+    report = cleanup(
+        storage_root=tmp_path / "storage",
+        now=datetime(2026, 12, 10, tzinfo=UTC),
+        site_out=tmp_path / "dist",
+    )
+    assert report["changed"] is False
+    assert report["site"] is None
+    assert not (tmp_path / "dist").exists()
+
+
+def test_cleanup_dry_run_writes_nothing(tmp_path: Path) -> None:
+    key, _ = _key(tmp_path)
+    _publish(tmp_path, version="2026.12.07.1", key=key)
+    _publish(tmp_path, version="2026.12.08.1", key=key)
+    state_path = tmp_path / "storage" / "state" / "publish_state.json"
+    before = state_path.read_bytes()
+    report = cleanup(
+        storage_root=tmp_path / "storage",
+        now=datetime(2027, 1, 10, tzinfo=UTC),
+        site_out=tmp_path / "dist",
+        dry_run=True,
+    )
+    assert report["revoked"] == "2026.12.07.1"
+    assert report["site"] is None
+    assert state_path.read_bytes() == before
+    assert not (tmp_path / "dist").exists()
+
+
+def test_cleanup_shared_body_revokes_slot_without_deleting(tmp_path: Path) -> None:
+    """正式版与备用版共用同一正文：物理删除为 0，但槽位变化必须落到站点状态。"""
+
+    key, _ = _key(tmp_path)
+    first = _publish(tmp_path, version="2026.12.07.1", key=key)
+    sha = first["sha256"]
+
+    # 人为构造「备用槽位与正式槽位指向同一摘要」：正文对象只有一份。
+    storage = Storage(tmp_path / "storage")
+    state = PublishState.load(storage.state_path)
+    state.previous = Slot(
+        version="2026.12.06.9",
+        sha256=sha,
+        published_at="2026-12-06T00:00:00Z",
+        retired_at="2026-12-06T00:00:00Z",
+        expires_at="2027-01-05T00:00:00Z",
+    )
+    state.save(storage.state_path)
+
+    report = cleanup(
+        storage_root=tmp_path / "storage",
+        now=datetime(2027, 1, 20, tzinfo=UTC),
+        site_out=tmp_path / "dist",
+    )
+    assert report["revoked"] == "2026.12.06.9"
+    assert report["deleted"] == []          # 仍被正式槽位引用，不物理删除
+    assert report["changed"] is True        # 但槽位变化必须反映到站点
+    public = json.loads((tmp_path / "dist" / "state.json").read_text(encoding="utf-8"))
+    assert public["previous"] is None
+    assert (tmp_path / "dist" / "objects" / f"{sha}.json").is_file()
+
+
+def test_cleanup_site_is_self_consistent(tmp_path: Path) -> None:
+    """站点可读取清单与两个槽位引用的全部正文，摘要逐一对得上。"""
+
+    key, site = _two_releases(tmp_path)
+    report = cleanup(
+        storage_root=tmp_path / "storage",
+        now=datetime(2026, 12, 20, tzinfo=UTC),
+        site_out=tmp_path / "dist",
+    )
+    assert report["changed"] is False
+    dist = site  # 无变更时不重新生成站点：直接核对最近一次发布的站点
+    public = json.loads((dist / "state.json").read_text(encoding="utf-8"))
+    manifest_raw = (dist / "manifest.json").read_bytes()
+    envelope = json.loads(manifest_raw.decode("utf-8"))
+    descriptor = json.loads(base64.b64decode(envelope["payload_b64"]).decode("utf-8"))
+    assert descriptor["sha256"] == public["active"]["sha256"]
+    for slot in (public["active"], public["previous"]):
+        if not slot:
+            continue
+        body = (dist / "objects" / f"{slot['sha256']}.json").read_bytes()
+        assert digest(body) == slot["sha256"]
+    assert (dist / ".nojekyll").is_file()
+
+
+# ====================================================================
+# 12. 部署：单提交 + force-with-lease（目标分支变化即中止）
+# ====================================================================
+from deploy_pages import _remote_head, _run, deploy  # noqa: E402
+
+
+def _bare(tmp_path: Path) -> Path:
+    remote = tmp_path / "remote.git"
+    _run(["git", "init", "-q", "--bare", str(remote)], cwd=tmp_path)
+    return remote
+
+
+def _dist(tmp_path: Path, name: str = "dist") -> Path:
+    dist = tmp_path / name
+    (dist / "objects").mkdir(parents=True)
+    (dist / "manifest.json").write_bytes(b'{"payload_b64": ""}')
+    (dist / "state.json").write_bytes(b"{}")
+    (dist / ".nojekyll").write_bytes(b"")
+    return dist
+
+
+def test_deploy_creates_single_commit_branch(tmp_path: Path) -> None:
+    remote = _bare(tmp_path)
+    dist = _dist(tmp_path)
+    report = deploy(dist, branch="gh-pages", remote=str(remote), message="deploy 1", expect="")
+    assert report["dry_run"] is False
+    log = _run(["git", "log", "--oneline", "gh-pages"], cwd=remote).stdout.strip()
+    assert len(log.splitlines()) == 1
+    assert report["remote_head_after"] == _remote_head(str(remote), "gh-pages")
+
+
+def test_deploy_aborts_when_remote_moved(tmp_path: Path) -> None:
+    remote = _bare(tmp_path)
+    dist = _dist(tmp_path)
+    first = deploy(dist, branch="gh-pages", remote=str(remote), message="deploy 1", expect="")
+    stale = first["remote_head_after"]
+
+    # 另一个人在这期间发布了新站点
+    other = tmp_path / "other"
+    other.mkdir()
+    _run(["git", "init", "-q", "-b", "gh-pages"], cwd=other)
+    _run(["git", "config", "user.name", "other"], cwd=other)
+    _run(["git", "config", "user.email", "other@example.com"], cwd=other)
+    (other / "index.html").write_text("newer", encoding="utf-8")
+    _run(["git", "add", "-A"], cwd=other)
+    _run(["git", "commit", "-q", "-m", "newer"], cwd=other)
+    _run(["git", "push", "-q", "-f", str(remote), "HEAD:refs/heads/gh-pages"], cwd=other)
+    moved = _remote_head(str(remote), "gh-pages")
+    assert moved != stale
+
+    with pytest.raises(RuntimeError) as exc:
+        deploy(dist, branch="gh-pages", remote=str(remote), message="deploy 2", expect=stale)
+    assert "目标分支已变化" in str(exc.value)
+    # 新发布没有被覆盖
+    assert _remote_head(str(remote), "gh-pages") == moved
+
+
+def test_cleanup_site_is_self_consistent(tmp_path: Path) -> None:
+    """站点可读取清单与两个槽位引用的全部正文，摘要逐一对得上。"""
+
+    key, site = _two_releases(tmp_path)
+    report = cleanup(
+        storage_root=tmp_path / "storage",
+        now=datetime(2026, 12, 20, tzinfo=UTC),
+        site_out=tmp_path / "dist",
+    )
+    assert report["changed"] is False
+    dist = site  # 无变更时不重新生成站点：直接核对最近一次发布的站点
+    public = json.loads((dist / "state.json").read_text(encoding="utf-8"))
+    manifest_raw = (dist / "manifest.json").read_bytes()
+    envelope = json.loads(manifest_raw.decode("utf-8"))
+    descriptor = json.loads(base64.b64decode(envelope["payload_b64"]).decode("utf-8"))
+    assert descriptor["sha256"] == public["active"]["sha256"]
+    for slot in (public["active"], public["previous"]):
+        if not slot:
+            continue
+        body = (dist / "objects" / f"{slot['sha256']}.json").read_bytes()
+        assert digest(body) == slot["sha256"]
+    assert (dist / ".nojekyll").is_file()
+
+
+# ====================================================================
+# 12. 部署：单提交 + force-with-lease（目标分支变化即中止）
+# ====================================================================
+from deploy_pages import _remote_head, _run, deploy  # noqa: E402
+
+
+def _bare(tmp_path: Path) -> Path:
+    remote = tmp_path / "remote.git"
+    _run(["git", "init", "-q", "--bare", str(remote)], cwd=tmp_path)
+    return remote
+
+
+def _dist(tmp_path: Path, name: str = "dist") -> Path:
+    dist = tmp_path / name
+    (dist / "objects").mkdir(parents=True)
+    (dist / "manifest.json").write_bytes(b'{"payload_b64": ""}')
+    (dist / "state.json").write_bytes(b"{}")
+    (dist / ".nojekyll").write_bytes(b"")
+    return dist
+
+
+def test_deploy_creates_single_commit_branch(tmp_path: Path) -> None:
+    remote = _bare(tmp_path)
+    dist = _dist(tmp_path)
+    report = deploy(dist, branch="gh-pages", remote=str(remote), message="deploy 1", expect="")
+    assert report["dry_run"] is False
+    log = _run(["git", "log", "--oneline", "gh-pages"], cwd=remote).stdout.strip()
+    assert len(log.splitlines()) == 1
+    assert report["remote_head_after"] == _remote_head(str(remote), "gh-pages")
+
+
+def test_deploy_aborts_when_remote_moved(tmp_path: Path) -> None:
+    remote = _bare(tmp_path)
+    dist = _dist(tmp_path)
+    first = deploy(dist, branch="gh-pages", remote=str(remote), message="deploy 1", expect="")
+    stale = first["remote_head_after"]
+
+    # 另一个人在这期间发布了新站点
+    other = tmp_path / "other"
+    other.mkdir()
+    _run(["git", "init", "-q", "-b", "gh-pages"], cwd=other)
+    _run(["git", "config", "user.name", "other"], cwd=other)
+    _run(["git", "config", "user.email", "other@example.com"], cwd=other)
+    (other / "index.html").write_text("newer", encoding="utf-8")
+    _run(["git", "add", "-A"], cwd=other)
+    _run(["git", "commit", "-q", "-m", "newer"], cwd=other)
+    _run(["git", "push", "-q", "-f", str(remote), "HEAD:refs/heads/gh-pages"], cwd=other)
+    moved = _remote_head(str(remote), "gh-pages")
+    assert moved != stale
+
+    with pytest.raises(RuntimeError) as exc:
+        deploy(dist, branch="gh-pages", remote=str(remote), message="deploy 2", expect=stale)
+    assert "目标分支已变化" in str(exc.value)
+    # 新发布没有被覆盖
+    assert _remote_head(str(remote), "gh-pages") == moved

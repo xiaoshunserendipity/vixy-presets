@@ -17,6 +17,7 @@
 from __future__ import annotations
 
 import argparse
+import base64
 import json
 import sys
 from datetime import datetime
@@ -43,7 +44,26 @@ def cleanup(
     moment = utc_now(now)
     with publish_lock(storage.lock_path):
         pulled = storage.hydrate(pull_url) if pull_url else None
+        # 全新运行器：hydrate 已把站点状态还原成 publish_state.json。
+        # 没有可用状态时必须中止——把空状态当作「无变更」会重建空站点。
+        if not storage.state_path.is_file():
+            raise ContractError(
+                "state", "缺少发布状态（publish_state.json），拒绝按空状态继续清理"
+            )
         state = PublishState.load(storage.state_path)
+        if state.active is None:
+            raise ContractError("state", "发布状态没有正式槽位，拒绝继续")
+        manifest = storage.read_manifest()
+        if manifest is None:
+            raise ContractError("missing", "缺少 manifest.json，拒绝继续")
+        active_sha = _manifest_sha(manifest)
+        if active_sha != state.active.sha256:
+            raise ContractError(
+                "state",
+                f"清单摘要 {active_sha[:12]}… 与状态正式槽位 "
+                f"{state.active.sha256[:12]}… 不一致",
+            )
+
         actions = state.expire(now=moment)
         report: dict[str, Any] = {
             "now": moment.isoformat().replace("+00:00", "Z"),
@@ -53,11 +73,15 @@ def cleanup(
             "failed": [],
             "referenced": sorted(state.referenced()),
             "dry_run": bool(dry_run),
+            "changed": bool(actions.get("revoked")),
         }
         if dry_run:
             report["would_delete"] = [
                 item.get("sha256") for item in state.pending_deletes
             ]
+            report["site"] = None
+            report["active"] = state.active.to_dict() if state.active else None
+            report["previous_slot"] = state.previous.to_dict() if state.previous else None
             return report
 
         for sha in [item.get("sha256") for item in list(state.pending_deletes)]:
@@ -68,16 +92,27 @@ def cleanup(
                 state.mark_deleted(sha, ok=True)
                 continue
             try:
-                storage.delete_object(sha)
+                removed = storage.delete_object(sha)
                 state.mark_deleted(sha, ok=True)
-                report["deleted"].append(sha)
+                if removed:
+                    report["deleted"].append(sha)
+                    report["changed"] = True
             except ContractError as exc:
                 state.mark_deleted(sha, ok=False, error=exc.message)
                 report["failed"].append({"sha256": sha, "error": exc.message})
 
+        if not report["changed"] and not report["failed"]:
+            # 无变更：不写状态、不生成站点，避免产生无意义的部署提交。
+            report["site"] = None
+            report["active"] = state.active.to_dict() if state.active else None
+            report["previous_slot"] = state.previous.to_dict() if state.previous else None
+            report["pending_deletes"] = [
+                item.get("sha256") for item in state.pending_deletes
+            ]
+            return report
+
         state.save(storage.state_path)
         if site_out is not None:
-            manifest = storage.read_manifest()
             report["site"] = storage.emit_site(
                 site_out,
                 manifest=manifest,
@@ -88,6 +123,18 @@ def cleanup(
         report["previous_slot"] = state.previous.to_dict() if state.previous else None
         report["pending_deletes"] = [item.get("sha256") for item in state.pending_deletes]
         return report
+
+
+def _manifest_sha(raw: bytes) -> str:
+    """从清单信封取正文摘要（不验签：清理不持有公钥，只做一致性核对）。"""
+
+    try:
+        envelope = json.loads(raw.decode("utf-8"))
+        payload = base64.b64decode(str(envelope["payload_b64"]), validate=True)
+        descriptor = json.loads(payload.decode("utf-8"))
+        return str(descriptor.get("sha256") or "")
+    except (ValueError, KeyError, TypeError, UnicodeDecodeError) as exc:
+        raise ContractError("format", f"清单无法解析：{type(exc).__name__}") from exc
 
 
 def main(argv: list[str] | None = None) -> int:

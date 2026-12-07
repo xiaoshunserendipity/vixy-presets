@@ -2,6 +2,10 @@ name: cleanup
 
 # 到期清理：即使长期没有新发布也执行（按日调度）。
 # 与发布共用并发组，保证互斥；不需要签名密钥。
+#
+# 托管方式是「gh-pages 单提交分支」，所以这里不用 Pages artifact 上传/部署，
+# 而是把重新生成的站点强制推送回 gh-pages，并带 --force-with-lease 校验
+# 推送前读到的远端提交：目标分支一旦变化就中止，绝不覆盖别人刚发布的站点。
 on:
   schedule:
     - cron: "30 3 * * *"
@@ -12,14 +16,12 @@ on:
         required: false
         default: ""
       dry_run:
-        description: "只报告不删除"
+        description: "只报告不删除、不部署"
         type: boolean
         default: false
 
 permissions:
-  contents: read
-  pages: write
-  id-token: write
+  contents: write       # 仅用于推送 gh-pages 单提交
 
 concurrency:
   group: preset-publish
@@ -36,19 +38,34 @@ jobs:
       - name: 安装依赖
         run: python -m pip install --disable-pip-version-check "cryptography==51.0.1"
 
+      - name: 记录目标分支当前提交
+        id: base
+        run: |
+          HEAD_SHA=$(git ls-remote --heads origin gh-pages | cut -f1)
+          echo "head=$HEAD_SHA" >> "$GITHUB_OUTPUT"
+          echo "gh-pages 当前提交：${HEAD_SHA:-（不存在）}"
+
       - name: 清理
+        id: run
         env:
-          SITE_URL: ${{ vars.VIXY_PRESETS_URL }}
+          SITE_URL: ${{ vars.VIXY_PRESETS_URL || 'https://xiaoshunserendipity.github.io/vixy-presets' }}
           INPUT_NOW: ${{ inputs.now }}
           DRY_RUN: ${{ inputs.dry_run }}
         run: |
+          set -euo pipefail
           ARGS="--pull $SITE_URL --site-out dist"
           if [ -n "$INPUT_NOW" ]; then ARGS="$ARGS --now $INPUT_NOW"; fi
           if [ "$DRY_RUN" = "true" ]; then ARGS="$ARGS --dry-run"; fi
-          python scripts/cleanup.py $ARGS
+          python scripts/cleanup.py $ARGS | tee cleanup.json
+          CHANGED=$(python -c "import json;print('true' if json.load(open('cleanup.json'))['changed'] else 'false')")
+          echo "changed=$CHANGED" >> "$GITHUB_OUTPUT"
+          echo "站点变更：$CHANGED"
 
-      - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v3
-        with:
-          path: dist
-      - uses: actions/deploy-pages@v4
+      - name: 部署（仅在有变更且非 dry-run 时）
+        if: steps.run.outputs.changed == 'true' && github.event.inputs.dry_run != 'true'
+        run: |
+          set -euo pipefail
+          python scripts/deploy_pages.py \
+            --dist dist --branch gh-pages \
+            --expect "${{ steps.base.outputs.head }}" \
+            --message "cleanup $(date -u +%Y-%m-%dT%H:%MZ)"

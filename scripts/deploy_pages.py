@@ -37,7 +37,28 @@ def _run(args: list[str], *, cwd: Path, check: bool = True) -> subprocess.Comple
     return proc
 
 
-def deploy(dist: Path, *, branch: str, remote: str, message: str, dry_run: bool = False) -> dict:
+def _remote_head(remote: str, branch: str) -> str:
+    """读取目标分支当前提交（不存在返回空串）。"""
+
+    proc = _run(["git", "ls-remote", "--heads", remote, branch], cwd=ROOT, check=False)
+    if proc.returncode != 0:
+        raise RuntimeError(f"无法读取远端分支：{(proc.stderr or proc.stdout)[:200]}")
+    for line in (proc.stdout or "").splitlines():
+        parts = line.split()
+        if len(parts) == 2 and parts[1].endswith(f"refs/heads/{branch}"):
+            return parts[0]
+    return ""
+
+
+def deploy(
+    dist: Path,
+    *,
+    branch: str,
+    remote: str,
+    message: str,
+    dry_run: bool = False,
+    expect: str | None = None,
+) -> dict:
     dist = Path(dist).resolve()
     if not (dist / "manifest.json").is_file():
         raise SystemExit(f"[ABORT] {dist} 里没有 manifest.json，先运行 publish.py --site-out dist")
@@ -46,8 +67,14 @@ def deploy(dist: Path, *, branch: str, remote: str, message: str, dry_run: bool 
         for path in dist.rglob("*") if path.is_file()
     )
 
+    # 推送前先记录远端提交：--force-with-lease 以它为准，远端一旦变化就中止，
+    # 而不是无条件强推覆盖别人刚发布的站点。dry-run 不访问远端。
     if dry_run:
-        return {"dry_run": True, "branch": branch, "remote": remote, "files": files}
+        return {
+            "dry_run": True, "branch": branch, "remote": remote,
+            "files": files, "expected_head": expect or "",
+        }
+    expected = expect if expect is not None else _remote_head(remote, branch)
 
     work = Path(tempfile.mkdtemp(prefix="vixy-pages-"))
     try:
@@ -63,11 +90,25 @@ def deploy(dist: Path, *, branch: str, remote: str, message: str, dry_run: bool 
         _run(["git", "config", "user.email", "publish@users.noreply.github.com"], cwd=work)
         _run(["git", "add", "-A"], cwd=work)
         _run(["git", "commit", "-q", "-m", message], cwd=work)
-        _run(["git", "push", "-f", remote, f"HEAD:{branch}"], cwd=work)
+        lease = f"--force-with-lease=refs/heads/{branch}:{expected}"
+        proc = _run(
+            ["git", "push", lease, remote, f"HEAD:refs/heads/{branch}"],
+            cwd=work, check=False,
+        )
+        if proc.returncode != 0:
+            raise RuntimeError(
+                "推送被拒绝（目标分支已变化，可能有人刚发布）："
+                f"{(proc.stderr or proc.stdout)[:300]}；"
+                "请重新取数、重建并校验后再部署"
+            )
     finally:
         shutil.rmtree(work, ignore_errors=True)
 
-    return {"dry_run": False, "branch": branch, "remote": remote, "files": files}
+    return {
+        "dry_run": False, "branch": branch, "remote": remote,
+        "files": files, "expected_head": expected,
+        "remote_head_after": _remote_head(remote, branch),
+    }
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -79,6 +120,10 @@ def main(argv: list[str] | None = None) -> int:
         help="远端地址；留空取当前仓库 origin",
     )
     parser.add_argument("--message", default="")
+    parser.add_argument(
+        "--expect", default=None,
+        help="期望的远端分支提交（默认自动读取）；不一致时推送中止",
+    )
     parser.add_argument("--dry-run", action="store_true")
     args = parser.parse_args(argv)
 
@@ -105,7 +150,7 @@ def main(argv: list[str] | None = None) -> int:
     try:
         report = deploy(
             Path(args.dist), branch=args.branch, remote=remote,
-            message=message, dry_run=args.dry_run,
+            message=message, dry_run=args.dry_run, expect=args.expect,
         )
     except (RuntimeError, SystemExit) as exc:
         print(f"[ABORT] {exc}", file=sys.stderr)

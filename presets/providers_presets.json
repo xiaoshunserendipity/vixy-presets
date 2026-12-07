@@ -1,7 +1,7 @@
 {
  "schema_version": "1.0",
- "version": "2026.12.07.2",
- "published_at": "2026-12-07T12:00:00Z",
+ "version": "2026.12.08.1",
+ "published_at": "2026-12-08T00:00:00Z",
  "verified_at": "2026-12-07",
  "deprecated_warnings": [
   {
@@ -388,8 +388,9 @@
     "yi-large",
     "yi-medium"
    ],
-   "sunset_date": "2026-09-03",
-   "replacement": "平台整体停服，迁移至 TokenHub / 百炼 / 硅基流动"
+   "replacement": "资料备注（未核实）：如需迁移，可评估 TokenHub / 百炼 / 硅基流动 等替代方案",
+   "evidence_status": "unverified",
+   "note": "未找到可核验的官方停服公告：原记录中的 sunset_date=2026-09-03 与「平台整体停服」均无 source_url / verified_at 支撑，无法核实。此处仅保留为资料备注，不作为确定性公告，不参与客户端推荐撤下与云端巡检补丁。"
   },
   {
    "provider_id": "iflytek_spark",

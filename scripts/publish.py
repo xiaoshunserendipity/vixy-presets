@@ -60,7 +60,9 @@ def publish(
     storage = Storage(storage_root)
     moment = utc_now(now)
     with publish_lock(storage.lock_path):
-        pulled = storage.hydrate(pull_url) if pull_url else None
+        pulled = (
+            storage.hydrate(pull_url, strict=False) if pull_url else None
+        )
         state = PublishState.load(storage.state_path)
 
         result = build(

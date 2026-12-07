@@ -28,9 +28,17 @@ jobs:
         run: python -m pytest -q tests/test_pipeline.py
       - name: 巡检（离线，固定当日）
         run: |
-          python scripts/patrol_check.py --offline --json reports/patrol.json || code=$?
-          # 0 = 无变化；3 = 有提醒/补丁建议（不阻断 PR，只做展示）
-          if [ "${code:-0}" -gt 3 ]; then exit "${code}"; fi
+          set +e
+          python scripts/patrol_check.py --offline --json reports/patrol.json
+          CODE=$?
+          set -e
+          # 契约：0 = 无变化；3 = 有提醒/补丁建议（不阻断 PR，只做展示）。
+          # 其他退出码（1 校验失败 / 2 参数错误 / 崩溃）必须让本步骤失败。
+          case "$CODE" in
+            0) echo "巡检：无变化" ;;
+            3) echo "::notice title=巡检提醒::存在到期/临期条目或补丁建议（不阻断 PR）" ;;
+            *) echo "::error::巡检失败，退出码 $CODE"; exit "$CODE" ;;
+          esac
       - name: 报告摘要
         if: always()
         run: cat reports/patrol.json || true

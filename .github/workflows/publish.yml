@@ -23,9 +23,7 @@ on:
         default: ""
 
 permissions:
-  contents: read
-  pages: write
-  id-token: write
+  contents: write       # 仅用于推送 gh-pages 单提交；不向 main 回写
 
 # 与清理任务共用同一并发组：发布与清理互斥
 concurrency:
@@ -88,11 +86,18 @@ jobs:
         if: steps.keycheck.outputs.ready == 'true'
         run: python scripts/validate_presets.py
 
+      - name: 记录目标分支当前提交
+        if: steps.keycheck.outputs.ready == 'true'
+        id: base
+        run: |
+          HEAD_SHA=$(git ls-remote --heads origin gh-pages | cut -f1)
+          echo "head=$HEAD_SHA" >> "$GITHUB_OUTPUT"
+
       - name: 发布（先正文后清单）
         if: steps.keycheck.outputs.ready == 'true'
         env:
-          KEY_ID: ${{ vars.VIXY_PRESET_KEY_ID || 'vixy-presets-2026a' }}
-          SITE_URL: ${{ vars.VIXY_PRESETS_URL }}
+          KEY_ID: ${{ vars.VIXY_PRESET_KEY_ID || 'vixy-presets-2026b' }}
+          SITE_URL: ${{ vars.VIXY_PRESETS_URL || 'https://xiaoshunserendipity.github.io/vixy-presets' }}
         run: |
           python scripts/publish.py \
             --version "${{ steps.params.outputs.version }}" \
@@ -107,11 +112,11 @@ jobs:
         if: always()
         run: rm -f "$RUNNER_TEMP/signing_key.txt"
 
-      - uses: actions/configure-pages@v5
+      - name: 部署到 gh-pages（带分支提交校验）
         if: steps.keycheck.outputs.ready == 'true'
-      - uses: actions/upload-pages-artifact@v3
-        if: steps.keycheck.outputs.ready == 'true'
-        with:
-          path: dist
-      - uses: actions/deploy-pages@v4
-        if: steps.keycheck.outputs.ready == 'true'
+        run: |
+          set -euo pipefail
+          python scripts/deploy_pages.py \
+            --dist dist --branch gh-pages \
+            --expect "${{ steps.base.outputs.head }}" \
+            --message "publish ${{ steps.params.outputs.version }}"

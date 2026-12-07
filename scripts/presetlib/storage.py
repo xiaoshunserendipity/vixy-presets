@@ -132,12 +132,24 @@ class Storage:
         return {"dir": str(target), "objects": written, "missing": missing}
 
     # ------------------------------------------------------------ 拉取
-    def hydrate(self, base_url: str, *, timeout: float = 4.0) -> dict[str, Any]:
+    def hydrate(
+        self, base_url: str, *, timeout: float = 4.0, strict: bool = True,
+    ) -> dict[str, Any]:
         """从线上站点补齐本地存储（CI 的临时运行器使用）。
 
         只拉取「当前清单 + 其引用正文 + 公开状态」，不信任任何未校验内容：
-        摘要与文件名不一致的对象直接拒绝。
+
+        * 清单缺失 → ``strict`` 时中止；``strict=False``（首次发布）视为空站点；
+        * 公开状态 ``state.json`` 缺失/损坏 → 中止（**不得**把空状态当作无变更）；
+        * 清单与状态的正式槽位摘要不一致 → 中止（站点自相矛盾）；
+        * 任何被引用的正文缺失或摘要不符 → 中止。
+
+        成功时同时写出 ``state/publish_state.json``（内部状态格式），使
+        :meth:`PublishState.load` 在全新运行器上能还原正式/备用槽位、有效期与
+        全部有效引用。
         """
+
+        from presetlib.state import STATE_FORMAT, Slot
 
         base = str(base_url or "").rstrip("/")
         if not base:
@@ -145,32 +157,77 @@ class Storage:
         report: dict[str, Any] = {"manifest": False, "objects": [], "state": False}
         raw_manifest = _http_get(f"{base}/manifest.json", timeout)
         if raw_manifest is None:
+            if strict:
+                raise ContractError("missing", f"站点缺少 manifest.json：{base}")
             return report
         self.write_manifest(raw_manifest)
         report["manifest"] = True
 
         descriptor = _descriptor_of(raw_manifest)
-        shas = [str(descriptor.get("sha256") or "")]
+        active_sha = str(descriptor.get("sha256") or "")
+        if len(active_sha) != 64:
+            raise ContractError("format", "清单缺少合法的 sha256，拒绝继续")
+
         public_state = _http_json(f"{base}/state.json", timeout)
-        if isinstance(public_state, dict):
-            (self.state_dir / "site_state.json").write_bytes(
-                (json.dumps(public_state, ensure_ascii=False, indent=1) + "\n").encode("utf-8")
+        if not isinstance(public_state, dict):
+            raise ContractError("missing", "站点缺少 state.json（或无法解析），拒绝把空状态当作无变更")
+
+        active = public_state.get("active")
+        if not isinstance(active, dict) or not active.get("sha256"):
+            raise ContractError("state", "state.json 缺少正式槽位，拒绝继续")
+        if str(active.get("sha256")) != active_sha:
+            raise ContractError(
+                "state",
+                f"清单摘要 {active_sha[:12]}… 与站点正式槽位 "
+                f"{str(active.get('sha256'))[:12]}… 不一致",
             )
-            report["state"] = True
-            for key in ("active", "previous"):
-                slot = public_state.get(key) or {}
-                if isinstance(slot, dict) and slot.get("sha256"):
-                    shas.append(str(slot["sha256"]))
+        previous = public_state.get("previous")
+        if previous is not None and not isinstance(previous, dict):
+            raise ContractError("state", "state.json 的备用槽位格式非法")
+
+        shas: list[str] = [active_sha]
+        for slot in (active, previous):
+            if isinstance(slot, dict) and slot.get("sha256"):
+                sha = str(slot["sha256"])
+                if len(sha) == 64 and sha not in shas:
+                    shas.append(sha)
+
         for sha in shas:
-            if len(sha) != 64 or self.has_object(sha):
+            if self.has_object(sha):
+                if not self.verify_object(sha):
+                    raise ContractError("digest", f"本地对象 {sha[:12]}… 摘要不符")
                 continue
             raw = _http_get(f"{base}/objects/{sha}.json", timeout)
             if raw is None:
-                continue
+                raise ContractError("missing", f"站点缺少被引用正文 {sha[:12]}…")
             if digest(raw) != sha:
                 raise ContractError("digest", f"远端对象 {sha[:12]}… 摘要不符")
             self.put_object(sha, raw)
             report["objects"].append(sha)
+
+        # 还原内部状态（PublishState.load 读的就是这个文件）。
+        state_body = {
+            "format": STATE_FORMAT,
+            "contract": str(public_state.get("contract") or ""),
+            "active": Slot.from_dict(active).to_dict() if Slot.from_dict(active) else None,
+            "previous": (
+                Slot.from_dict(previous).to_dict()
+                if isinstance(previous, dict) and Slot.from_dict(previous)
+                else None
+            ),
+            "history": [],
+            "pending_deletes": [],
+            "updated_at": str(public_state.get("updated_at") or ""),
+        }
+        if state_body["active"] is None:
+            raise ContractError("state", "state.json 的正式槽位字段不完整，拒绝继续")
+        (self.state_dir / "site_state.json").write_bytes(
+            (json.dumps(public_state, ensure_ascii=False, indent=1) + "\n").encode("utf-8")
+        )
+        self.state_path.write_bytes(
+            (json.dumps(state_body, ensure_ascii=False, indent=1) + "\n").encode("utf-8")
+        )
+        report["state"] = True
         return report
 
 

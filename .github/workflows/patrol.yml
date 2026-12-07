@@ -41,6 +41,13 @@ jobs:
           CODE=$?
           set -e
           echo "code=$CODE" >> "$GITHUB_OUTPUT"
+          echo "date=$INPUT_DATE" >> "$GITHUB_OUTPUT"
+          # 0 = 无变化；3 = 提醒/补丁。其他退出码是巡检本身失败：
+          # 直接让步骤失败，后续补丁 / PR / issue 步骤不会被执行。
+          case "$CODE" in
+            0|3) ;;
+            *) echo "::error::巡检失败，退出码 $CODE"; exit "$CODE" ;;
+          esac
           python - <<'PY'
           import json, os
           report = json.load(open("reports/patrol.json", encoding="utf-8"))
@@ -53,12 +60,16 @@ jobs:
           PY
 
       - name: 生成补丁（仅移除已到期模型）
-        if: steps.scan.outputs.patch == 'true'
+        if: steps.scan.outputs.code == '3' && steps.scan.outputs.patch == 'true'
+        env:
+          INPUT_DATE: ${{ steps.scan.outputs.date }}
         run: |
-          python scripts/patrol_check.py --offline --apply --json reports/patrol_applied.json
+          ARGS="--offline --apply --json reports/patrol_applied.json"
+          if [ -n "$INPUT_DATE" ]; then ARGS="$ARGS --date $INPUT_DATE"; fi
+          python scripts/patrol_check.py $ARGS
 
       - name: 提交补丁 PR（复用同一分支）
-        if: steps.scan.outputs.patch == 'true'
+        if: steps.scan.outputs.code == '3' && steps.scan.outputs.patch == 'true'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
@@ -81,7 +92,7 @@ jobs:
           fi
 
       - name: 提醒 issue（无补丁但有临期/到期）
-        if: steps.scan.outputs.patch == 'false'
+        if: steps.scan.outputs.code == '3' && steps.scan.outputs.patch == 'false'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           SOON14: ${{ steps.scan.outputs.soon14 }}
