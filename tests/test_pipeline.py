@@ -564,3 +564,55 @@ def test_version_ordering() -> None:
     assert compare_versions("2027.01.01.1", "2026.12.31.99") > 0
     with pytest.raises(ContractError):
         compare_versions("2026.13.01.1", "2026.12.07.1")
+
+
+# ====================================================================
+# 8. 部署脚本（只做本地预演，不触网）
+# ====================================================================
+def test_deploy_dry_run_lists_site_files(tmp_path: Path) -> None:
+    from deploy_pages import deploy
+
+    dist = tmp_path / "dist"
+    (dist / "objects").mkdir(parents=True)
+    (dist / "manifest.json").write_bytes(b"{}")
+    (dist / "objects" / ("a" * 64 + ".json")).write_bytes(b"{}")
+    (dist / ".nojekyll").write_bytes(b"")
+    report = deploy(dist, branch="gh-pages", remote="https://example.invalid/r.git",
+                    message="test", dry_run=True)
+    assert report["dry_run"] is True
+    assert "manifest.json" in report["files"]
+    assert "objects/" + "a" * 64 + ".json" in report["files"]
+
+
+def test_deploy_requires_manifest(tmp_path: Path) -> None:
+    from deploy_pages import deploy
+
+    with pytest.raises(SystemExit):
+        deploy(tmp_path, branch="gh-pages", remote="https://example.invalid/r.git",
+               message="test", dry_run=True)
+
+
+# ====================================================================
+# 8. 部署脚本（只做本地预演，不触网）
+# ====================================================================
+def test_deploy_dry_run_lists_site_files(tmp_path: Path) -> None:
+    from deploy_pages import deploy
+
+    dist = tmp_path / "dist"
+    (dist / "objects").mkdir(parents=True)
+    (dist / "manifest.json").write_bytes(b"{}")
+    (dist / "objects" / ("a" * 64 + ".json")).write_bytes(b"{}")
+    (dist / ".nojekyll").write_bytes(b"")
+    report = deploy(dist, branch="gh-pages", remote="https://example.invalid/r.git",
+                    message="test", dry_run=True)
+    assert report["dry_run"] is True
+    assert "manifest.json" in report["files"]
+    assert "objects/" + "a" * 64 + ".json" in report["files"]
+
+
+def test_deploy_requires_manifest(tmp_path: Path) -> None:
+    from deploy_pages import deploy
+
+    with pytest.raises(SystemExit):
+        deploy(tmp_path, branch="gh-pages", remote="https://example.invalid/r.git",
+               message="test", dry_run=True)

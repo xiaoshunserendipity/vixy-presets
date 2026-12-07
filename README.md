@@ -114,8 +114,22 @@ python scripts/publish.py --version 2026.12.08.1 --changelog "..." \
 
 CI 里运行器是临时的：先用 `--pull https://<站点>` 从线上补齐本地存储，再发布。
 
-**Pages 部署**：`.github/workflows/publish.yml` 把 `dist/` 作为 Pages 产物上传部署。
-一次部署是整体切换，等价于「先正文、后清单」的原子替换；旧对象只在清理时消失。
+### 部署（当前生效方式：本机手动）
+
+正式站点：<https://xiaoshunserendipity.github.io/vixy-presets/>
+清单地址：`https://xiaoshunserendipity.github.io/vixy-presets/manifest.json`
+
+```bash
+python scripts/publish.py --version ... --site-out dist     # 先正文后清单，生成站点
+python scripts/deploy_pages.py --dist dist                   # 单提交强制推送 gh-pages
+```
+
+- Pages 源：`gh-pages` 分支（仓库 Settings → Pages）；
+- `gh-pages` 永远只有**一个提交**，内容就是当前站点（≤2 个正文对象 + 清单 + 状态），
+  不随发布次数膨胀；旧提交成为不可达对象，由 GitHub 常规 GC 回收；
+- 私钥只在发布者本机，GitHub 上不保存任何密钥；
+- 也可让 CI 发布：在 `production` Environment 添加 `VIXY_PRESET_SIGNING_KEY`，
+  `publish.yml` 会自动接管（未配置时该工作流跳过而非报红）。
 
 ## 6. 撤回错误内容
 
