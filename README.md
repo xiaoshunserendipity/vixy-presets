@@ -31,8 +31,12 @@ vixy-presets/
 │  └─ client_integration.py           # 两仓业务联调（真实回环 HTTP）
 ├─ tests/test_pipeline.py
 ├─ .github/workflows/{validate,publish,patrol,cleanup}.yml
-└─ storage/                           # 本机工作区：manifest + objects + state（git 忽略）
+├─ storage/                           # 本机工作区：manifest + objects + state（git 忽略）
+└─ dist/                              # 站点产物：仅用于推 gh-pages（git 忽略）
 ```
+
+`storage/` 与 `dist/` 都只服务本地构建与 `gh-pages` 分发，已由 `.gitignore` 排除，
+**不提交进 `main`**；`main` 只保留源码、契约与编辑基线。
 
 ## 2. 环境
 
@@ -79,6 +83,17 @@ python scripts/client_integration.py \
 
 ## 4. 密钥与轮换
 
+**当前槽位状态**（客户端 `PRODUCTION_KEYS` 为准）：
+
+| 槽位 | 状态 | 说明 |
+| --- | --- | --- |
+| `vixy-presets-2026b` | **现役** | 正式发布只允许用这一槽签名 |
+| `vixy-presets-2027b` | 轮换备钥 | 已随客户端下发；切换前不用于签名 |
+| `vixy-presets-2026a` | **已吊销（2026-12-08）** | 严禁再用旧槽签发：客户端会直接判为「已撤销」并拒收 |
+| `vixy-presets-2027a` | **已吊销（2026-12-08）** | 同上 |
+
+私钥只以「仓库外受控路径」占位引用，不得把本机绝对路径写进仓库内任何文件。
+
 | 事项 | 做法 |
 | --- | --- |
 | 生成 | `python scripts/keygen.py --key-id vixy-presets-2026b --out "<仓库外受控路径>/<签名私钥文件>"` |
@@ -95,11 +110,11 @@ python scripts/client_integration.py \
 # 1) 改基线并递增 version（YYYY.MM.DD.N，同日序号 +1）
 #    presets/providers_presets.json 的 version 就是本次要发布的版本
 # 2) 本地预演（不写盘、不部署）
-python scripts/publish.py --version 2026.12.08.1 --changelog "..." \
+python scripts/publish.py --version <YYYY.MM.DD.N> --changelog "..." \
     --key-id vixy-presets-2026b --key-file "$KEY" --dry-run
 
 # 3) 正式发布 + 生成站点产物
-python scripts/publish.py --version 2026.12.08.1 --changelog "..." \
+python scripts/publish.py --version <YYYY.MM.DD.N> --changelog "..." \
     --key-id vixy-presets-2026b --key-file "$KEY" --site-out dist
 ```
 
@@ -113,6 +128,31 @@ python scripts/publish.py --version 2026.12.08.1 --changelog "..." \
 6. 生成站点产物（正文 → 清单 → 状态）。
 
 CI 里运行器是临时的：先用 `--pull https://<站点>` 从线上补齐本地存储，再发布。
+
+### 清单验签与一致性核验
+
+仓库**不提供** `--check-manifest` 之类的开关；验签统一走契约库
+`presetlib.contract.verify_manifest`（客户端用的是同一套逻辑）：
+
+```bash
+python - <<'PY'
+import hashlib, sys
+from pathlib import Path
+sys.path.insert(0, "scripts")
+from presetlib.contract import verify_manifest
+
+PUB = "<客户端 PRODUCTION_KEYS 中对应槽位的公钥 Base64>"
+raw = Path("dist/manifest.json").read_bytes()
+desc = verify_manifest(raw, PUB)              # 签名不符会抛 ContractError
+body = Path("dist/objects") / f"{desc.sha256}.json"
+assert hashlib.sha256(body.read_bytes()).hexdigest() == desc.sha256
+print(desc.version, desc.sha256)
+PY
+```
+
+注意摘要对象是**分发正文**（`objects/<sha256>.json`），不是编辑基线文件：
+`build_manifest.py` 会把 `published_at` 换成本次实际发布时间，两者字节本就不同，
+不能拿 `presets/providers_presets.json` 的哈希去对清单里的 `sha256`。
 
 ### 部署（当前生效方式：本机手动）
 
@@ -133,6 +173,8 @@ python scripts/deploy_pages.py --dist dist                   # 单提交强制�
 - `gh-pages` 永远只有**一个提交**，内容就是当前站点（≤2 个正文对象 + 清单 + 状态），
   不随发布次数膨胀；旧提交成为不可达对象，由 GitHub 常规 GC 回收；
 - 私钥只在发布者本机，GitHub 上不保存任何密钥；
+- **产物边界**：`storage/`（发布状态 + 正文对象）与 `dist/`（站点产物）仅用于本地构建
+  与 `gh-pages` 分发，已被 `.gitignore` 排除，**不提交进 `main`**；
 - 也可让 CI 发布：在 `production` Environment 添加 `VIXY_PRESET_SIGNING_KEY`，
   `publish.yml` 会自动接管（未配置时该工作流跳过而非报红）。
 
@@ -278,7 +320,7 @@ $DRILL = Join-Path $env:TEMP ("vixy-drill-" + (Get-Date -Format "yyyyMMddHHmmss"
 New-Item -ItemType Directory -Force -Path $DRILL | Out-Null
 & "F:\栖狐 · Vixy\.venv\Scripts\python.exe" scripts\publish.py `
     --storage "$DRILL\storage" `
-    --version "2026.12.08.99" `
+    --version "<YYYY.MM.DD.N>" `
     --changelog "演练（不部署）" `
     --key-id vixy-presets-test-a `
     --key-file "$DRILL\test_key.txt" `
@@ -287,7 +329,7 @@ New-Item -ItemType Directory -Force -Path $DRILL | Out-Null
 
 # 4) 确认后正式发布（写 storage/、生成 dist/；不推送）
 & "F:\栖狐 · Vixy\.venv\Scripts\python.exe" scripts\publish.py `
-    --version "2026.12.08.1" `
+    --version "<YYYY.MM.DD.N>" `
     --changelog "巡检补丁：移除已到期推荐模型" `
     --key-id $env:VIXY_KEY_ID `
     --key-file $env:VIXY_KEY_FILE `
@@ -297,7 +339,7 @@ New-Item -ItemType Directory -Force -Path $DRILL | Out-Null
 $EXPECT = (git ls-remote --heads origin gh-pages | ForEach-Object { ($_ -split "\s+")[0] })
 & "F:\栖狐 · Vixy\.venv\Scripts\python.exe" scripts\deploy_pages.py `
     --dist dist --branch gh-pages --expect $EXPECT `
-    --message "publish 2026.12.08.1"
+    --message "publish <YYYY.MM.DD.N>"
 
 # 6) 收尾：清掉私钥变量
 Remove-Item Env:VIXY_KEY_FILE, Env:VIXY_KEY_ID
@@ -318,12 +360,13 @@ Remove-Item Env:VIXY_KEY_FILE, Env:VIXY_KEY_ID
 
 客户端只接受「更高版本」，并且会记住已接受过的最高版本 + 摘要。把 `version`
 改回旧值再发布，客户端会直接拒收（`older`），站点也会因为槽位规则拒绝登记。
+水位单调递增：**即使正文内容完全相同，也不允许改回旧版本号重签**。
 
 紧急回滚的唯一正确做法：
 
 1. 取出**上一份健康正文**（`storage/objects/<sha>.json`，或 `git show gh-pages:objects/<sha>.json`）；
 2. 用它重新生成基线（保留原内容），**不改回旧版本号**；
-3. 递增版本号后重新签名发布，例如 `2026.12.08.1` → `2026.12.08.2`；
+3. 递增版本号后重新签名发布，例如 `2026.12.09.1` → `2026.12.09.2`；
 4. 按第 14 节第 5 步部署。
 
 ## 16. 运维红线 C：未来国内镜像接入

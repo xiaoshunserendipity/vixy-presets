@@ -14,7 +14,7 @@
 用法::
 
     python scripts/client_integration.py --client-root "F:/栖狐 · Vixy" \\
-        --key-id vixy-presets-2026a --key-file "F:/vixy-secrets/preset_signing_key.txt"
+        --key-id vixy-presets-2026b --key-file "<仓库外受控路径>/<签名私钥文件>"
 """
 
 from __future__ import annotations

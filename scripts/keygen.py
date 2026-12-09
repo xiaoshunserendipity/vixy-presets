@@ -3,8 +3,8 @@
 
 用法::
 
-    python scripts/keygen.py --key-id vixy-presets-2026a \\
-        --out "F:/vixy-secrets/preset_signing_key.txt"
+    python scripts/keygen.py --key-id vixy-presets-2026b \\
+        --out "<仓库外受控路径>/<签名私钥文件>"
 
 输出会给出**公钥 Base64**，用于两处：
 
