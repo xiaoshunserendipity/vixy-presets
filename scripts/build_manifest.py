@@ -10,7 +10,7 @@
 
     python scripts/build_manifest.py \\
         --version 2026.12.07.2 --changelog "新增 X" \\
-        --key-id vixy-presets-2026a --key-file /secure/preset_signing_key.txt \\
+        --key-id vixy-presets-2026b --key-file "<仓库外受控路径>/<签名私钥文件>" \\
         --out /tmp/manifest.json
 """
 
@@ -51,6 +51,7 @@ def build(
     published_at: str | None = None,
     today=None,
     strict_evidence: bool = False,
+    revoke_sha256: Any = (),
 ) -> dict[str, Any]:
     """返回 ``{body, manifest, sha256, descriptor, public_key}``。"""
 
@@ -78,6 +79,7 @@ def build(
         published_at=stamp,
         sha256=sha256,
         changelog=changelog,
+        revoked_sha256=revoke_sha256,
     )
     private_key = load_private_key(key_file)
     manifest = sign_descriptor(descriptor, private_key)
@@ -108,6 +110,10 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--published-at", default="", help="UTC 时间戳，默认当前时刻")
     parser.add_argument("--out", default="", help="清单输出路径；留空只打印摘要")
     parser.add_argument("--strict-evidence", action="store_true")
+    parser.add_argument(
+        "--revoke-sha256", action="append", default=[],
+        help="受信撤销的正文摘要（可重复）；写入签名描述对象",
+    )
     args = parser.parse_args(argv)
 
     try:
@@ -120,6 +126,7 @@ def main(argv: list[str] | None = None) -> int:
             key_file=Path(args.key_file),
             published_at=args.published_at or None,
             strict_evidence=args.strict_evidence,
+            revoke_sha256=args.revoke_sha256,
         )
     except ContractError as exc:
         print(f"[ABORT] {exc.kind}: {exc.message}", file=sys.stderr)

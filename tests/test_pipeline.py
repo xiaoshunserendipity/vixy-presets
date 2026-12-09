@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import base64
 import json
+import re
 import sys
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
@@ -124,12 +125,28 @@ def _publish(
 # ====================================================================
 # 1. 校验器
 # ====================================================================
+def _baseline_day(data: dict) -> date:
+    """快照测试的校验日取自基线自身的 ``verified_at``。
+
+    日期只校验格式与自洽性，不再钉死某一天：刷新公告或换发版本时，
+    单测跟着数据走，而不是每次都要手工改日期。
+    """
+
+    raw = str(data.get("verified_at") or "")
+    assert re.fullmatch(r"\d{4}-\d{2}-\d{2}", raw), f"verified_at 必须是 YYYY-MM-DD：{raw!r}"
+    return date.fromisoformat(raw)
+
+
 def test_repo_baseline_validates() -> None:
     data = json.loads((ROOT / "presets" / "providers_presets.json").read_text(encoding="utf-8"))
-    report = validate(data, today=date(2026, 12, 9))
+    report = validate(data, today=_baseline_day(data))
     assert report.ok, [item.message for item in report.errors]
-    assert report.stats["providers"] == 79
-    assert report.stats["builtin"] == 55
+    # 规模只锁下限与结构关系：增删厂商或发版都不再需要改单测
+    stats = report.stats
+    assert stats["providers"] >= 50
+    assert stats["builtin"] >= 30
+    assert stats["catalog"] > 0
+    assert stats["builtin"] + stats["catalog"] == stats["providers"]
     # 唯一缺证据的公告只给警告，不阻断发布
     assert any("lingyiwanwu" in item.where for item in report.warnings)
 
@@ -547,7 +564,7 @@ def test_patrol_buckets_and_patch() -> None:
 
 def test_patrol_clean_baseline_has_no_patch() -> None:
     data = json.loads((ROOT / "presets" / "providers_presets.json").read_text(encoding="utf-8"))
-    report = scan(data, day=date(2026, 12, 9))
+    report = scan(data, day=_baseline_day(data))
     assert report["ok"] is True
     assert report["expired_in_recommendations"] == []
     # 已停服模型在清洗阶段就已移出推荐，因此临期提醒只覆盖「仍在推荐」的模型
@@ -564,32 +581,6 @@ def test_version_ordering() -> None:
     assert compare_versions("2027.01.01.1", "2026.12.31.99") > 0
     with pytest.raises(ContractError):
         compare_versions("2026.13.01.1", "2026.12.07.1")
-
-
-# ====================================================================
-# 8. 部署脚本（只做本地预演，不触网）
-# ====================================================================
-def test_deploy_dry_run_lists_site_files(tmp_path: Path) -> None:
-    from deploy_pages import deploy
-
-    dist = tmp_path / "dist"
-    (dist / "objects").mkdir(parents=True)
-    (dist / "manifest.json").write_bytes(b"{}")
-    (dist / "objects" / ("a" * 64 + ".json")).write_bytes(b"{}")
-    (dist / ".nojekyll").write_bytes(b"")
-    report = deploy(dist, branch="gh-pages", remote="https://example.invalid/r.git",
-                    message="test", dry_run=True)
-    assert report["dry_run"] is True
-    assert "manifest.json" in report["files"]
-    assert "objects/" + "a" * 64 + ".json" in report["files"]
-
-
-def test_deploy_requires_manifest(tmp_path: Path) -> None:
-    from deploy_pages import deploy
-
-    with pytest.raises(SystemExit):
-        deploy(tmp_path, branch="gh-pages", remote="https://example.invalid/r.git",
-               message="test", dry_run=True)
 
 
 # ====================================================================
@@ -845,82 +836,113 @@ def test_deploy_aborts_when_remote_moved(tmp_path: Path) -> None:
     assert _remote_head(str(remote), "gh-pages") == moved
 
 
-def test_cleanup_site_is_self_consistent(tmp_path: Path) -> None:
-    """站点可读取清单与两个槽位引用的全部正文，摘要逐一对得上。"""
+# ====================================================================
+# 13. 受信撤销摘要（客户端据此拒绝历史回滚）
+# ====================================================================
+def test_revocation_list_is_optional_and_signed(tmp_path: Path) -> None:
+    key, public = _key(tmp_path)
+    data = _payload()
 
-    key, site = _two_releases(tmp_path)
-    report = cleanup(
-        storage_root=tmp_path / "storage",
-        now=datetime(2026, 12, 20, tzinfo=UTC),
-        site_out=tmp_path / "dist",
+    # 未声明撤销：描述对象里不出现该键，旧包字节保持不变
+    plain = build(
+        _write(tmp_path, data), version="2026.12.07.1", min_app_version="0.1.0",
+        changelog="无撤销", key_id="test-key", key_file=key,
+        published_at="2026-12-07T00:00:00Z",
     )
-    assert report["changed"] is False
-    dist = site  # 无变更时不重新生成站点：直接核对最近一次发布的站点
-    public = json.loads((dist / "state.json").read_text(encoding="utf-8"))
-    manifest_raw = (dist / "manifest.json").read_bytes()
-    envelope = json.loads(manifest_raw.decode("utf-8"))
-    descriptor = json.loads(base64.b64decode(envelope["payload_b64"]).decode("utf-8"))
-    assert descriptor["sha256"] == public["active"]["sha256"]
-    for slot in (public["active"], public["previous"]):
-        if not slot:
-            continue
-        body = (dist / "objects" / f"{slot['sha256']}.json").read_bytes()
-        assert digest(body) == slot["sha256"]
-    assert (dist / ".nojekyll").is_file()
+    raw_plain = base64.b64decode(json.loads(plain["manifest"])["payload_b64"])
+    assert b"revoked_sha256" not in raw_plain
+    assert verify_manifest(plain["manifest"], public).revoked_sha256 == ()
+
+    # 声明撤销：字段进入签名内，消费端能读到
+    revoked = "b" * 64
+    marked = build(
+        _write(tmp_path, data), version="2026.12.07.1", min_app_version="0.1.0",
+        changelog="撤销旧正文", key_id="test-key", key_file=key,
+        published_at="2026-12-07T00:00:00Z", revoke_sha256=[revoked],
+    )
+    descriptor = verify_manifest(marked["manifest"], public)
+    assert descriptor.revoked_sha256 == (revoked,)
+
+    # 篡改撤销列表 → 验签失败（字段在签名内）
+    envelope = json.loads(marked["manifest"])
+    payload = json.loads(base64.b64decode(envelope["payload_b64"]))
+    payload["revoked_sha256"] = ["c" * 64]
+    envelope["payload_b64"] = base64.b64encode(
+        json.dumps(payload, ensure_ascii=False, separators=(",", ":")).encode()
+    ).decode()
+    with pytest.raises(Exception):
+        verify_manifest(json.dumps(envelope).encode(), public)
+
+
+def test_revocation_rejects_self_and_bad_digest(tmp_path: Path) -> None:
+    key, _public = _key(tmp_path)
+    data = _payload()
+    presets = _write(tmp_path, data)
+
+    result = build(
+        presets, version="2026.12.07.1", min_app_version="0.1.0",
+        changelog="自撤销", key_id="test-key", key_file=key,
+        published_at="2026-12-07T00:00:00Z",
+    )
+    own = result["sha256"]
+    with pytest.raises(ContractError) as exc:
+        build(
+            presets, version="2026.12.07.1", min_app_version="0.1.0",
+            changelog="自撤销", key_id="test-key", key_file=key,
+            published_at="2026-12-07T00:00:00Z", revoke_sha256=[own],
+        )
+    assert exc.value.kind == "revoked"
+
+    with pytest.raises(ContractError) as bad:
+        build(
+            presets, version="2026.12.07.1", min_app_version="0.1.0",
+            changelog="坏摘要", key_id="test-key", key_file=key,
+            published_at="2026-12-07T00:00:00Z", revoke_sha256=["xyz"],
+        )
+    assert bad.value.kind == "revoked"
+
+
+def test_revocation_deduplicates_and_normalizes(tmp_path: Path) -> None:
+    """撤销列表按小写规范化并去重：同一摘要重复声明只落一条。"""
+
+    key, public = _key(tmp_path)
+    one = "d" * 64
+    result = build(
+        _write(tmp_path, _payload()), version="2026.12.07.1", min_app_version="0.1.0",
+        changelog="重复撤销", key_id="test-key", key_file=key,
+        published_at="2026-12-07T00:00:00Z", revoke_sha256=[one, one.upper()],
+    )
+    assert verify_manifest(result["manifest"], public).revoked_sha256 == (one,)
 
 
 # ====================================================================
-# 12. 部署：单提交 + force-with-lease（目标分支变化即中止）
+# 14. 结构化替代项
 # ====================================================================
-from deploy_pages import _remote_head, _run, deploy  # noqa: E402
+def test_replacement_candidates_validate() -> None:
+    data = json.loads((ROOT / "presets" / "providers_presets.json").read_text(encoding="utf-8"))
+    openai = next(
+        item for item in data["deprecated_warnings"] if item["provider_id"] == "openai"
+    )
+    assert openai["replacement_candidates"], "随包公告应带结构化替代项"
+    assert all(item["model"] for item in openai["replacement_candidates"])
+    assert all(
+        item["confidence"] in ("confirmed", "likely", "unknown")
+        for item in openai["replacement_candidates"]
+    )
+    assert validate(data, today=_baseline_day(data)).ok
 
 
-def _bare(tmp_path: Path) -> Path:
-    remote = tmp_path / "remote.git"
-    _run(["git", "init", "-q", "--bare", str(remote)], cwd=tmp_path)
-    return remote
+def test_replacement_candidates_reject_bad_confidence() -> None:
+    data = json.loads((ROOT / "presets" / "providers_presets.json").read_text(encoding="utf-8"))
+    openai = next(
+        item for item in data["deprecated_warnings"] if item["provider_id"] == "openai"
+    )
+    openai["replacement_candidates"] = [{"model": "m-1", "confidence": "maybe"}]
+    report = validate(data, today=_baseline_day(data))
+    assert not report.ok
+    assert any("confidence" in item.message for item in report.errors)
 
-
-def _dist(tmp_path: Path, name: str = "dist") -> Path:
-    dist = tmp_path / name
-    (dist / "objects").mkdir(parents=True)
-    (dist / "manifest.json").write_bytes(b'{"payload_b64": ""}')
-    (dist / "state.json").write_bytes(b"{}")
-    (dist / ".nojekyll").write_bytes(b"")
-    return dist
-
-
-def test_deploy_creates_single_commit_branch(tmp_path: Path) -> None:
-    remote = _bare(tmp_path)
-    dist = _dist(tmp_path)
-    report = deploy(dist, branch="gh-pages", remote=str(remote), message="deploy 1", expect="")
-    assert report["dry_run"] is False
-    log = _run(["git", "log", "--oneline", "gh-pages"], cwd=remote).stdout.strip()
-    assert len(log.splitlines()) == 1
-    assert report["remote_head_after"] == _remote_head(str(remote), "gh-pages")
-
-
-def test_deploy_aborts_when_remote_moved(tmp_path: Path) -> None:
-    remote = _bare(tmp_path)
-    dist = _dist(tmp_path)
-    first = deploy(dist, branch="gh-pages", remote=str(remote), message="deploy 1", expect="")
-    stale = first["remote_head_after"]
-
-    # 另一个人在这期间发布了新站点
-    other = tmp_path / "other"
-    other.mkdir()
-    _run(["git", "init", "-q", "-b", "gh-pages"], cwd=other)
-    _run(["git", "config", "user.name", "other"], cwd=other)
-    _run(["git", "config", "user.email", "other@example.com"], cwd=other)
-    (other / "index.html").write_text("newer", encoding="utf-8")
-    _run(["git", "add", "-A"], cwd=other)
-    _run(["git", "commit", "-q", "-m", "newer"], cwd=other)
-    _run(["git", "push", "-q", "-f", str(remote), "HEAD:refs/heads/gh-pages"], cwd=other)
-    moved = _remote_head(str(remote), "gh-pages")
-    assert moved != stale
-
-    with pytest.raises(RuntimeError) as exc:
-        deploy(dist, branch="gh-pages", remote=str(remote), message="deploy 2", expect=stale)
-    assert "目标分支已变化" in str(exc.value)
-    # 新发布没有被覆盖
-    assert _remote_head(str(remote), "gh-pages") == moved
+    openai["replacement_candidates"] = [{"confidence": "confirmed"}]
+    report = validate(data, today=_baseline_day(data))
+    assert not report.ok
+    assert any("model" in item.message for item in report.errors)

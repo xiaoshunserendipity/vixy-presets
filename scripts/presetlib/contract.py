@@ -132,9 +132,12 @@ class Descriptor:
     presets_url: str
     sha256: str
     changelog: str
+    #: 受信撤销摘要：客户端据此拒绝历史回滚重新启用已撤销正文。
+    #: 空元组时**不写入**描述对象，保证旧包字节不变。
+    revoked_sha256: tuple[str, ...] = ()
 
     def to_dict(self) -> dict[str, Any]:
-        return {
+        body = {
             "key_id": self.key_id,
             "version": self.version,
             "schema_version": self.schema_version,
@@ -144,6 +147,30 @@ class Descriptor:
             "sha256": self.sha256,
             "changelog": self.changelog,
         }
+        if self.revoked_sha256:
+            body["revoked_sha256"] = list(self.revoked_sha256)
+        return body
+
+
+def normalize_revocations(values: Any, *, own_sha: str = "") -> tuple[str, ...]:
+    """校验撤销摘要列表：64 位小写十六进制、去重、不得包含本版本正文。"""
+
+    if values in (None, "", ()):
+        return ()
+    if isinstance(values, str):
+        values = [values]
+    if not isinstance(values, (list, tuple, set)):
+        raise ContractError("revoked", "revoked_sha256 必须是数组")
+    out: list[str] = []
+    for item in values:
+        text = str(item or "").strip().lower()
+        if not re.match(r"^[0-9a-f]{64}$", text):
+            raise ContractError("revoked", f"撤销摘要非法：{item!r}")
+        if own_sha and text == str(own_sha):
+            raise ContractError("revoked", "撤销列表不得包含本版本正文摘要")
+        if text not in out:
+            out.append(text)
+    return tuple(out)
 
 
 def build_descriptor(
@@ -155,6 +182,7 @@ def build_descriptor(
     published_at: str,
     sha256: str,
     changelog: str,
+    revoked_sha256: Any = (),
 ) -> Descriptor:
     if parse_version(version) is None:
         raise ContractError("version", f"版本号必须是 YYYY.MM.DD.N：{version!r}")
@@ -177,6 +205,7 @@ def build_descriptor(
         presets_url=object_rel_path(sha256),
         sha256=str(sha256),
         changelog=str(changelog or ""),
+        revoked_sha256=normalize_revocations(revoked_sha256, own_sha=str(sha256)),
     )
 
 
@@ -248,7 +277,11 @@ def verify_manifest(raw: bytes, public_key_b64_value: str) -> Descriptor:
     body = json.loads(payload.decode("utf-8"))
     if body.get("key_id") != envelope.get("key_id"):
         raise ContractError("signature", "签名内 key_id 与外层不一致")
-    return Descriptor(**{name: body[name] for name in Descriptor.__dataclass_fields__})
+    values = {name: body[name] for name in Descriptor.__dataclass_fields__ if name in body}
+    values["revoked_sha256"] = normalize_revocations(
+        body.get("revoked_sha256"), own_sha=str(body.get("sha256") or "")
+    )
+    return Descriptor(**values)
 
 
 __all__ = [

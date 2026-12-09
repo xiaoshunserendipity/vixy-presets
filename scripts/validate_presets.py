@@ -139,6 +139,41 @@ def _sunset(value: Any) -> tuple[date | None, datetime | None]:
 # ====================================================================
 # 校验主体
 # ====================================================================
+#: 结构化替代项的置信状态（与客户端 §11 同一枚举）。
+REPLACEMENT_CONFIDENCE = ("confirmed", "likely", "unknown")
+
+
+def _check_replacement_candidates(warning, where, report) -> None:
+    """结构化替代项：可选；给出时必须能支撑一次迁移（模型必填、置信枚举）。"""
+
+    items = warning.get("replacement_candidates")
+    if items is None:
+        return
+    if not isinstance(items, list) or not items:
+        report.error("announcement", "replacement_candidates 必须是非空数组或省略", where)
+        return
+    for index, item in enumerate(items):
+        spot = f"{where}.replacement_candidates[{index}]"
+        if not isinstance(item, dict):
+            report.error("announcement", "替代项必须是对象", spot)
+            continue
+        if not str(item.get("model") or "").strip():
+            report.error("announcement", "替代项缺少 model", spot)
+        confidence = str(item.get("confidence") or "unknown")
+        if confidence not in REPLACEMENT_CONFIDENCE:
+            report.error(
+                "announcement",
+                f"confidence 只能是 {'/'.join(REPLACEMENT_CONFIDENCE)}：{confidence!r}",
+                spot,
+            )
+        params = item.get("params")
+        if params is not None and not isinstance(params, dict):
+            report.error("announcement", "params 必须是对象或省略", spot)
+        source_url = str(item.get("source_url") or "").strip()
+        if source_url and not _url_ok(source_url):
+            report.error("announcement", f"source_url 非法：{source_url!r}", spot)
+
+
 def validate(
     data: Any,
     *,
@@ -384,8 +419,11 @@ def validate(
                     "models": [str(item) for item in items],
                 })
 
-        if not str(warning.get("replacement") or "").strip():
+        if not str(warning.get("replacement") or "").strip() and not warning.get(
+            "replacement_candidates"
+        ):
             report.warn("announcement", "缺少替代项 replacement", where)
+        _check_replacement_candidates(warning, where, report)
         mode = str(warning.get("replacement_mode") or "").strip()
         if mode and mode not in ("direct", "migration"):
             report.error("announcement", f"replacement_mode 只能是 direct/migration：{mode!r}", where)

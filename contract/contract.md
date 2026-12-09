@@ -54,6 +54,35 @@
 | `sha256` | 最终分发正文原始字节的 64 位小写十六进制摘要 |
 | `changelog` | 变更摘要（可为空字符串，但必须存在） |
 
+### 描述对象可选字段
+
+| 字段 | 规则 |
+| --- | --- |
+| `revoked_sha256` | 受信撤销的正文摘要数组；每项 64 位小写十六进制、去重、**不得包含本版本自身摘要**。缺省或空数组时不写入描述对象，旧包字节不变 |
+
+`revoked_sha256` 的作用是让「历史回滚」无法重新启用已撤销正文：客户端把每次验签通过的
+撤销摘要**取并集**写入本地账本（只增不减），撤销预览与提交都会拒绝命中该集合的版本。
+发布端不强制累积：客户端并集保证单调性，发布者只需列出本次新增的撤销项。
+
+### 公告中的结构化替代项（可选）
+
+`deprecated_warnings[]` 可携带 `replacement_candidates` 数组，用于支撑客户端的一次迁移：
+
+| 字段 | 规则 |
+| --- | --- |
+| `model` | 必填，目标模型 / 音色 ID |
+| `preset_id` | 目标预设；缺省表示沿用当前预设 |
+| `interface` | 目标接口/模态（`chat` / `tts` / `stt` / `realtime`…） |
+| `host` | 目标主机（可含 scheme）；缺省且 `preset_id` 与当前一致时按当前主机处理 |
+| `protocol` | 目标协议 / 驱动 |
+| `auth` | 目标鉴权方式（`bearer` / `custom_headers` / `none`…） |
+| `params` | 目标参数（`temperature` / `top_p` / `max_tokens` / `speed` / `language`） |
+| `confidence` | `confirmed` / `likely` / `unknown`，缺省 `unknown` |
+| `source_url` / `verified_at` | 单条证据；缺省沿用公告自身的出处与核验日 |
+
+只有**结构化**候选才提供迁移入口；仅有 `replacement` 字符串时，客户端只作阅读说明，
+不生成迁移配置（避免凭据被发送到未声明的目标）。
+
 ## 4. 正文（分发对象）
 
 - `objects/<sha256>.json`，内容为完整快照：`schema_version / version / published_at /

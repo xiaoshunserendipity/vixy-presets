@@ -17,7 +17,7 @@
 用法::
 
     python scripts/publish.py --version 2026.12.08.1 --changelog "..." \\
-        --key-id vixy-presets-2026a --key-file /secure/key.txt \\
+        --key-id vixy-presets-2026b --key-file "<仓库外受控路径>/<签名私钥文件>" \\
         --site-out dist
 """
 
@@ -56,6 +56,7 @@ def publish(
     dry_run: bool = False,
     today: date | None = None,
     strict_evidence: bool = False,
+    revoke_sha256: list[str] | None = None,
 ) -> dict[str, Any]:
     storage = Storage(storage_root)
     moment = utc_now(now)
@@ -75,6 +76,7 @@ def publish(
             published_at=published_at,
             today=today,
             strict_evidence=strict_evidence,
+            revoke_sha256=revoke_sha256 or [],
         )
         slot = Slot(
             version=version,
@@ -148,6 +150,10 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--date", default="", help="以该 UTC 日期判定到期")
     parser.add_argument("--dry-run", action="store_true")
     parser.add_argument("--strict-evidence", action="store_true")
+    parser.add_argument(
+        "--revoke-sha256", action="append", default=[],
+        help="受信撤销的正文摘要（可重复）；写入签名描述对象",
+    )
     args = parser.parse_args(argv)
 
     now = None
@@ -183,6 +189,7 @@ def main(argv: list[str] | None = None) -> int:
             dry_run=args.dry_run,
             today=today,
             strict_evidence=args.strict_evidence,
+            revoke_sha256=args.revoke_sha256,
         )
     except ContractError as exc:
         print(f"[ABORT] {exc.kind}: {exc.message}", file=sys.stderr)
