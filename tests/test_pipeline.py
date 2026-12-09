@@ -19,6 +19,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
 
 from build_manifest import build  # noqa: E402
+from build_manifest import main as build_main  # noqa: E402
 from cleanup import cleanup  # noqa: E402
 from patrol_check import scan  # noqa: E402
 from presetlib.contract import (  # noqa: E402
@@ -35,6 +36,7 @@ from presetlib.contract import (  # noqa: E402
 from presetlib.state import PublishState, Slot, publish_lock  # noqa: E402
 from presetlib.storage import Storage  # noqa: E402
 from publish import publish  # noqa: E402
+from publish import main as publish_main  # noqa: E402
 from validate_presets import validate  # noqa: E402
 
 UTC = timezone.utc
@@ -913,6 +915,74 @@ def test_revocation_deduplicates_and_normalizes(tmp_path: Path) -> None:
         published_at="2026-12-07T00:00:00Z", revoke_sha256=[one, one.upper()],
     )
     assert verify_manifest(result["manifest"], public).revoked_sha256 == (one,)
+
+
+def test_build_cli_revoke_flag_is_repeatable(tmp_path: Path, capsys) -> None:
+    """``--revoke-sha256`` 可重复；缺省时描述对象不写该键。"""
+
+    key, public = _key(tmp_path)
+    presets = _write(tmp_path, _payload())
+    out = tmp_path / "manifest.json"
+
+    code = build_main([
+        "--presets", str(presets), "--version", "2026.12.07.1",
+        "--changelog", "无撤销", "--key-id", "test-key", "--key-file", str(key),
+        "--published-at", "2026-12-07T00:00:00Z", "--out", str(out),
+    ])
+    assert code == 0
+    plain = verify_manifest(out.read_bytes(), public)
+    assert plain.revoked_sha256 == ()
+    assert b"revoked_sha256" not in base64.b64decode(
+        json.loads(out.read_bytes())["payload_b64"]
+    )
+    assert json.loads(capsys.readouterr().out)["version"] == "2026.12.07.1"
+
+    first, second = "a" * 64, "b" * 64
+    code = build_main([
+        "--presets", str(presets), "--version", "2026.12.07.2",
+        "--changelog", "撤销两条", "--key-id", "test-key", "--key-file", str(key),
+        "--published-at", "2026-12-07T00:00:00Z", "--out", str(out),
+        "--revoke-sha256", first, "--revoke-sha256", second,
+    ])
+    assert code == 0
+    assert verify_manifest(out.read_bytes(), public).revoked_sha256 == (first, second)
+    assert json.loads(capsys.readouterr().out)["version"] == "2026.12.07.2"
+
+
+def test_build_cli_rejects_bad_revoke_digest(tmp_path: Path, capsys) -> None:
+    """非法摘要走 CLI 时以退出码 1 中止，并给出 revoked 类别。"""
+
+    key, _public = _key(tmp_path)
+    code = build_main([
+        "--presets", str(_write(tmp_path, _payload())), "--version", "2026.12.07.1",
+        "--changelog", "坏摘要", "--key-id", "test-key", "--key-file", str(key),
+        "--revoke-sha256", "not-a-digest",
+    ])
+    assert code == 1
+    assert "[ABORT] revoked" in capsys.readouterr().err
+
+
+def test_publish_cli_revoke_end_to_end(tmp_path: Path) -> None:
+    """``publish.py --revoke-sha256`` 落盘的清单与站点都带撤销列表。"""
+
+    key, public = _key(tmp_path)
+    revoked = "c" * 64
+    storage, dist = tmp_path / "storage", tmp_path / "dist"
+
+    code = publish_main([
+        "--presets", str(_write(tmp_path, _payload())),
+        "--storage", str(storage), "--site-out", str(dist),
+        "--version", "2026.12.07.1", "--changelog", "撤销旧正文",
+        "--key-id", "test-key", "--key-file", str(key),
+        "--published-at", "2026-12-07T00:00:00Z", "--revoke-sha256", revoked,
+    ])
+    assert code == 0
+
+    desc = verify_manifest((dist / "manifest.json").read_bytes(), public)
+    assert desc.revoked_sha256 == (revoked,)
+    body = (dist / "objects" / f"{desc.sha256}.json").read_bytes()
+    assert digest(body) == desc.sha256
+    assert json.loads((dist / "state.json").read_text(encoding="utf-8"))["active"]["version"] == "2026.12.07.1"
 
 
 # ====================================================================
