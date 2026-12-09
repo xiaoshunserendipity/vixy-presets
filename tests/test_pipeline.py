@@ -126,10 +126,10 @@ def _publish(
 # ====================================================================
 def test_repo_baseline_validates() -> None:
     data = json.loads((ROOT / "presets" / "providers_presets.json").read_text(encoding="utf-8"))
-    report = validate(data, today=date(2026, 12, 7))
+    report = validate(data, today=date(2026, 12, 9))
     assert report.ok, [item.message for item in report.errors]
-    assert report.stats["providers"] == 75
-    assert report.stats["builtin"] == 51
+    assert report.stats["providers"] == 79
+    assert report.stats["builtin"] == 55
     # 唯一缺证据的公告只给警告，不阻断发布
     assert any("lingyiwanwu" in item.where for item in report.warnings)
 
@@ -547,7 +547,7 @@ def test_patrol_buckets_and_patch() -> None:
 
 def test_patrol_clean_baseline_has_no_patch() -> None:
     data = json.loads((ROOT / "presets" / "providers_presets.json").read_text(encoding="utf-8"))
-    report = scan(data, day=date(2026, 12, 7))
+    report = scan(data, day=date(2026, 12, 9))
     assert report["ok"] is True
     assert report["expired_in_recommendations"] == []
     # 已停服模型在清洗阶段就已移出推荐，因此临期提醒只覆盖「仍在推荐」的模型
