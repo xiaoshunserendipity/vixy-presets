@@ -1,8 +1,8 @@
 {
   "schema_version": "1.0",
-  "version": "2026.12.09.1",
-  "published_at": "2026-12-09T00:00:00Z",
-  "verified_at": "2026-12-09",
+  "version": "2026.12.10.1",
+  "published_at": "2026-12-10T18:58:35Z",
+  "verified_at": "2026-12-10",
   "deprecated_warnings": [
     {
       "provider_id": "openai",
@@ -1419,7 +1419,7 @@
       ],
       "tts_options": null,
       "stt_options": null,
-      "notes": "三入口必须拆分：在线推理 /v1、Token Plan https://api.lkeap.cloud.tencent.com/plan/v3、Anthropic 协议 /plan/anthropic；Token Plan 禁止用于自动化脚本或批量调用；旧混元 api.hunyuan.cloud.tencent.com 已停止新购，HY2.0/T1/TurboS 于 2026-06-10 下线。",
+      "notes": "三入口必须拆分：在线推理 /v1、Token Plan https://tokenhub.tencentmaas.com/plan/v3、Anthropic 协议 /plan/anthropic；Token Plan 禁止用于自动化脚本或批量调用；旧混元 api.hunyuan.cloud.tencent.com 已停止新购，HY2.0/T1/TurboS 于 2026-06-10 下线。",
       "doc_url": "https://cloud.tencent.com/document/product/1823/131382",
       "driver": "openai_compat",
       "support_tier": "builtin"
@@ -2209,8 +2209,25 @@
       },
       "default_models": [
         {
-          "id": "cosyvoice-v3",
-          "label": "CosyVoice 系列（版本号待复核）",
+          "id": "cosyvoice-v3-plus",
+          "label": "旗舰，合成效果最佳",
+          "capabilities": [
+            "tts",
+            "clone"
+          ]
+        },
+        {
+          "id": "cosyvoice-v3-flash",
+          "label": "专属定制音色，支持情感控制",
+          "capabilities": [
+            "tts",
+            "emotion",
+            "clone"
+          ]
+        },
+        {
+          "id": "cosyvoice-v2",
+          "label": "兼容档，70+ 音色",
           "capabilities": [
             "tts",
             "clone"
@@ -2218,10 +2235,19 @@
         }
       ],
       "tts_options": {
-        "model_id": "cosyvoice-v3",
+        "model_id": "cosyvoice-v3-plus",
         "voice_field": "voice",
         "voice_samples": [
-          "longxiaochun"
+          "longanwen_v3",
+          "longanli_v3",
+          "longanqin_v3",
+          "longwanjun_v3",
+          "longyichen_v3",
+          "longlaobo_v3",
+          "longyingtao_v3",
+          "longhuhu_v3",
+          "longanyun_v3",
+          "longanzhi_v3"
         ],
         "output_formats": {
           "wav": true,
@@ -2234,7 +2260,7 @@
         "language_auto_allowed": false
       },
       "stt_options": null,
-      "notes": "CosyVoice 走 /services/aigc/text2speech/speech_synthesis（另有 WebSocket 流式），与 Qwen-TTS 的参数与音色体系不同；cosyvoice 具体版本号仍待人工复核，音色需以控制台实际开通列表为准。",
+      "notes": "CosyVoice 走 /services/aigc/text2speech/speech_synthesis（另有 WebSocket 流式），与 Qwen-TTS 的参数与音色体系不同；音色需以控制台实际开通列表为准。",
       "doc_url": "https://help.aliyun.com/zh/model-studio/qwen-tts"
     },
     {
@@ -2299,9 +2325,8 @@
         "model_id": "seed-tts-2.0",
         "voice_field": "voice",
         "voice_samples": [
-          "zh_female_qingxin",
-          "zh_male_wennuanahu",
-          "zh_female_wanwanxiaohe"
+          "zh_female_vv_uranus_bigtts",
+          "zh_female_tianmeitaozi_mars_bigtts"
         ],
         "output_formats": {
           "wav": true,
@@ -2315,7 +2340,7 @@
         "language_auto_allowed": false
       },
       "stt_options": null,
-      "notes": "默认走 V3 单向流式（/api/v3/tts/unidirectional），仅需 X-Api-Key + X-Api-Resource-Id，免 AppID 与 cluster；高级区填写 AppID 时自动兼容旧版 V1。",
+      "notes": "默认走 V3 单向流式（/api/v3/tts/unidirectional），仅需 X-Api-Key + X-Api-Resource-Id，免 AppID 与 cluster；高级区填写 AppID 时自动兼容旧版 V1。 音色与 Resource ID 强绑定：seed-tts-2.0 只接受 2.0 音色（*_uranus_bigtts / *_mars_bigtts），混用 1.0 音色返回 45000000 鉴权失败。在线试听：https://console.volcengine.com/speech/new/experience/tts；全量音色文档：https://www.volcengine.com/docs/6561/1257544",
       "doc_url": "https://www.volcengine.com/product/tts",
       "driver": "volcengine_tts",
       "support_tier": "builtin",
@@ -5064,6 +5089,767 @@
       ],
       "notes": "硅基流动国际版端点，模型 ID 带命名空间前缀（支持 /models 实时拉取）。",
       "doc_url": "https://docs.siliconflow.com/"
+    },
+    {
+      "id": "volc_tts_agent_plan",
+      "name": "豆包语音合成 2.0 · Agent Plan 套餐",
+      "category": "tts",
+      "region": "cn",
+      "protocol": "volc_tts",
+      "base_url": "https://openspeech.bytedance.com",
+      "endpoint_path": "/api/v3/plan/tts/unidirectional",
+      "supports_streaming": true,
+      "supports_model_list": false,
+      "auth": {
+        "type": "api_key_header",
+        "header": "X-Api-Key",
+        "required_fields": [
+          "api_key",
+          "resource_id",
+          "voice"
+        ],
+        "optional_fields": [
+          "appid",
+          "cluster"
+        ],
+        "extra_headers": {}
+      },
+      "default_models": [
+        {
+          "id": "seed-tts-2.0",
+          "label": "豆包语音合成 2.0（套餐内唯一语音合成模型）",
+          "capabilities": [
+            "tts",
+            "emotion"
+          ]
+        }
+      ],
+      "tts_options": {
+        "model_id": "seed-tts-2.0",
+        "voice_field": "voice",
+        "voice_samples": [
+          "zh_female_vv_uranus_bigtts",
+          "zh_female_tianmeitaozi_mars_bigtts"
+        ],
+        "output_formats": {
+          "wav": true,
+          "pcm": true,
+          "mp3": true,
+          "opus": true
+        },
+        "supports_emotion": true,
+        "supports_clone": false,
+        "language_param": "language",
+        "language_auto_allowed": false
+      },
+      "stt_options": null,
+      "notes": "⚠️ 合规：仅限官方支持的 AI 工具内使用，禁止脚本/批量直连，违者可能封号。 必须使用 Agent Plan 专属 Key，其他方舟 Key 不可用。端点走套餐专用 /api/v3/plan/tts/unidirectional（已实测 200 OK + MP3 Base64；同一 Key 打标准端点 /api/v3/tts/unidirectional 返回 401 Invalid X-Api-Key），驱动须严格按 endpoint_path 拼接，不得再追加 /api/v3/tts/unidirectional。套餐仅含豆包语音合成 2.0，不含 1.0、声音复刻与 3.0。计费 1,350 AFP/万字符（文本字符数/10000×1350）；语音模型无 5 小时/周限额，仅受日限额与月额度约束。",
+      "doc_url": "https://www.volcengine.com/docs/6561/1598757",
+      "driver": "volcengine_tts",
+      "support_tier": "builtin"
+    },
+    {
+      "id": "volcengine_ark_agent_plan",
+      "name": "火山方舟 Agent Plan (LLM)",
+      "category": "llm",
+      "region": "cn",
+      "protocol": "openai_compat",
+      "base_url": "https://ark.cn-beijing.volces.com/api/plan/v3",
+      "endpoint_path": "/chat/completions",
+      "supports_streaming": true,
+      "supports_model_list": true,
+      "auth": {
+        "type": "bearer",
+        "header": "Authorization",
+        "required_fields": [
+          "api_key"
+        ],
+        "extra_headers": {},
+        "optional_fields": []
+      },
+      "default_models": [
+        {
+          "id": "ark-code-latest",
+          "label": "Auto 智能路由（按控制台所选模型调度）",
+          "capabilities": [
+            "chat"
+          ]
+        },
+        {
+          "id": "doubao-seed-2.1-pro",
+          "label": "旗舰/深度思考，1024K 上下文",
+          "capabilities": [
+            "chat",
+            "vision",
+            "tools",
+            "reasoning"
+          ]
+        },
+        {
+          "id": "doubao-seed-evolving",
+          "label": "滚动最新旗舰",
+          "capabilities": [
+            "chat",
+            "vision",
+            "tools",
+            "reasoning"
+          ]
+        },
+        {
+          "id": "doubao-seed-2.1-lite",
+          "label": "均衡档，支持音频输入",
+          "capabilities": [
+            "chat",
+            "vision",
+            "tools"
+          ]
+        },
+        {
+          "id": "doubao-seed-2.0-mini",
+          "label": "极速低价",
+          "capabilities": [
+            "chat",
+            "vision",
+            "tools"
+          ]
+        },
+        {
+          "id": "deepseek-v4.1-flash",
+          "label": "高性价比（限时折扣系数 0.75）",
+          "capabilities": [
+            "chat",
+            "tools"
+          ]
+        },
+        {
+          "id": "deepseek-v4.1-flash-economy",
+          "label": "经济档（限时折扣系数 1）",
+          "capabilities": [
+            "chat",
+            "tools"
+          ]
+        },
+        {
+          "id": "deepseek-v4-pro",
+          "label": "深度推理",
+          "capabilities": [
+            "chat",
+            "reasoning"
+          ]
+        },
+        {
+          "id": "deepseek-v4-flash",
+          "label": "标准档",
+          "capabilities": [
+            "chat",
+            "tools"
+          ]
+        },
+        {
+          "id": "glm-5.4",
+          "label": "智谱旗舰（限时折扣 3.6）",
+          "capabilities": [
+            "chat",
+            "vision",
+            "tools"
+          ]
+        },
+        {
+          "id": "glm-5.3",
+          "label": "编程/Agent",
+          "capabilities": [
+            "chat",
+            "tools"
+          ]
+        },
+        {
+          "id": "glm-5.3-flash",
+          "label": "多模态均衡",
+          "capabilities": [
+            "chat",
+            "vision",
+            "tools"
+          ]
+        },
+        {
+          "id": "minimax-m4",
+          "label": "MiniMax 旗舰（限时折扣 1.6）",
+          "capabilities": [
+            "chat",
+            "vision",
+            "tools"
+          ]
+        },
+        {
+          "id": "kimi-k3.1-pro",
+          "label": "长上下文/多模态",
+          "capabilities": [
+            "chat",
+            "vision",
+            "tools"
+          ]
+        },
+        {
+          "id": "kimi-k2.8-preview",
+          "label": "预览版",
+          "capabilities": [
+            "chat",
+            "vision",
+            "tools"
+          ]
+        }
+      ],
+      "tts_options": null,
+      "stt_options": null,
+      "notes": "⚠️ 合规：仅限官方支持的 AI 工具内使用，禁止脚本/批量直连，违者可能封号。 文本生成与向量化模型不可用于 API 调用，非官方支持的 AI 工具内使用可能被判滥用并停用订阅。必须使用 Agent Plan 专属 Key，其他方舟 Key 不可用；勿用 /api/v3（会走按量计费）。AFP 计费：(输入 token×输入系数 + 输出 token×输出系数)/10000，文本模型输入输出系数相同。四档：Small 40 元/2 万 AFP、Medium 200 元/10 万、Large 500 元/25 万、Max 1000 元/50 万；文本模型受 5 小时/周/月三重限额，语音、视觉与 Harness 仅受日/月限额。Anthropic 兼容地址（备查，未建独立条目）：https://ark.cn-beijing.volces.com/api/plan。",
+      "doc_url": "https://www.volcengine.com/docs/82379/2391246",
+      "driver": "openai_compat",
+      "support_tier": "builtin",
+      "aliases": [
+        "火山方舟",
+        "方舟 Agent Plan"
+      ]
+    },
+    {
+      "id": "volcengine_ark_coding_plan",
+      "name": "火山方舟 Coding Plan (LLM)",
+      "category": "llm",
+      "region": "cn",
+      "protocol": "openai_compat",
+      "base_url": "https://ark.cn-beijing.volces.com/api/coding/v3",
+      "endpoint_path": "/chat/completions",
+      "supports_streaming": true,
+      "supports_model_list": true,
+      "auth": {
+        "type": "bearer",
+        "header": "Authorization",
+        "required_fields": [
+          "api_key"
+        ],
+        "extra_headers": {},
+        "optional_fields": []
+      },
+      "default_models": [
+        {
+          "id": "ark-code-latest",
+          "label": "Auto 智能路由（控制台切换）",
+          "capabilities": [
+            "chat"
+          ]
+        },
+        {
+          "id": "doubao-seed-evolving",
+          "label": "旗舰，1024K/256K",
+          "capabilities": [
+            "chat",
+            "vision",
+            "tools",
+            "reasoning"
+          ]
+        },
+        {
+          "id": "doubao-seed-2.1-pro",
+          "label": "进阶，1024K/256K",
+          "capabilities": [
+            "chat",
+            "vision",
+            "tools",
+            "reasoning"
+          ]
+        },
+        {
+          "id": "doubao-seed-2.1-lite",
+          "label": "标准，支持音频输入",
+          "capabilities": [
+            "chat",
+            "vision",
+            "tools"
+          ]
+        },
+        {
+          "id": "doubao-seed-2.0-mini",
+          "label": "极速，256K/128K",
+          "capabilities": [
+            "chat",
+            "vision",
+            "tools"
+          ]
+        },
+        {
+          "id": "glm-5.4",
+          "label": "智谱旗舰",
+          "capabilities": [
+            "chat",
+            "vision",
+            "tools"
+          ]
+        },
+        {
+          "id": "glm-5.3",
+          "label": "编程",
+          "capabilities": [
+            "chat",
+            "tools"
+          ]
+        },
+        {
+          "id": "glm-5.3-flash",
+          "label": "多模态均衡",
+          "capabilities": [
+            "chat",
+            "vision",
+            "tools"
+          ]
+        },
+        {
+          "id": "deepseek-v4.1-flash",
+          "label": "高性价比",
+          "capabilities": [
+            "chat",
+            "tools"
+          ]
+        },
+        {
+          "id": "deepseek-v4.1-flash-economy",
+          "label": "经济档",
+          "capabilities": [
+            "chat",
+            "tools"
+          ]
+        },
+        {
+          "id": "deepseek-v4-flash",
+          "label": "标准档",
+          "capabilities": [
+            "chat",
+            "tools"
+          ]
+        },
+        {
+          "id": "deepseek-v4-pro",
+          "label": "深度推理",
+          "capabilities": [
+            "chat",
+            "reasoning"
+          ]
+        },
+        {
+          "id": "kimi-k3.1-pro",
+          "label": "长上下文",
+          "capabilities": [
+            "chat",
+            "vision",
+            "tools"
+          ]
+        },
+        {
+          "id": "kimi-k2.8-preview",
+          "label": "预览版",
+          "capabilities": [
+            "chat",
+            "vision",
+            "tools"
+          ]
+        }
+      ],
+      "tts_options": null,
+      "stt_options": null,
+      "notes": "⚠️ 合规：仅限官方支持的 AI 工具内使用，禁止脚本/批量直连，违者可能封号。 套餐额度仅在 AI 编程/AI 智能体等官方支持的工具中生效。请勿使用 https://ark.cn-beijing.volces.com/api/v3：该地址不抵扣套餐额度且会产生额外费用。仅 Lite/Pro 两档，5 小时/周/月三重限额；ark-code-latest 为 Auto，具体模型由控制台决定，切换后 3–5 分钟生效。Anthropic 兼容地址（备查，未建独立条目）：https://ark.cn-beijing.volces.com/api/coding。",
+      "doc_url": "https://www.volcengine.com/docs/82379/1925114",
+      "driver": "openai_compat",
+      "support_tier": "builtin",
+      "aliases": [
+        "火山方舟 Coding",
+        "方舟编程套餐"
+      ]
+    },
+    {
+      "id": "tencent_token_plan",
+      "name": "腾讯云 Token Plan (OpenAI)",
+      "category": "llm",
+      "region": "cn",
+      "protocol": "openai_compat",
+      "base_url": "https://tokenhub.tencentmaas.com/plan/v3",
+      "endpoint_path": "/chat/completions",
+      "supports_streaming": true,
+      "supports_model_list": true,
+      "auth": {
+        "type": "bearer",
+        "header": "Authorization",
+        "required_fields": [
+          "api_key"
+        ],
+        "extra_headers": {},
+        "optional_fields": []
+      },
+      "default_models": [
+        {
+          "id": "tc-code-latest",
+          "label": "Auto 智能路由",
+          "capabilities": [
+            "chat"
+          ]
+        },
+        {
+          "id": "deepseek-v4.1-flash-1017",
+          "label": "DeepSeek 标准档",
+          "capabilities": [
+            "chat",
+            "tools"
+          ]
+        },
+        {
+          "id": "deepseek-v4-pro-0813",
+          "label": "DeepSeek 深度推理",
+          "capabilities": [
+            "chat",
+            "reasoning"
+          ]
+        },
+        {
+          "id": "hy4",
+          "label": "混元 4",
+          "capabilities": [
+            "chat",
+            "tools"
+          ]
+        },
+        {
+          "id": "hy4-flash",
+          "label": "混元 4 极速",
+          "capabilities": [
+            "chat",
+            "tools"
+          ]
+        },
+        {
+          "id": "minimax-m4",
+          "label": "MiniMax 旗舰",
+          "capabilities": [
+            "chat",
+            "vision",
+            "tools"
+          ]
+        },
+        {
+          "id": "minimax-m3.1-flash",
+          "label": "MiniMax 极速",
+          "capabilities": [
+            "chat",
+            "tools"
+          ]
+        },
+        {
+          "id": "minimax-m3",
+          "label": "MiniMax 均衡（别名 minimax-m-3-0）",
+          "capabilities": [
+            "chat",
+            "tools"
+          ]
+        },
+        {
+          "id": "glm-5.4",
+          "label": "智谱旗舰",
+          "capabilities": [
+            "chat",
+            "vision",
+            "tools"
+          ]
+        },
+        {
+          "id": "glm-5.3",
+          "label": "编程（别名 glm-5-3）",
+          "capabilities": [
+            "chat",
+            "tools"
+          ]
+        },
+        {
+          "id": "glm-5.3-flash",
+          "label": "极速",
+          "capabilities": [
+            "chat",
+            "tools"
+          ]
+        },
+        {
+          "id": "glm-5.2",
+          "label": "上一代（别名 glm-5-2）",
+          "capabilities": [
+            "chat",
+            "tools"
+          ]
+        },
+        {
+          "id": "kimi-k3.1-pro",
+          "label": "长上下文",
+          "capabilities": [
+            "chat",
+            "vision",
+            "tools"
+          ]
+        },
+        {
+          "id": "kimi-k3",
+          "label": "均衡",
+          "capabilities": [
+            "chat",
+            "tools"
+          ]
+        },
+        {
+          "id": "mimo-v2.6-flash",
+          "label": "小米 MiMo 极速",
+          "capabilities": [
+            "chat",
+            "tools"
+          ]
+        },
+        {
+          "id": "step-5",
+          "label": "阶跃旗舰",
+          "capabilities": [
+            "chat",
+            "reasoning"
+          ]
+        }
+      ],
+      "tts_options": null,
+      "stt_options": null,
+      "notes": "⚠️ 合规：仅限官方支持的 AI 工具内使用，禁止脚本/批量直连，违者可能封号。 专属 Key 形如 sk-tp-xxx，通用与 Hy Token Plan 共用一个 Key；模型 ID 必须全小写，写错返回 20033 invalid model。额度按订阅月积分抵扣，耗尽不结转、不消耗账户余额；套餐到期后不可续费、Key 失效。四档：Lite 39 元/780 积分、Standard 99 元/1980、Pro 299 元/5980、Max 599 元/11980。已下线模型（hy4-preview 2026-12-07、minimax-m2.7 2026-11-17、deepseek-v4-flash-* 与 deepseek-v4-pro-* 2026-12-10）及临期 kimi-k2.7-code（2027-01-07）均未收录。Anthropic 兼容地址（备查，未建独立条目）：https://tokenhub.tencentmaas.com/plan/anthropic。",
+      "doc_url": "https://cloud.tencent.com/document/product/1823/130060",
+      "driver": "openai_compat",
+      "support_tier": "builtin",
+      "aliases": [
+        "腾讯 Token Plan",
+        "TokenHub 套餐"
+      ]
+    },
+    {
+      "id": "dashscope_coding_plan",
+      "name": "阿里云百炼 Coding Plan",
+      "category": "llm",
+      "region": "cn",
+      "protocol": "openai_compat",
+      "base_url": "https://coding.dashscope.aliyuncs.com/v1",
+      "endpoint_path": "/chat/completions",
+      "supports_streaming": true,
+      "supports_model_list": true,
+      "auth": {
+        "type": "bearer",
+        "header": "Authorization",
+        "required_fields": [
+          "api_key"
+        ],
+        "extra_headers": {},
+        "optional_fields": []
+      },
+      "default_models": [
+        {
+          "id": "qwen3.7-plus",
+          "label": "推荐主力，支持图片理解",
+          "capabilities": [
+            "chat",
+            "vision",
+            "tools"
+          ]
+        },
+        {
+          "id": "qwen3.6-plus",
+          "label": "推荐，支持图片理解",
+          "capabilities": [
+            "chat",
+            "vision",
+            "tools"
+          ]
+        },
+        {
+          "id": "qwen3.5-plus",
+          "label": "更多模型，支持图片理解",
+          "capabilities": [
+            "chat",
+            "vision",
+            "tools"
+          ]
+        },
+        {
+          "id": "kimi-k2.5",
+          "label": "支持图片理解",
+          "capabilities": [
+            "chat",
+            "vision",
+            "tools"
+          ]
+        },
+        {
+          "id": "glm-5",
+          "label": "智谱",
+          "capabilities": [
+            "chat",
+            "tools"
+          ]
+        },
+        {
+          "id": "MiniMax-M2.5",
+          "label": "MiniMax",
+          "capabilities": [
+            "chat",
+            "tools"
+          ]
+        }
+      ],
+      "tts_options": null,
+      "stt_options": null,
+      "notes": "⚠️ 合规：仅限官方支持的 AI 工具内使用，禁止脚本/批量直连，违者可能封号。 专属 Key 形如 sk-sp-xxxxx，与百炼按量 Key（sk-xxxxx）不互通；与按量 Base URL https://dashscope.aliyuncs.com/compatible-mode/v1 混用会按量扣费。仅限 AI 编程工具与 OpenClaw 类 Agent，不支持 Dify/n8n/Coze、Postman 及自定义应用后端。Lite 套餐已于 2026-03-20 停止新购、2026-04-13 停止续费升级，当前仅 Pro 在售：200 元/月，6000 次/5 小时、45000 次/周、90000 次/月，按模型调用次数扣额度。Anthropic 兼容地址（备查，未建独立条目）：https://coding.dashscope.aliyuncs.com/apps/anthropic。",
+      "doc_url": "https://help.aliyun.com/zh/model-studio/coding-plan",
+      "driver": "openai_compat",
+      "support_tier": "builtin",
+      "aliases": [
+        "百炼 Coding Plan"
+      ]
+    },
+    {
+      "id": "zhipu_coding_plan",
+      "name": "智谱 GLM Coding Plan",
+      "category": "llm",
+      "region": "cn",
+      "protocol": "openai_compat",
+      "base_url": "https://open.bigmodel.cn/api/coding/paas/v4",
+      "endpoint_path": "/chat/completions",
+      "supports_streaming": true,
+      "supports_model_list": true,
+      "auth": {
+        "type": "bearer",
+        "header": "Authorization",
+        "required_fields": [
+          "api_key"
+        ],
+        "extra_headers": {},
+        "optional_fields": []
+      },
+      "default_models": [
+        {
+          "id": "glm-5.4",
+          "label": "旗舰，1M 上下文（建议客户端窗口 512000）",
+          "capabilities": [
+            "chat",
+            "vision",
+            "tools",
+            "reasoning"
+          ]
+        },
+        {
+          "id": "glm-5.3",
+          "label": "编程",
+          "capabilities": [
+            "chat",
+            "tools"
+          ]
+        },
+        {
+          "id": "glm-5.3-flash",
+          "label": "极速/多模态",
+          "capabilities": [
+            "chat",
+            "vision",
+            "tools"
+          ]
+        }
+      ],
+      "tts_options": null,
+      "stt_options": null,
+      "notes": "⚠️ 合规：仅限官方支持的 AI 工具内使用，禁止脚本/批量直连，违者可能封号。 个人套餐、团队套餐、标准 API 三类 Key 分开管理、互不通用；标准按量地址 https://open.bigmodel.cn/api/paas/v4 不享受套餐额度。积分 = (输入×系数 + 缓存×系数 + 输出×系数)/10000，GLM-5.4 为 4.6/1.1/16，GLM-5.3 为 6.9/1.7/24，GLM-5.3-Flash 为 2.3/1.15/0.56；非高峰时段按 50% 抵扣，高峰为周一至周五 14:00–18:00（UTC+8）。三档 5 小时/周积分：Lite 2000/10000、Pro 12000/60000、Max 28000/140000。Anthropic 兼容地址（备查，未建独立条目）：https://open.bigmodel.cn/api/anthropic。",
+      "doc_url": "https://docs.bigmodel.cn/cn/coding-plan/overview",
+      "driver": "openai_compat",
+      "support_tier": "builtin",
+      "aliases": [
+        "GLM Coding Plan"
+      ]
+    },
+    {
+      "id": "stepfun_tts",
+      "name": "阶跃星辰 StepAudio TTS",
+      "category": "tts",
+      "region": "cn",
+      "protocol": "openai_speech",
+      "base_url": "https://api.stepfun.com/v1",
+      "endpoint_path": "/audio/speech",
+      "supports_streaming": true,
+      "supports_model_list": true,
+      "auth": {
+        "type": "bearer",
+        "header": "Authorization",
+        "required_fields": [
+          "api_key"
+        ],
+        "extra_headers": {},
+        "optional_fields": []
+      },
+      "default_models": [
+        {
+          "id": "stepaudio-3-tts",
+          "label": "最新旗舰，instruction ≤500 字",
+          "capabilities": [
+            "tts",
+            "instruction"
+          ]
+        },
+        {
+          "id": "stepaudio-2.5-tts",
+          "label": "语境感知，instruction ≤200 字",
+          "capabilities": [
+            "tts",
+            "instruction"
+          ]
+        },
+        {
+          "id": "step-tts-2",
+          "label": "稳定档，支持 voice_label",
+          "capabilities": [
+            "tts",
+            "emotion"
+          ]
+        },
+        {
+          "id": "step-tts-mini",
+          "label": "极速低价",
+          "capabilities": [
+            "tts"
+          ]
+        }
+      ],
+      "tts_options": {
+        "model_id": "stepaudio-3-tts",
+        "voice_field": "voice",
+        "voice_samples": [
+          "qingshunvsheng",
+          "tianrunnvsheng",
+          "qingjuannvsheng",
+          "wenroushunv",
+          "tianmeinvsheng",
+          "ruanmengnvsheng",
+          "linjiajiejie",
+          "cixingnansheng",
+          "wenrounansheng",
+          "ruyananshi"
+        ],
+        "output_formats": {
+          "wav": true,
+          "pcm": true,
+          "mp3": true,
+          "opus": true,
+          "flac": true
+        },
+        "supports_emotion": true,
+        "supports_clone": true,
+        "language_param": null,
+        "language_auto_allowed": true
+      },
+      "stt_options": null,
+      "notes": "标准 OpenAI Speech 兼容，可直接用 OpenAI SDK。扩展字段需透传：volume、text_normalization（standard/enhanced）、voice_label{emotion|style|language}、instruction、pronunciation_map、sample_rate、timestamp。stepaudio-2.5-tts 与 stepaudio-3-tts 不支持 voice_label（传了报错），情绪改用 instruction 或文本内 ()，() 内容默认不发音；qingshunvsheng、tianrunnvsheng 仅 stepaudio-3-tts 支持。timestamp=true 必须搭配 return_url=true 或 stream_format=sse，否则 400。输入上限 1000 字符，语速 0.5–2.0，音量 0.1–2.0。Step Plan 订阅端点（备查，未建独立条目）：https://api.stepfun.com/step_plan/v1/audio/speech。",
+      "doc_url": "https://platform.stepfun.com/docs/zh/api-reference/audio/create-audio.md",
+      "driver": "openai_tts",
+      "support_tier": "builtin"
     }
   ]
 }
