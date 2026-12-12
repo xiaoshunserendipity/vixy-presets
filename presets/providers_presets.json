@@ -1,8 +1,8 @@
 {
   "schema_version": "1.0",
-  "version": "2026.12.10.1",
-  "published_at": "2026-12-10T18:58:35Z",
-  "verified_at": "2026-12-10",
+  "version": "2026.12.12.1",
+  "published_at": "2026-12-12T10:50:05Z",
+  "verified_at": "2026-12-12",
   "deprecated_warnings": [
     {
       "provider_id": "openai",
@@ -2353,6 +2353,75 @@
         "volcengine",
         "bytedance"
       ]
+    },
+    {
+      "id": "volc_tts_seed3",
+      "name": "字节豆包语音合成 3.0 (Seed TTS 3.0)",
+      "category": "tts",
+      "region": "cn",
+      "protocol": "volc_tts_seed3",
+      "driver": "volcengine_tts_v3",
+      "support_tier": "builtin",
+      "base_url": "https://voice.cn-beijing.volces.com",
+      "endpoint_path": "/api/v3/text-to-speech/{voice_id}/streaming",
+      "supports_streaming": true,
+      "supports_model_list": false,
+      "auth": {
+        "type": "api_key_header",
+        "header": "X-Api-Key",
+        "required_fields": [
+          "api_key",
+          "voice"
+        ],
+        "optional_fields": [],
+        "extra_headers": {}
+      },
+      "default_models": [
+        {
+          "id": "doubao-seed-tts-3.0",
+          "label": "豆包语音合成 3.0（支持 80+ 情感标签）",
+          "capabilities": [
+            "tts",
+            "emotion",
+            "multilingual"
+          ]
+        }
+      ],
+      "tts_options": {
+        "model_id": "doubao-seed-tts-3.0",
+        "voice_field": "voice_id",
+        "voice_samples": [
+          "multi_female_tuanzi_v3_uranus_bigtts",
+          "multi_female_wenrouxiaoya_v3_uranus_bigtts",
+          "multi_female_qiaopinv_v3_uranus_bigtts",
+          "multi_female_wenroushunv_v3_uranus_bigtts",
+          "multi_female_zhixingnv_v3_uranus_bigtts",
+          "multi_male_taocheng_v3_uranus_bigtts",
+          "multi_male_m191_v3_uranus_bigtts",
+          "multi_male_qingcang_v3_uranus_bigtts"
+        ],
+        "output_formats": {
+          "wav": true,
+          "pcm": true,
+          "mp3": true
+        },
+        "supports_emotion": true,
+        "supports_clone": true,
+        "language_param": null,
+        "language_auto_allowed": true
+      },
+      "stt_options": null,
+      "aliases": [
+        "火山",
+        "火山引擎",
+        "豆包",
+        "doubao",
+        "团子",
+        "tts3",
+        "seed-tts-3.0"
+      ],
+      "notes": "豆包语音合成 3.0 新协议（JSONL 流式），需使用豆包语音控制台 API Key（不走方舟 Agent Plan 额度）；支持文本内联情感/拟声标签（如 [happy] [sighs] [laughs]）；音色 ID 统一带 _v3_uranus_bigtts 后缀，与 2.0 不互通；每次请求需动态生成 X-Request-Id。全量 3.0 音色见文档，在线试听见火山语音控制台。",
+      "doc_url": "https://docs.volcengine.com/docs/doubao-voice/voice-list-3-0-1"
     },
     {
       "id": "tencent_tts",

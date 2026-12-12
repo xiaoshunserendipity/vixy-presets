@@ -103,5 +103,8 @@
  ],
  "volc_tts": [
   "volcengine_tts"
+ ],
+ "volc_tts_seed3": [
+  "volcengine_tts_v3"
  ]
 }
