@@ -709,8 +709,11 @@ def test_cleanup_no_change_does_not_emit_site(tmp_path: Path) -> None:
 
 def test_cleanup_dry_run_writes_nothing(tmp_path: Path) -> None:
     key, _ = _key(tmp_path)
-    _publish(tmp_path, version="2026.12.07.1", key=key)
-    _publish(tmp_path, version="2026.12.08.1", key=key)
+    # 固定发布时钟：备用槽位到期时间 = 发布时刻 + 30 天，用真实时钟会让本用例
+    # 随日历漂移（真实日期 > 2026-12-11 时 expires_at 越过 2027-01-10 而不再撤销）。
+    t0 = datetime(2026, 12, 7, 12, tzinfo=UTC)
+    _publish(tmp_path, version="2026.12.07.1", key=key, now=t0)
+    _publish(tmp_path, version="2026.12.08.1", key=key, now=t0)
     state_path = tmp_path / "storage" / "state" / "publish_state.json"
     before = state_path.read_bytes()
     report = cleanup(
