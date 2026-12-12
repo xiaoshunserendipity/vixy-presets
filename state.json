@@ -1,0 +1,18 @@
+{
+ "contract": "1",
+ "active": {
+  "version": "2026.12.12.2",
+  "sha256": "301308fe14258e9742787d9de0d177aa08994503a397b55468ecb9361c621548",
+  "published_at": "2026-12-12T11:25:16Z",
+  "retired_at": "",
+  "expires_at": ""
+ },
+ "previous": {
+  "version": "2026.12.12.1",
+  "sha256": "d8f59aa843568cdb15af2e0afdd1c2f2c50d6eb9619c487d5990a8f5593d213b",
+  "published_at": "2026-12-12T10:57:47Z",
+  "retired_at": "2026-12-12T11:25:16Z",
+  "expires_at": "2027-01-11T11:25:16Z"
+ },
+ "updated_at": "2026-12-12T11:25:16Z"
+}
